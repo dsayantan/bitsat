@@ -1,0 +1,1840 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BITSAT Mock Test 1</title>
+<style>
+:root{--ink:#17181a;--dim:#5b6470;--rule:#e0e4ea;--bg:#fff;--panel:#f6f8fa;
+ --soft:#eef3f8;--ok:#0e7c6b;--bad:#b3261e;--accent:#1f5d8c;--tint:#e8f1f8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.4rem}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:16px/1.6 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.ui{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:60rem;margin:0 auto;padding:1.4rem 1.1rem 6rem}
+header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);
+ backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.topin{max-width:60rem;margin:0 auto;padding:.5rem 1.1rem;display:flex;gap:.8rem;
+ align-items:center;flex-wrap:wrap;font-family:system-ui,sans-serif;font-size:.86rem}
+.topin a{color:var(--dim);text-decoration:none;white-space:nowrap}
+.topin a:hover{color:var(--accent)}
+.topin a.here{color:var(--accent);font-weight:650}
+.brand{font-weight:800;letter-spacing:-.02em;color:var(--ink)!important;margin-right:.3rem}
+h1{font-size:1.95rem;line-height:1.15;margin:1.2rem 0 .3rem;letter-spacing:-.015em}
+h1 .sub{display:block;font-size:.92rem;font-weight:400;color:var(--dim);margin-top:.5rem;
+ font-family:system-ui,sans-serif;letter-spacing:0}
+h2{font-size:1.3rem;margin:2.4rem 0 .5rem;padding-bottom:.25rem;border-bottom:2px solid var(--accent)}
+h3{font-size:1.02rem;margin:1.5rem 0 .35rem;color:var(--accent)}
+p{margin:.5rem 0}
+.lede{color:var(--dim);font-family:system-ui,sans-serif;font-size:.93rem}
+.note{background:var(--panel);border-left:3px solid var(--accent);padding:.65rem .85rem;
+ margin:1rem 0;font-family:system-ui,sans-serif;font-size:.9rem}
+.note b{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.9rem;margin:1.2rem 0}
+.card{border:1px solid var(--rule);border-radius:9px;padding:1rem;text-decoration:none;
+ color:inherit;display:block;transition:.14s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.card .nm{font-weight:700;font-size:1.06rem}
+.card .mt{font-family:system-ui,sans-serif;font-size:.82rem;color:var(--dim);margin-top:.3rem}
+.chipbar{position:sticky;top:2.6rem;z-index:30;background:rgba(255,255,255,.97);
+ border-bottom:1px solid var(--rule);margin:0 -1.1rem 1rem;padding:.5rem 1.1rem;
+ display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:thin}
+.chip{font-family:system-ui,sans-serif;font-size:.76rem;white-space:nowrap;padding:.25rem .55rem;
+ border:1px solid var(--rule);border-radius:999px;color:var(--dim);text-decoration:none;background:#fff}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.tools{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.8rem 0 .2rem;
+ font-family:system-ui,sans-serif;font-size:.85rem}
+.tools input[type=search]{flex:1 1 14rem;padding:.42rem .6rem;border:1px solid var(--rule);
+ border-radius:7px;font:inherit}
+button{font:inherit;font-family:system-ui,sans-serif;cursor:pointer;border-radius:7px;
+ border:1px solid var(--rule);background:#fff;color:var(--ink);padding:.36rem .7rem}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.pri{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+button.pri:hover{opacity:.9;color:#fff}
+.tag{display:inline-block;font-family:system-ui,sans-serif;font-size:.68rem;letter-spacing:.04em;
+ text-transform:uppercase;background:var(--soft);color:var(--dim);border-radius:3px;
+ padding:.08rem .38rem;margin-right:.3rem}
+.tag.hot{background:#fdecea;color:#9a3a1e}
+.tag.core{background:var(--tint);color:var(--accent)}
+.concept{border:1px solid var(--rule);border-radius:8px;padding:.8rem .95rem;margin:.8rem 0}
+.concept .nm{font-weight:700}
+.dm{text-align:center;margin:.6rem 0;font-size:1.01rem}
+.fr{display:inline-block;vertical-align:-0.52em;text-align:center;margin:0 .18em;line-height:1.12}
+.fr .nu{display:block;padding:0 .25em;border-bottom:1.3px solid currentColor}
+.fr .de{display:block;padding:0 .25em}
+.rad{white-space:nowrap}.rad .rx{border-top:1.3px solid currentColor;padding:0 .12em .02em}
+.vec{position:relative;white-space:nowrap}
+.vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.72em;font-size:.72em;text-align:center}
+.ex{background:var(--panel);border-radius:6px;padding:.6rem .8rem;margin:.6rem 0 .2rem;font-size:.95rem}
+.ex .q{font-weight:650}.ex .a{margin-top:.35rem;font-weight:700;color:var(--ok)}
+.trap{font-size:.88rem;color:#9a3a1e;margin-top:.4rem;font-family:system-ui,sans-serif}
+/* ---- question cards ---- (.qc, not .q: .ex .q is the example question) */
+.qc{border:1px solid var(--rule);border-left:3px solid var(--rule);border-radius:8px;
+ padding:.8rem .95rem;margin:.8rem 0}
+.qc.done{border-left-color:var(--ok);background:#fcfefd}
+.qc.part{background:#fcfcfd;border-style:dashed}
+.qc.part .stem{font-weight:500;color:#44484e}
+details.partial{margin:1.2rem 0;border:1px dashed var(--rule);border-radius:8px;padding:.5rem .8rem}
+details.partial summary{cursor:pointer;font-family:system-ui,sans-serif;font-size:.88rem;
+ color:var(--dim);font-weight:600}
+details.partial[open] summary{margin-bottom:.5rem}
+.qc .qh{display:flex;gap:.5rem;align-items:baseline;font-family:system-ui,sans-serif;
+ font-size:.74rem;color:var(--dim);margin-bottom:.35rem;flex-wrap:wrap}
+.qc .qn{font-weight:700;color:var(--accent);font-size:.82rem}
+.qc .stem{font-weight:600}
+.opts{list-style:none;margin:.5rem 0 0;padding:0}
+.opts li{margin:.2rem 0;padding:.2rem .45rem;border-radius:5px;font-size:.95rem}
+.opts li .k{font-weight:700;color:var(--dim);margin-right:.35rem}
+.opts li.right{background:#e8f6f1}
+.opts li.right .k{color:var(--ok)}
+.qa{margin-top:.55rem;display:flex;gap:.4rem;flex-wrap:wrap}
+.sol{display:none;margin-top:.6rem;border-top:1px dashed var(--rule);padding-top:.55rem}
+.qc.open .sol{display:block}
+.sol .ans{font-weight:700;color:var(--ok);margin-bottom:.3rem;font-family:system-ui,sans-serif}
+.sol pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,
+ "SF Mono",Menlo,Consolas,monospace;background:var(--panel);padding:.6rem .7rem;
+ border-radius:6px;margin:.3rem 0;overflow-x:auto}
+.sol .tip{font-family:system-ui,sans-serif;font-size:.86rem;background:var(--tint);
+ border-radius:6px;padding:.45rem .6rem;margin-top:.4rem}
+.nosol{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--dim);font-style:italic}
+.src{font-family:system-ui,sans-serif;font-size:.76rem;color:var(--dim);margin-top:.45rem}
+.src a{color:var(--dim)}
+.empty{color:var(--dim);font-style:italic;font-family:system-ui,sans-serif;font-size:.9rem}
+table{border-collapse:collapse;width:100%;margin:.9rem 0;font-size:.88rem;font-family:system-ui,sans-serif}
+th,td{border-bottom:1px solid var(--rule);padding:.38rem .45rem;text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:.74rem;text-transform:uppercase;letter-spacing:.03em;color:var(--dim)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.foot{color:var(--dim);font-size:.83rem;margin-top:3.5rem;border-top:1px solid var(--rule);
+ padding-top:.8rem;font-family:system-ui,sans-serif}
+@media (max-width:620px){.wrap{padding:1rem .8rem 4rem}h1{font-size:1.55rem}}
+@media print{
+ header.top,.chipbar,.tools,.qa,.card:hover{display:none!important}
+ .sol{display:block!important}
+ .qc,.concept,.ex{break-inside:avoid}
+ a{color:inherit;text-decoration:none}
+}
+
+:root{--accent:#9a3a1e;--tint:#fdeee8}
+
+.gatebox{border:1px solid var(--rule);border-radius:10px;padding:1.2rem 1.3rem;margin:1.2rem 0}
+.gatebox ul{font-family:system-ui,sans-serif;font-size:.92rem}
+#bar{position:sticky;top:2.6rem;z-index:35;background:rgba(255,255,255,.97);
+ border-bottom:1px solid var(--rule);margin:0 -1.1rem 1rem;padding:.5rem 1.1rem;
+ display:flex;gap:.8rem;align-items:center;font-family:system-ui,sans-serif;font-size:.88rem}
+#clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.05rem;color:var(--accent)}
+#count{color:var(--dim)}
+#bar .sp{flex:1}
+.sec{margin:2rem 0 .6rem;padding-bottom:.25rem;border-bottom:2px solid var(--accent);
+ font-size:1.2rem;font-weight:700}
+.opts li.opt{cursor:pointer;border:1px solid transparent}
+.opts li.opt:hover{background:var(--soft)}
+.opts li.picked{background:var(--tint);border-color:var(--accent)}
+.qc.marked .opts li.right{background:#e8f6f1;border-color:var(--ok)}
+.qc.marked .opts li.right .k{color:var(--ok)}
+.qc.marked .opts li.wrong{background:#fdecea;border-color:var(--bad)}
+.qc.marked .opts li.wrong .k{color:var(--bad)}
+.qc .sol{display:none}
+.qc.marked .sol{display:block}
+p.big{font-size:2.6rem;font-weight:800;margin:.2rem 0;letter-spacing:-.02em}
+p.big span{font-size:1rem;font-weight:400;color:var(--dim)}
+#result{border:1px solid var(--rule);border-radius:10px;padding:1rem 1.2rem;margin-bottom:1.5rem}
+</style>
+</head><body>
+<header class="top"><div class="topin"><a class="brand" href="index.html">BITSAT</a><a href="physics.html">Physics</a><a href="chemistry.html">Chemistry</a><a href="mathematics.html">Maths</a><a href="english-proficiency.html">English</a><a href="logical-reasoning.html">Reasoning</a><a class="here" href="mock-tests.html">Mock tests</a></div></header>
+<div class="wrap">
+<h1>BITSAT Mock Test 1<span class="sub">130 questions &middot; 3 hours &middot; +3 for a correct answer, -1 for a wrong one. Every question is rebuilt from a real past BITSAT question.</span></h1>
+<div id="gate"><div class="gatebox">
+<h2 style='margin-top:0'>Before you begin</h2><ul>
+<li><b>180 minutes</b> for <b>130 questions</b>. The clock starts when you press Begin and does not pause.</li>
+<li><b>+3</b> for a correct answer, <b>-1</b> for a wrong one, <b>0</b> for one left blank. Maximum 390.</li>
+<li>Sections in the exam order: Physics 30, Chemistry 30, English Proficiency 10, Logical Reasoning 20, Mathematics 40.</li>
+<li>Click an option to choose it, click it again to clear it. You may change any answer as often as you like &mdash; <b>nothing is marked until you submit</b>.</li>
+<li>If the time runs out the paper is submitted for you. If you close the tab mid-paper, the attempt is finalised when you next open the page.</li>
+<li>The marked paper shows the answer and the working on <i>every</i> question, so it doubles as the review.</li>
+<li><b>The Logical Reasoning section is all verbal.</b> About a third of the real section is non-verbal &mdash; figure series, matrices, paper folding &mdash; which cannot be reproduced here without the original artwork, so that share is given to the verbal types instead.</li>
+</ul><p><button class='pri' data-act='begin'>Begin the paper</button></p>
+</div></div>
+<div id="bar" hidden><span id="clock">&mdash;</span><span id="count">0 / 130 answered</span><span class="sp"></span><button class='pri' data-act='submit'>Submit</button></div>
+<div id="result" hidden></div>
+<div id="paper" hidden>
+<div class="sec">Physics</div>
+<article class="qc" id="m1" data-i="1">
+<div class="qh"><span class="qn">Q1</span><span>Units, Dimensions &amp; Errors</span></div>
+<div class="stem">The dimensional formula of the coefficient of viscosity is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>M<sup>&minus;1</sup>L<sup>3</sup>T<sup>&minus;2</sup></li>
+<li class="opt" data-k="B"><span class="k">(B)</span>ML<sup>&minus;1</sup>T<sup>&minus;1</sup></li>
+<li class="opt" data-k="C"><span class="k">(C)</span>MLT<sup>&minus;1</sup></li>
+<li class="opt" data-k="D"><span class="k">(D)</span>ML<sup>&minus;2</sup>T<sup>&minus;2</sup></li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) ML<sup>&minus;1</sup>T<sup>&minus;1</sup></div><p>&eta; = F/(A &middot; dv/dx). [F] = MLT<sup>&minus;2</sup>, [A] = L<sup>2</sup>, [dv/dx] = T<sup>&minus;1</sup>, so [&eta;] = MLT<sup>&minus;2</sup>/(L<sup>2</sup>T<sup>&minus;1</sup>) = ML<sup>&minus;1</sup>T<sup>&minus;1</sup>.</p>
+<p class="src">Rebuilt from: 2024 bank, dimensional formula of latent heat</p>
+</div></article>
+<article class="qc" id="m2" data-i="2">
+<div class="qh"><span class="qn">Q2</span><span>Kinematics</span></div>
+<div class="stem">A body starts from rest and moves with constant acceleration, covering 72 m in the first 6 s. The distance it covers in the 4th second is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>12 m</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>16 m</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>10 m</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>14 m</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) 14 m</div><p>a = 2s/t<sup>2</sup> = 144/36 = 4 m/s<sup>2</sup>. s<sub>n</sub> = (a/2)(2n &minus; 1) = 2 &times; 7 = 14 m.</p>
+<p class="src">Rebuilt from: 2025 May 26 Shift 2 Q1</p>
+</div></article>
+<article class="qc" id="m3" data-i="3">
+<div class="qh"><span class="qn">Q3</span><span>Laws of Motion &amp; Friction</span></div>
+<div class="stem">A 4 kg block rests on a rough horizontal surface with &mu; = 0.25. A horizontal force of 30 N is applied. The acceleration of the block is (g = 10 m/s<sup>2</sup>):</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>2.5 m/s<sup>2</sup></li>
+<li class="opt" data-k="B"><span class="k">(B)</span>7.5 m/s<sup>2</sup></li>
+<li class="opt" data-k="C"><span class="k">(C)</span>10 m/s<sup>2</sup></li>
+<li class="opt" data-k="D"><span class="k">(D)</span>5 m/s<sup>2</sup></li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) 5 m/s<sup>2</sup></div><p>Friction f = &mu;mg = 0.25 &times; 4 &times; 10 = 10 N. a = (30 &minus; 10)/4 = 5 m/s<sup>2</sup>.</p>
+<p class="src">Rebuilt from: 2025 May 27 Shift 2 Q9</p>
+</div></article>
+<article class="qc" id="m4" data-i="4">
+<div class="qh"><span class="qn">Q4</span><span>Work, Energy and Power</span></div>
+<div class="stem">How much work must be done to bring a 3 kg body moving at 4 m/s to rest?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>6 J</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>24 J</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>12 J</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>48 J</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) 24 J</div><p>W = &Delta;K = 0 &minus; &frac12;(3)(4)<sup>2</sup> = &minus;24 J, so 24 J must be taken out.</p>
+<p class="src">Rebuilt from: 2025 May 28 Shift 1 Q7</p>
+</div></article>
+<article class="qc" id="m5" data-i="5">
+<div class="qh"><span class="qn">Q5</span><span>Impulse, Momentum &amp; Collisions</span></div>
+<div class="stem">A 0.5 kg ball strikes a wall normally at 12 m/s and rebounds at 8 m/s. The magnitude of the impulse on the ball is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>2 N s</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>4 N s</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>20 N s</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>10 N s</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) 10 N s</div><p>Taking towards the wall as positive, &Delta;p = 0.5(&minus;8 &minus; 12) = &minus;10 N s. The speeds add because the direction reverses.</p>
+<p class="src">Rebuilt from: 2022 Q? collision set</p>
+</div></article>
+<article class="qc" id="m6" data-i="6">
+<div class="qh"><span class="qn">Q6</span><span>Rotational Motion</span></div>
+<div class="stem">A disc rotating about its own axis at angular speed &omega; has a ring of the same mass and the same radius gently placed on it, coaxially. The new angular speed is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>&omega;/2</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>2&omega;/3</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>&omega;/4</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>&omega;/3</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) &omega;/3</div><p>I<sub>disc</sub> = &frac12;MR<sup>2</sup>, I<sub>ring</sub> = MR<sup>2</sup>. Angular momentum is conserved: (&frac12;MR<sup>2</sup>)&omega; = (3/2 MR<sup>2</sup>)&omega;&prime;.</p>
+<p class="src">Rebuilt from: 2025 May 29 Shift 1 Q11</p>
+</div></article>
+<article class="qc" id="m7" data-i="7">
+<div class="qh"><span class="qn">Q7</span><span>Gravitation</span></div>
+<div class="stem">The escape velocity from a planet is 11.2 km/s. For another planet of the same density but half the radius, the escape velocity is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>11.2 km/s</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>22.4 km/s</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>7.9 km/s</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>5.6 km/s</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) 5.6 km/s</div><p>v<sub>e</sub> = &radic;(2GM/R) and M = (4/3)&pi;R<sup>3</sup>&rho;, so v<sub>e</sub> &prop; R&radic;&rho;. Halving R at fixed &rho; halves v<sub>e</sub>.</p>
+<p class="src">Rebuilt from: 2025 May 30 Shift 2 Q10</p>
+</div></article>
+<article class="qc" id="m8" data-i="8">
+<div class="qh"><span class="qn">Q8</span><span>Mechanical Properties of Solids &amp; Fluids</span></div>
+<div class="stem">Two wires of the same material have lengths in the ratio 2 : 1 and radii in the ratio 1 : 2. Under the same stretching force, the ratio of their elongations is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>8 : 1</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>1 : 8</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>2 : 1</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>4 : 1</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) 8 : 1</div><p>&Delta;L = FL/AY &prop; L/r<sup>2</sup>. First wire: 2/1<sup>2</sup> = 2. Second: 1/2<sup>2</sup> = 0.25. Ratio 2 : 0.25 = 8 : 1.</p>
+<p class="src">Rebuilt from: 2026 May 26 Shift 2 Q?, same ratio question</p>
+</div></article>
+<article class="qc" id="m9" data-i="9">
+<div class="qh"><span class="qn">Q9</span><span>Mechanical Properties of Solids &amp; Fluids</span></div>
+<div class="stem">The excess pressure inside a soap bubble of radius 2 cm is 4 Pa. For a bubble of radius 1 cm blown from the same solution, the excess pressure is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>16 Pa</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>1 Pa</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>8 Pa</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>2 Pa</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 8 Pa</div><p>&Delta;P = 4T/R for a bubble, so &Delta;P &prop; 1/R. Halving the radius doubles it.</p>
+<p class="src">Rebuilt from: 2022 Q?, two soap bubbles</p>
+</div></article>
+<article class="qc" id="m10" data-i="10">
+<div class="qh"><span class="qn">Q10</span><span>Oscillations &amp; SHM</span></div>
+<div class="stem">A simple pendulum has a time period of 2 s. Its length is made four times as long. The new time period is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>8 s</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>4 s</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>1 s</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>2 s</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) 4 s</div><p>T = 2&pi;&radic;(l/g) &prop; &radic;l, and &radic;4 = 2.</p>
+<p class="src">Rebuilt from: 2025 June 24 Shift 2 Q6</p>
+</div></article>
+<article class="qc" id="m11" data-i="11">
+<div class="qh"><span class="qn">Q11</span><span>Waves &amp; Sound</span></div>
+<div class="stem">The speed of sound in a gas is 330 m/s at 27&deg;C. At 127&deg;C it is approximately:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>330 m/s</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>286 m/s</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>381 m/s</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>440 m/s</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 381 m/s</div><p>v &prop; &radic;T with T in kelvin: 330 &times; &radic;(400/300) = 330 &times; 1.155.</p>
+<p class="src">Rebuilt from: 2024 bank, speed of sound in oxygen at STP</p>
+</div></article>
+<article class="qc" id="m12" data-i="12">
+<div class="qh"><span class="qn">Q12</span><span>Thermodynamics &amp; Kinetic Theory</span></div>
+<div class="stem">In an isochoric process, 150 J of heat is supplied to a gas. The change in its internal energy is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>75 J</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>300 J</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>150 J</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>0</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 150 J</div><p>At constant volume the gas does no work, so &Delta;U = &Delta;Q &minus; 0 = 150 J.</p>
+<p class="src">Rebuilt from: 2025 June 22 Shift 2 Q3</p>
+</div></article>
+<article class="qc" id="m13" data-i="13">
+<div class="qh"><span class="qn">Q13</span><span>Thermodynamics &amp; Kinetic Theory</span></div>
+<div class="stem">An ideal monatomic gas expands adiabatically to eight times its original volume. The ratio of its final to initial absolute temperature is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>1/2</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>1/8</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>4</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>1/4</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) 1/4</div><p>TV<sup>&gamma;&minus;1</sup> is constant with &gamma; = 5/3, so T &prop; V<sup>&minus;2/3</sup> and 8<sup>&minus;2/3</sup> = 1/4.</p>
+<p class="src">Rebuilt from: 2025 May 29 Shift 1 Q13</p>
+</div></article>
+<article class="qc" id="m14" data-i="14">
+<div class="qh"><span class="qn">Q14</span><span>Thermodynamics &amp; Kinetic Theory</span></div>
+<div class="stem">A Carnot engine works between 500 K and 300 K and absorbs 1000 J from the source. The work it does is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>400 J</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>600 J</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>500 J</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>200 J</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) 400 J</div><p>&eta; = 1 &minus; 300/500 = 0.4, so W = 0.4 &times; 1000 = 400 J.</p>
+<p class="src">Rebuilt from: 2025 May 29 Shift 2 Q10</p>
+</div></article>
+<article class="qc" id="m15" data-i="15">
+<div class="qh"><span class="qn">Q15</span><span>Electrostatics &amp; Capacitors</span></div>
+<div class="stem">Two point charges of 2 &mu;C and 8 &mu;C are 1 m apart in air. The force between them is (k = 9 &times; 10<sup>9</sup> N m<sup>2</sup> C<sup>&minus;2</sup>):</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>14.4 N</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>0.144 N</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>1.44 N</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>0.072 N</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) 0.144 N</div><p>F = kq<sub>1</sub>q<sub>2</sub>/r<sup>2</sup> = 9 &times; 10<sup>9</sup> &times; 2 &times; 10<sup>&minus;6</sup> &times; 8 &times; 10<sup>&minus;6</sup> / 1 = 0.144 N.</p>
+<p class="src">Rebuilt from: 2023 Q6</p>
+</div></article>
+<article class="qc" id="m16" data-i="16">
+<div class="qh"><span class="qn">Q16</span><span>Electrostatics &amp; Capacitors</span></div>
+<div class="stem">Capacitors of 2 &mu;F, 3 &mu;F and 6 &mu;F are joined in series. The equivalent capacitance is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>11 &mu;F</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>2 &mu;F</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>0.5 &mu;F</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>1 &mu;F</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) 1 &mu;F</div><p>1/C = 1/2 + 1/3 + 1/6 = 1, so C = 1 &mu;F.</p>
+<p class="src">Rebuilt from: 2025 May 29 Shift 2 Q12</p>
+</div></article>
+<article class="qc" id="m17" data-i="17">
+<div class="qh"><span class="qn">Q17</span><span>Current Electricity</span></div>
+<div class="stem">A wire of resistance 4 &Omega; is stretched uniformly to twice its original length. Its new resistance is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>4 &Omega;</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>16 &Omega;</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>8 &Omega;</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>2 &Omega;</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) 16 &Omega;</div><p>Stretching keeps the volume fixed, so the area halves when the length doubles and R &prop; L<sup>2</sup>: R&prime; = 4 &times; 2<sup>2</sup> = 16 &Omega;.</p>
+<p class="src">Rebuilt from: 2022 Q?, wire stretched</p>
+</div></article>
+<article class="qc" id="m18" data-i="18">
+<div class="qh"><span class="qn">Q18</span><span>Magnetic Effect of Current &amp; Magnetism</span></div>
+<div class="stem">A proton enters a uniform magnetic field of 0.5 T at right angles with a speed of 2 &times; 10<sup>6</sup> m/s. The radius of its circular path is (m<sub>p</sub> = 1.6 &times; 10<sup>&minus;27</sup> kg, e = 1.6 &times; 10<sup>&minus;19</sup> C):</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>40 cm</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>4.0 cm</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>8.0 cm</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>2.0 cm</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) 4.0 cm</div><p>r = mv/qB = (1.6 &times; 10<sup>&minus;27</sup> &times; 2 &times; 10<sup>6</sup>)/(1.6 &times; 10<sup>&minus;19</sup> &times; 0.5) = 0.04 m.</p>
+<p class="src">Rebuilt from: 2025 May 29 Shift 2 Q13</p>
+</div></article>
+<article class="qc" id="m19" data-i="19">
+<div class="qh"><span class="qn">Q19</span><span>Magnetic Effect of Current &amp; Magnetism</span></div>
+<div class="stem">A circular coil of 50 turns and radius 0.1 m carries a current of 2 A. The magnetic field at its centre is (&mu;<sub>0</sub> = 4&pi; &times; 10<sup>&minus;7</sup> T m A<sup>&minus;1</sup>):</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>1.26 &times; 10<sup>&minus;3</sup> T</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>6.28 &times; 10<sup>&minus;5</sup> T</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>6.28 &times; 10<sup>&minus;4</sup> T</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>3.14 &times; 10<sup>&minus;4</sup> T</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 6.28 &times; 10<sup>&minus;4</sup> T</div><p>B = &mu;<sub>0</sub>NI/2R = (4&pi; &times; 10<sup>&minus;7</sup> &times; 50 &times; 2)/(2 &times; 0.1) = 6.28 &times; 10<sup>&minus;4</sup> T.</p>
+<p class="src">Rebuilt from: 2022 Q?, field at the centre of a loop</p>
+</div></article>
+<article class="qc" id="m20" data-i="20">
+<div class="qh"><span class="qn">Q20</span><span>EMI, AC &amp; EM Waves</span></div>
+<div class="stem">A coil of area 0.02 m<sup>2</sup> lies perpendicular to a magnetic field that is changing at 0.5 T/s. The emf induced in a single turn is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>1 mV</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>40 mV</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>10 mV</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>25 mV</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 10 mV</div><p>&epsilon; = A dB/dt = 0.02 &times; 0.5 = 0.01 V.</p>
+<p class="src">Rebuilt from: 2026 April 19 Shift 1, Lenz's law item</p>
+</div></article>
+<article class="qc" id="m21" data-i="21">
+<div class="qh"><span class="qn">Q21</span><span>EMI, AC &amp; EM Waves</span></div>
+<div class="stem">A series LCR circuit has R = 30 &Omega;, X<sub>L</sub> = 80 &Omega; and X<sub>C</sub> = 40 &Omega;. Its impedance is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>110 &Omega;</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>50 &Omega;</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>150 &Omega;</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>70 &Omega;</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) 50 &Omega;</div><p>Z = &radic;(R<sup>2</sup> + (X<sub>L</sub> &minus; X<sub>C</sub>)<sup>2</sup>) = &radic;(900 + 1600) = 50 &Omega;.</p>
+<p class="src">Rebuilt from: 2024 bank, series LCR with R = 80</p>
+</div></article>
+<article class="qc" id="m22" data-i="22">
+<div class="qh"><span class="qn">Q22</span><span>EMI, AC &amp; EM Waves</span></div>
+<div class="stem">An alternating voltage V = 310 sin(100&pi;t) volt is applied across a 100 &Omega; resistor. The average power dissipated is approximately:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>480 W</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>960 W</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>310 W</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>240 W</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) 480 W</div><p>P = V<sub>rms</sub><sup>2</sup>/R = (310<sup>2</sup>/2)/100 = 480.5 W.</p>
+<p class="src">Rebuilt from: 2022 Q?, 220 sin 100&amp;pi;t across 50 &amp;Omega;</p>
+</div></article>
+<article class="qc" id="m23" data-i="23">
+<div class="qh"><span class="qn">Q23</span><span>Ray Optics &amp; Optical Instruments</span></div>
+<div class="stem">An object is placed 15 cm in front of a convex lens of focal length 10 cm. The image is formed at:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>6 cm on the far side, real</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>30 cm on the same side, virtual</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>7.5 cm on the far side, real</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>30 cm on the far side, real and inverted</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) 30 cm on the far side, real and inverted</div><p>1/v = 1/f + 1/u with u = &minus;15: 1/v = 1/10 &minus; 1/15 = 1/30, so v = +30 cm.</p>
+<p class="src">Rebuilt from: 2025 May 28 Shift 2 Q14</p>
+</div></article>
+<article class="qc" id="m24" data-i="24">
+<div class="qh"><span class="qn">Q24</span><span>Wave Optics</span></div>
+<div class="stem">In Young's experiment the slits are 0.5 mm apart and the screen is 1.5 m away. With light of wavelength 500 nm, the fringe width is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>3.0 mm</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>0.5 mm</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>1.5 mm</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>0.75 mm</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 1.5 mm</div><p>&beta; = &lambda;D/d = (500 &times; 10<sup>&minus;9</sup> &times; 1.5)/(0.5 &times; 10<sup>&minus;3</sup>) = 1.5 &times; 10<sup>&minus;3</sup> m.</p>
+<p class="src">Rebuilt from: 2022 Q?, YDSE fringe width</p>
+</div></article>
+<article class="qc" id="m25" data-i="25">
+<div class="qh"><span class="qn">Q25</span><span>Wave Optics</span></div>
+<div class="stem">At a point in a Young's double slit pattern the path difference is &lambda;/3. The ratio of the intensity there to the maximum intensity is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>3 : 4</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>1 : 3</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>1 : 4</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>1 : 2</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 1 : 4</div><p>&phi; = 2&pi;&Delta;x/&lambda; = 2&pi;/3, and I = 4I<sub>0</sub>cos<sup>2</sup>(&phi;/2) = 4I<sub>0</sub>cos<sup>2</sup>60&deg; = I<sub>0</sub>, against I<sub>max</sub> = 4I<sub>0</sub>.</p>
+<p class="src">Rebuilt from: 2023 Q14, ratio of intensities in YDSE</p>
+</div></article>
+<article class="qc" id="m26" data-i="26">
+<div class="qh"><span class="qn">Q26</span><span>Dual Nature &amp; Photoelectric Effect</span></div>
+<div class="stem">Light of wavelength 310 nm falls on a metal of work function 2.0 eV. The maximum kinetic energy of the emitted electrons is (take hc = 1240 eV nm):</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>2.0 eV</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>1.0 eV</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>4.0 eV</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>0.5 eV</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) 2.0 eV</div><p>E = 1240/310 = 4.0 eV, so K<sub>max</sub> = 4.0 &minus; 2.0 = 2.0 eV.</p>
+<p class="src">Rebuilt from: 2025 May 29 Shift 1 Q10</p>
+</div></article>
+<article class="qc" id="m27" data-i="27">
+<div class="qh"><span class="qn">Q27</span><span>Atoms &amp; Nuclei</span></div>
+<div class="stem">The energy of the electron in the ground state of hydrogen is &minus;13.6 eV. The energy of the n = 2 level of He<sup>+</sup> is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>&minus;6.8 eV</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>&minus;54.4 eV</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>&minus;13.6 eV</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>&minus;3.4 eV</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) &minus;13.6 eV</div><p>E<sub>n</sub> = &minus;13.6 Z<sup>2</sup>/n<sup>2</sup> eV with Z = 2, n = 2: &minus;13.6 &times; 4/4 = &minus;13.6 eV.</p>
+<p class="src">Rebuilt from: 2026 May 25 Shift 2, Bohr model item</p>
+</div></article>
+<article class="qc" id="m28" data-i="28">
+<div class="qh"><span class="qn">Q28</span><span>Atoms &amp; Nuclei</span></div>
+<div class="stem">A radioactive sample has a half-life of 5 days. The fraction of the original nuclei that has decayed after 20 days is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>15/16</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>1/16</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>1/4</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>3/4</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) 15/16</div><p>Four half-lives leave (&frac12;)<sup>4</sup> = 1/16 undecayed, so 15/16 has gone.</p>
+<p class="src">Rebuilt from: 2026 May 25 Shift 2 Q2</p>
+</div></article>
+<article class="qc" id="m29" data-i="29">
+<div class="qh"><span class="qn">Q29</span><span>Semiconductors &amp; Logic Gates</span></div>
+<div class="stem">In a common-emitter transistor the current gain &beta; is 49. The corresponding value of &alpha; is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>0.98</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>0.49</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>0.96</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>0.50</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) 0.98</div><p>&alpha; = &beta;/(1 + &beta;) = 49/50 = 0.98.</p>
+<p class="src">Rebuilt from: 2024 bank, CE transistor item</p>
+</div></article>
+<article class="qc" id="m30" data-i="30">
+<div class="qh"><span class="qn">Q30</span><span>Semiconductors &amp; Logic Gates</span></div>
+<div class="stem">The output of a two-input NAND gate is fed to both inputs of a second NAND gate. The combination behaves as:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>an AND gate</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>an OR gate</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>a NOR gate</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>an XOR gate</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) an AND gate</div><p>The second gate with both inputs tied together is an inverter, so the output is NOT(NAND) = AND.</p>
+<p class="src">Rebuilt from: 2022 Q?, combination of gates</p>
+</div></article>
+<div class="sec">Chemistry</div>
+<article class="qc" id="m31" data-i="31">
+<div class="qh"><span class="qn">Q31</span><span>Atomic Structure &amp; Chemical Bonding</span></div>
+<div class="stem">The electronic configuration of Cu (Z = 29) in the ground state is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>[Ar] 3d<sup>8</sup> 4s<sup>2</sup> 4p<sup>1</sup></li>
+<li class="opt" data-k="B"><span class="k">(B)</span>[Ar] 3d<sup>10</sup> 4s<sup>1</sup></li>
+<li class="opt" data-k="C"><span class="k">(C)</span>[Ar] 3d<sup>9</sup> 4s<sup>2</sup></li>
+<li class="opt" data-k="D"><span class="k">(D)</span>[Ar] 3d<sup>10</sup> 4s<sup>2</sup></li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) [Ar] 3d<sup>10</sup> 4s<sup>1</sup></div><p>A fully filled 3d subshell is more stable than 3d<sup>9</sup>4s<sup>2</sup>, so one 4s electron moves across - the same exception as chromium.</p>
+<p class="src">Rebuilt from: 2025 May 26 Shift 1 Q12, configuration of Cr</p>
+</div></article>
+<article class="qc" id="m32" data-i="32">
+<div class="qh"><span class="qn">Q32</span><span>Atomic Structure &amp; Chemical Bonding</span></div>
+<div class="stem">The bond order in the superoxide ion O<sub>2</sub><sup>&minus;</sup> is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>2.0</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>2.5</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>1.5</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>1.0</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 1.5</div><p>O<sub>2</sub> has bond order 2; the extra electron goes into an antibonding &pi;* orbital, giving (10 &minus; 7)/2 = 1.5.</p>
+<p class="src">Rebuilt from: 2024 bank, stronger bond in the first species</p>
+</div></article>
+<article class="qc" id="m33" data-i="33">
+<div class="qh"><span class="qn">Q33</span><span>Atomic Structure &amp; Chemical Bonding</span></div>
+<div class="stem">Which molecule is non-polar despite having polar bonds?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>BF<sub>3</sub></li>
+<li class="opt" data-k="B"><span class="k">(B)</span>NH<sub>3</sub></li>
+<li class="opt" data-k="C"><span class="k">(C)</span>H<sub>2</sub>O</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>SO<sub>2</sub></li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) BF<sub>3</sub></div><p>BF<sub>3</sub> is trigonal planar and symmetric, so the three B&ndash;F dipoles cancel. The other three are bent or pyramidal and do not.</p>
+<p class="src">Rebuilt from: 2025 May 27 Shift 2 Q13, linear shape</p>
+</div></article>
+<article class="qc" id="m34" data-i="34">
+<div class="qh"><span class="qn">Q34</span><span>Atomic Structure &amp; Chemical Bonding</span></div>
+<div class="stem">The hybridisation of the central atom in SF<sub>6</sub> is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>sp<sup>3</sup></li>
+<li class="opt" data-k="B"><span class="k">(B)</span>sp<sup>2</sup></li>
+<li class="opt" data-k="C"><span class="k">(C)</span>sp<sup>3</sup>d<sup>2</sup></li>
+<li class="opt" data-k="D"><span class="k">(D)</span>sp<sup>3</sup>d</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) sp<sup>3</sup>d<sup>2</sup></div><p>Six &sigma; bonds and no lone pair on sulphur give six electron domains, hence sp<sup>3</sup>d<sup>2</sup> and an octahedral shape.</p>
+<p class="src">Rebuilt from: 2025 June 23 Shift 1 Q6, geometry and hybridisation of SF</p>
+</div></article>
+<article class="qc" id="m35" data-i="35">
+<div class="qh"><span class="qn">Q35</span><span>Atomic Structure &amp; Chemical Bonding</span></div>
+<div class="stem">Which of these has the largest bond angle?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>H<sub>2</sub>O</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>H<sub>2</sub>S</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>CH<sub>4</sub></li>
+<li class="opt" data-k="D"><span class="k">(D)</span>NH<sub>3</sub></li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) CH<sub>4</sub></div><p>All are sp<sup>3</sup>. Lone pairs squeeze the bond angle, and only methane has none: 109.5&deg; against 107&deg;, 104.5&deg; and 92&deg;.</p>
+<p class="src">Rebuilt from: 2025 May 28 Shift 1 Q14, highest bond angle</p>
+</div></article>
+<article class="qc" id="m36" data-i="36">
+<div class="qh"><span class="qn">Q36</span><span>p-, d- and f-block Elements</span></div>
+<div class="stem">The oxidation state of manganese in KMnO<sub>4</sub> is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>+4</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>+2</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>+7</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>+6</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) +7</div><p>1 + x + 4(&minus;2) = 0, so x = +7 - the highest Mn reaches, which is why it is such a strong oxidant.</p>
+<p class="src">Rebuilt from: 2025 June 23 Shift 1 Q7, oxidation state of Cr</p>
+</div></article>
+<article class="qc" id="m37" data-i="37">
+<div class="qh"><span class="qn">Q37</span><span>p-, d- and f-block Elements</span></div>
+<div class="stem">The spin-only magnetic moment of Mn<sup>2+</sup> is approximately:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>1.73 BM</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>5.92 BM</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>4.90 BM</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>3.87 BM</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) 5.92 BM</div><p>Mn<sup>2+</sup> is d<sup>5</sup> and high spin, so n = 5 and &mu; = &radic;(5 &times; 7) = 5.92 BM.</p>
+<p class="src">Rebuilt from: 2024 bank, spin-only moment of Fe&lt;sup&gt;3+&lt;/sup&gt;</p>
+</div></article>
+<article class="qc" id="m38" data-i="38">
+<div class="qh"><span class="qn">Q38</span><span>p-, d- and f-block Elements</span></div>
+<div class="stem">The coordination number of the central metal in [Cr(ox)<sub>3</sub>]<sup>3&minus;</sup> is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>3</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>4</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>2</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>6</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) 6</div><p>Oxalate is bidentate, so three of them donate six pairs. Count donor atoms, not ligands.</p>
+<p class="src">Rebuilt from: 2025 May 26 Shift 2 Q6, [Co(en)&lt;sub&gt;2&lt;/sub&gt;Cl&lt;sub&gt;2&lt;/sub&gt;]&lt;sup&gt;+&lt;/sup&gt;</p>
+</div></article>
+<article class="qc" id="m39" data-i="39">
+<div class="qh"><span class="qn">Q39</span><span>p-, d- and f-block Elements</span></div>
+<div class="stem">Which ion is colourless in aqueous solution?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>Zn<sup>2+</sup></li>
+<li class="opt" data-k="B"><span class="k">(B)</span>Cu<sup>2+</sup></li>
+<li class="opt" data-k="C"><span class="k">(C)</span>Ni<sup>2+</sup></li>
+<li class="opt" data-k="D"><span class="k">(D)</span>Co<sup>2+</sup></li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) Zn<sup>2+</sup></div><p>Colour in transition metal ions comes from d&ndash;d transitions, which need a partly filled d subshell. Zn<sup>2+</sup> is d<sup>10</sup>.</p>
+<p class="src">Rebuilt from: 2024 bank, complexes and colour</p>
+</div></article>
+<article class="qc" id="m40" data-i="40">
+<div class="qh"><span class="qn">Q40</span><span>Equilibrium, Ionic Equilibrium &amp; Solutions</span></div>
+<div class="stem">The pH of a 0.001 M solution of HCl is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>1</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>3</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>2</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>11</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) 3</div><p>HCl is a strong acid and fully dissociates, so [H<sup>+</sup>] = 10<sup>&minus;3</sup> M.</p>
+<p class="src">Rebuilt from: 2025 June 23 Shift 2 Q9</p>
+</div></article>
+<article class="qc" id="m41" data-i="41">
+<div class="qh"><span class="qn">Q41</span><span>Equilibrium, Ionic Equilibrium &amp; Solutions</span></div>
+<div class="stem">A buffer contains 0.2 mol of a weak acid (pK<sub>a</sub> = 4.8) and 0.2 mol of its sodium salt in 1 L. Its pH is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>4.5</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>9.2</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>4.8</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>5.1</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 4.8</div><p>pH = pK<sub>a</sub> + log([salt]/[acid]) = 4.8 + log 1 = 4.8. A buffer is most effective here.</p>
+<p class="src">Rebuilt from: 2025 May 29 Shift 1 Q14</p>
+</div></article>
+<article class="qc" id="m42" data-i="42">
+<div class="qh"><span class="qn">Q42</span><span>Equilibrium, Ionic Equilibrium &amp; Solutions</span></div>
+<div class="stem">Which aqueous solution has the greatest depression of freezing point, at the same molality?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>urea</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>K<sub>2</sub>SO<sub>4</sub></li>
+<li class="opt" data-k="C"><span class="k">(C)</span>NaCl</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>glucose</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) K<sub>2</sub>SO<sub>4</sub></div><p>&Delta;T<sub>f</sub> = iK<sub>f</sub>m and i is 3 for K<sub>2</sub>SO<sub>4</sub>, 2 for NaCl and 1 for the two non-electrolytes.</p>
+<p class="src">Rebuilt from: 2026 May 25 Shift 2 Q7, urea against CaCl&lt;sub&gt;2&lt;/sub&gt;</p>
+</div></article>
+<article class="qc" id="m43" data-i="43">
+<div class="qh"><span class="qn">Q43</span><span>Biomolecules &amp; Polymers</span></div>
+<div class="stem">Which disaccharide is non-reducing?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>Cellobiose</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>Sucrose</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>Maltose</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>Lactose</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) Sucrose</div><p>In sucrose both anomeric carbons are tied up in the glycosidic bond, so no free aldehyde group can open up to reduce Tollens' or Fehling's reagent.</p>
+<p class="src">Rebuilt from: 2024 May 22 Q6, what sucrose contains</p>
+</div></article>
+<article class="qc" id="m44" data-i="44">
+<div class="qh"><span class="qn">Q44</span><span>Biomolecules &amp; Polymers</span></div>
+<div class="stem">Bakelite is a condensation polymer of:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>melamine and formaldehyde</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>hexamethylenediamine and adipic acid</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>ethylene glycol and terephthalic acid</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>phenol and formaldehyde</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) phenol and formaldehyde</div><p>Phenol and formaldehyde condense through novolac to the cross-linked thermoset.</p>
+<p class="src">Rebuilt from: 2024 bank, Nylon-6,6 is obtained from</p>
+</div></article>
+<article class="qc" id="m45" data-i="45">
+<div class="qh"><span class="qn">Q45</span><span>Biomolecules &amp; Polymers</span></div>
+<div class="stem">The deficiency of which vitamin causes scurvy?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>Vitamin D</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>Vitamin K</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>Vitamin C</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>Vitamin A</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) Vitamin C</div><p>Ascorbic acid is needed for collagen synthesis; it is water soluble and so must be supplied daily.</p>
+<p class="src">Rebuilt from: 2024 bank, cheilosis and digestive disorders</p>
+</div></article>
+<article class="qc" id="m46" data-i="46">
+<div class="qh"><span class="qn">Q46</span><span>GOC, Hydrocarbons &amp; Aromaticity</span></div>
+<div class="stem">Which carbocation is the most stable?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub><sup>+</sup></li>
+<li class="opt" data-k="B"><span class="k">(B)</span>(CH<sub>3</sub>)<sub>3</sub>C<sup>+</sup></li>
+<li class="opt" data-k="C"><span class="k">(C)</span>(CH<sub>3</sub>)<sub>2</sub>CH<sup>+</sup></li>
+<li class="opt" data-k="D"><span class="k">(D)</span>CH<sub>3</sub>CH<sub>2</sub><sup>+</sup></li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub><sup>+</sup></div><p>The benzyl cation is stabilised by resonance with the ring, which beats the hyperconjugation of even a tertiary alkyl cation.</p>
+<p class="src">Rebuilt from: 2024 bank, stability order item</p>
+</div></article>
+<article class="qc" id="m47" data-i="47">
+<div class="qh"><span class="qn">Q47</span><span>GOC, Hydrocarbons &amp; Aromaticity</span></div>
+<div class="stem">The IUPAC name of (CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>CH<sub>2</sub>OH is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>3-methylbutan-1-ol</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>2-methylbutan-1-ol</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>3-methylbutan-2-ol</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>pentan-1-ol</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) 3-methylbutan-1-ol</div><p>Four carbons in the principal chain carrying the &ndash;OH, numbered from the carbon bearing it, with a methyl branch on C-3.</p>
+<p class="src">Rebuilt from: 2025 May 28 Shift 1 Q15, IUPAC name</p>
+</div></article>
+<article class="qc" id="m48" data-i="48">
+<div class="qh"><span class="qn">Q48</span><span>Hydrogen &amp; s-block Elements</span></div>
+<div class="stem">The salt responsible for permanent hardness of water is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>Ca(HCO<sub>3</sub>)<sub>2</sub></li>
+<li class="opt" data-k="B"><span class="k">(B)</span>Mg(HCO<sub>3</sub>)<sub>2</sub></li>
+<li class="opt" data-k="C"><span class="k">(C)</span>NaCl</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>CaSO<sub>4</sub></li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) CaSO<sub>4</sub></div><p>Bicarbonates give temporary hardness and decompose on boiling; sulphates and chlorides of Ca and Mg survive boiling.</p>
+<p class="src">Rebuilt from: 2024 May 22 Q1</p>
+</div></article>
+<article class="qc" id="m49" data-i="49">
+<div class="qh"><span class="qn">Q49</span><span>Hydrogen &amp; s-block Elements</span></div>
+<div class="stem">Which hydride is electron-deficient?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>B<sub>2</sub>H<sub>6</sub></li>
+<li class="opt" data-k="B"><span class="k">(B)</span>NH<sub>3</sub></li>
+<li class="opt" data-k="C"><span class="k">(C)</span>CH<sub>4</sub></li>
+<li class="opt" data-k="D"><span class="k">(D)</span>HF</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) B<sub>2</sub>H<sub>6</sub></div><p>Diborane has fewer valence electrons than are needed for ordinary two-centre bonds, and uses two three-centre two-electron bridges instead.</p>
+<p class="src">Rebuilt from: 2022 Q50, 3C&amp;minus;2e bonds in diborane</p>
+</div></article>
+<article class="qc" id="m50" data-i="50">
+<div class="qh"><span class="qn">Q50</span><span>States of Matter &amp; Solid State</span></div>
+<div class="stem">The number of atoms per unit cell in a face-centred cubic lattice is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>4</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>2</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>1</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>8</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) 4</div><p>Eight corners contribute 8 &times; 1/8 = 1 and six faces contribute 6 &times; &frac12; = 3.</p>
+<p class="src">Rebuilt from: 2023 Q31, Frenkel and Schottky defects</p>
+</div></article>
+<article class="qc" id="m51" data-i="51">
+<div class="qh"><span class="qn">Q51</span><span>States of Matter &amp; Solid State</span></div>
+<div class="stem">At the same temperature and pressure, which gas effuses fastest?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>He</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>O<sub>2</sub></li>
+<li class="opt" data-k="C"><span class="k">(C)</span>N<sub>2</sub></li>
+<li class="opt" data-k="D"><span class="k">(D)</span>CO<sub>2</sub></li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) He</div><p>Graham's law gives rate &prop; 1/&radic;M, and helium is the lightest here.</p>
+<p class="src">Rebuilt from: 2025 June 26 Shift 2 Q3, highest rate of diffusion</p>
+</div></article>
+<article class="qc" id="m52" data-i="52">
+<div class="qh"><span class="qn">Q52</span><span>Chemical Thermodynamics</span></div>
+<div class="stem">For a reaction &Delta;H = &minus;50 kJ and &Delta;S = &minus;100 J K<sup>&minus;1</sup>. Above what temperature does it stop being spontaneous?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>500 K</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>50 K</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>5000 K</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>200 K</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) 500 K</div><p>&Delta;G = &Delta;H &minus; T&Delta;S turns positive when T &gt; &Delta;H/&Delta;S = 50 000/100 = 500 K.</p>
+<p class="src">Rebuilt from: 2024 bank, free expansion / spontaneity item</p>
+</div></article>
+<article class="qc" id="m53" data-i="53">
+<div class="qh"><span class="qn">Q53</span><span>Chemical Thermodynamics</span></div>
+<div class="stem">Which of these is an intensive property?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>Molarity</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>Enthalpy</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>Volume</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>Heat capacity</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) Molarity</div><p>An intensive property does not depend on how much substance there is; molarity is a ratio, the other three scale with amount.</p>
+<p class="src">Rebuilt from: 2026 May 27 Shift 2 Q8</p>
+</div></article>
+<article class="qc" id="m54" data-i="54">
+<div class="qh"><span class="qn">Q54</span><span>Chemical Kinetics</span></div>
+<div class="stem">A first-order reaction has a rate constant of 2.31 &times; 10<sup>&minus;3</sup> s<sup>&minus;1</sup>. Its half-life is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>600 s</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>231 s</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>300 s</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>150 s</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 300 s</div><p>t<sub>1/2</sub> = 0.693/k = 0.693/(2.31 &times; 10<sup>&minus;3</sup>) = 300 s.</p>
+<p class="src">Rebuilt from: 2026 May 27 Shift 2 Q6</p>
+</div></article>
+<article class="qc" id="m55" data-i="55">
+<div class="qh"><span class="qn">Q55</span><span>Electrochemistry</span></div>
+<div class="stem">How long must a current of 2 A pass to deposit 0.5 mol of copper from a Cu<sup>2+</sup> solution?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>26.8 hours</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>3.4 hours</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>13.4 hours</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>6.7 hours</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 13.4 hours</div><p>n = 2 for Cu<sup>2+</sup>, so Q = 0.5 &times; 2 &times; 96500 = 96 500 C and t = Q/I = 48 250 s.</p>
+<p class="src">Rebuilt from: 2024 bank, current through an electrolytic cell</p>
+</div></article>
+<article class="qc" id="m56" data-i="56">
+<div class="qh"><span class="qn">Q56</span><span>Surface Chemistry &amp; Colloids</span></div>
+<div class="stem">Which ion coagulates a negatively charged arsenious sulphide sol most effectively?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>Ba<sup>2+</sup></li>
+<li class="opt" data-k="B"><span class="k">(B)</span>Cl<sup>&minus;</sup></li>
+<li class="opt" data-k="C"><span class="k">(C)</span>Al<sup>3+</sup></li>
+<li class="opt" data-k="D"><span class="k">(D)</span>Na<sup>+</sup></li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) Al<sup>3+</sup></div><p>By the Hardy&ndash;Schulze rule the coagulating power of the oppositely charged ion rises steeply with its charge, and the sol is negative so the cation matters.</p>
+<p class="src">Rebuilt from: 2023 Q39, coagulation of a sol</p>
+</div></article>
+<article class="qc" id="m57" data-i="57">
+<div class="qh"><span class="qn">Q57</span><span>Alcohols, Phenols &amp; Ethers</span></div>
+<div class="stem">Phenol is more acidic than ethanol because:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>the phenoxide ion is stabilised by resonance with the ring</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>phenol has a higher boiling point</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>the O&ndash;H bond in phenol is longer</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>ethanol is insoluble in water</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) the phenoxide ion is stabilised by resonance with the ring</div><p>Delocalising the negative charge over the ring makes the conjugate base far more stable, so the proton leaves more readily.</p>
+<p class="src">Rebuilt from: 2026 May 25 Shift 1, phenol item</p>
+</div></article>
+<article class="qc" id="m58" data-i="58">
+<div class="qh"><span class="qn">Q58</span><span>Aldehydes, Ketones &amp; Carboxylic Acids</span></div>
+<div class="stem">Which compound does <i>not</i> give the iodoform test?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>Acetaldehyde</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>Acetone</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>Ethanol</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>Benzaldehyde</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) Benzaldehyde</div><p>The test needs a CH<sub>3</sub>CO&ndash; group, or an alcohol that oxidises to one. Benzaldehyde has neither.</p>
+<p class="src">Rebuilt from: 2025 June 25 Shift 1 Q3, positive iodoform test</p>
+</div></article>
+<article class="qc" id="m59" data-i="59">
+<div class="qh"><span class="qn">Q59</span><span>Stereochemistry &amp; Isomerism</span></div>
+<div class="stem">Which compound shows geometrical isomerism?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>1,1-dichloroethene</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>propene</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>2-butene</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>1-butene</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 2-butene</div><p>Each doubly bonded carbon must carry two different groups. Only 2-butene does.</p>
+<p class="src">Rebuilt from: 2024 bank, geometrical isomerism not shown by</p>
+</div></article>
+<article class="qc" id="m60" data-i="60">
+<div class="qh"><span class="qn">Q60</span><span>Everyday, Industrial &amp; Environmental Chemistry</span></div>
+<div class="stem">Which gas is <i>not</i> a constituent of photochemical smog?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>Peroxyacetyl nitrate</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>Sulphur dioxide</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>Ozone</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>Nitrogen dioxide</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) Sulphur dioxide</div><p>Photochemical smog is oxidising and forms from NO<sub>x</sub> and hydrocarbons in sunlight; SO<sub>2</sub> belongs to the reducing London smog.</p>
+<p class="src">Rebuilt from: 2024 bank, photochemical smog does not contain</p>
+</div></article>
+<div class="sec">English Proficiency</div>
+<article class="qc" id="m61" data-i="61">
+<div class="qh"><span class="qn">Q61</span><span>Synonyms, Antonyms &amp; One-word Substitution</span></div>
+<div class="stem">Choose the word nearest in meaning to the word in italics.<br>The minister's reply was deliberately <i>ambiguous</i>.</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>concise</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>equivocal</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>forthright</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>eloquent</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) equivocal</div><p>Ambiguous means open to more than one reading; equivocal is its close synonym, and forthright is the opposite.</p>
+<p class="src">Rebuilt from: 2022 Q61, forthrightness in speech</p>
+</div></article>
+<article class="qc" id="m62" data-i="62">
+<div class="qh"><span class="qn">Q62</span><span>Synonyms, Antonyms &amp; One-word Substitution</span></div>
+<div class="stem">Choose the word most opposite in meaning to:<br><i>Frugal</i></div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>prudent</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>extravagant</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>thrifty</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>economical</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) extravagant</div><p>Frugal means sparing with money; the other three are near synonyms of it.</p>
+<p class="src">Rebuilt from: 2023 Q62, antonym of RETRIBUTION</p>
+</div></article>
+<article class="qc" id="m63" data-i="63">
+<div class="qh"><span class="qn">Q63</span><span>Synonyms, Antonyms &amp; One-word Substitution</span></div>
+<div class="stem">One word for &ldquo;a person who believes that human nature is essentially selfish&rdquo;:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>stoic</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>cynic</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>altruist</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>philanthropist</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) cynic</div><p>A cynic doubts the sincerity of human motives. An altruist and a philanthropist hold the opposite view.</p>
+<p class="src">Rebuilt from: 2022 Q67, regard for others as a principle of action</p>
+</div></article>
+<article class="qc" id="m64" data-i="64">
+<div class="qh"><span class="qn">Q64</span><span>Synonyms, Antonyms &amp; One-word Substitution</span></div>
+<div class="stem">Choose the word nearest in meaning to:<br><i>Lucid</i></div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>obscure</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>lavish</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>fortunate</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>clear</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) clear</div><p>Lucid means easily understood, from the Latin for light.</p>
+<p class="src">Rebuilt from: 2023 Q63, SUMPTUOUS</p>
+</div></article>
+<article class="qc" id="m65" data-i="65">
+<div class="qh"><span class="qn">Q65</span><span>Synonyms, Antonyms &amp; One-word Substitution</span></div>
+<div class="stem">One word for &ldquo;a speech made by a person to himself on the stage&rdquo;:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>monologue</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>eulogy</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>soliloquy</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>dialogue</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) soliloquy</div><p>A soliloquy is addressed to no one; a monologue may be addressed to an audience, and a eulogy is a speech of praise.</p>
+<p class="src">Rebuilt from: 2022 Q68, code of diplomatic etiquette</p>
+</div></article>
+<article class="qc" id="m66" data-i="66">
+<div class="qh"><span class="qn">Q66</span><span>Synonyms, Antonyms &amp; One-word Substitution</span></div>
+<div class="stem">A group of fish moving together is called a:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>swarm</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>shoal</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>flock</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>herd</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) shoal</div><p>Flock is for birds or sheep, herd for cattle, swarm for insects. These collective nouns recur.</p>
+<p class="src">Rebuilt from: 2023 Q?, a group of sheep is known as</p>
+</div></article>
+<article class="qc" id="m67" data-i="67">
+<div class="qh"><span class="qn">Q67</span><span>Grammar &amp; Sentence Correction</span></div>
+<div class="stem">Find the part that contains an error.<br>(a) Each of the candidates / (b) have been informed / (c) about the change in schedule. / (d) No error</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>(c)</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>(d)</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>(b)</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>(a)</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) (b)</div><p><i>Each</i> is singular, so the verb must be <i>has been informed</i>.</p>
+<p class="src">Rebuilt from: 2023 Q?, despite being a good teacher</p>
+</div></article>
+<article class="qc" id="m68" data-i="68">
+<div class="qh"><span class="qn">Q68</span><span>Rearrangement &amp; Sentence Improvement</span></div>
+<div class="stem">Rearrange to form a coherent paragraph.<br>P: The result was a steady fall in yields.<br>Q: Farmers began using the same field every season.<br>R: Nutrients the crop removed were never replaced.<br>S: Rotation had been abandoned to raise short-term output.</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>P, R, Q, S</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>S, Q, R, P</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>Q, S, P, R</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>R, P, S, Q</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) S, Q, R, P</div><p>S states the cause, Q the practice that followed, R the mechanism, P the consequence. Find the sentence that introduces the subject without a backward reference and start there.</p>
+<p class="src">Rebuilt from: 2022 Q69, arrange the sentences to form a coherent paragraph</p>
+</div></article>
+<article class="qc" id="m69" data-i="69">
+<div class="qh"><span class="qn">Q69</span><span>Rearrangement &amp; Sentence Improvement</span></div>
+<div class="stem">Improve the underlined part.<br>She is one of those students <u>who always submits work on time</u>.</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>whom always submits work on time</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>which always submits work on time</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>who always submit work on time</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>who always submitting work on time</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) who always submit work on time</div><p>The relative pronoun refers to <i>students</i>, which is plural, so the verb is plural. The trap is that <i>one</i> seems to be the subject.</p>
+<p class="src">Rebuilt from: 2025 May 28 Shift 2 Q22, improve the underlined part</p>
+</div></article>
+<article class="qc" id="m70" data-i="70">
+<div class="qh"><span class="qn">Q70</span><span>Reading Comprehension</span></div>
+<div class="stem"><i>Read the passage and answer the question that follows.</i><br>&ldquo;Cities draw people because they concentrate opportunity, but the same concentration that creates work also creates crowding, and crowding is what makes urban air the public health problem it has become. The remedy most often proposed &mdash; moving industry out of the centre &mdash; treats the symptom. Traffic, not industry, is now the larger source in most Indian cities, and traffic follows people.&rdquo;<br>According to the passage, the proposal to move industry out of the city centre is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>an incomplete remedy, because traffic is now the larger source</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>the only workable remedy</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>irrelevant, because urban air is not a health problem</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>effective but too expensive</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) an incomplete remedy, because traffic is now the larger source</div><p>The passage calls it treating the symptom, and names traffic as the larger source in most Indian cities. Everything must be justifiable from the text.</p>
+<p class="src">Rebuilt from: 2023 Q?, WHO Global Burden of Disease passage</p>
+</div></article>
+<div class="sec">Logical Reasoning</div>
+<article class="qc" id="m71" data-i="71">
+<div class="qh"><span class="qn">Q71</span><span>Series Completion &amp; Alphabet Tests</span></div>
+<div class="stem">Find the next term: 4, 9, 16, 25, ?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>30</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>35</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>49</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>36</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) 36</div><p>The terms are 2<sup>2</sup>, 3<sup>2</sup>, 4<sup>2</sup>, 5<sup>2</sup>, so the next is 6<sup>2</sup>.</p>
+<p class="src">Rebuilt from: 2025 June 25 Shift 1 Q9, 3, 6, 11, 18, 27</p>
+</div></article>
+<article class="qc" id="m72" data-i="72">
+<div class="qh"><span class="qn">Q72</span><span>Series Completion &amp; Alphabet Tests</span></div>
+<div class="stem">Find the next term: 7, 14, 28, 56, ?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>128</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>112</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>84</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>98</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) 112</div><p>Each term is twice the one before it, so the next is 56 &times; 2.</p>
+<p class="src">Rebuilt from: 2024 bank, number series</p>
+</div></article>
+<article class="qc" id="m73" data-i="73">
+<div class="qh"><span class="qn">Q73</span><span>Series Completion &amp; Alphabet Tests</span></div>
+<div class="stem">Find the missing term: 3, 8, 15, 24, ?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>36</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>32</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>35</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>33</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 35</div><p>The differences are 5, 7, 9, so the next is +11. Equivalently the terms are n<sup>2</sup> &minus; 1.</p>
+<p class="src">Rebuilt from: 2025 June 24 Shift 1 Q8, 2, 6, 12, 20</p>
+</div></article>
+<article class="qc" id="m74" data-i="74">
+<div class="qh"><span class="qn">Q74</span><span>Series Completion &amp; Alphabet Tests</span></div>
+<div class="stem">Complete the letter series: B, E, H, K, ?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>O</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>N</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>M</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>L</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) N</div><p>Each letter is three places after the one before: B(2), E(5), H(8), K(11), N(14).</p>
+<p class="src">Rebuilt from: 2023 Q?, letter-cluster series TULG, WRPC</p>
+</div></article>
+<article class="qc" id="m75" data-i="75">
+<div class="qh"><span class="qn">Q75</span><span>Series Completion &amp; Alphabet Tests</span></div>
+<div class="stem">Which letter is the 8th to the left of the 20th letter from the left of the alphabet?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>N</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>L</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>M</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>K</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) L</div><p>The 20th from the left is T; eight to its left is the 12th letter, L.</p>
+<p class="src">Rebuilt from: 2023 Q?, which letter will come at the place of the question mark</p>
+</div></article>
+<article class="qc" id="m76" data-i="76">
+<div class="qh"><span class="qn">Q76</span><span>Series Completion &amp; Alphabet Tests</span></div>
+<div class="stem">Arrange in dictionary order: 1. Prudent  2. Provoke  3.Proverb  4. Prudence</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>3, 2, 1, 4</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>2, 3, 4, 1</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>3, 2, 4, 1</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>2, 3, 1, 4</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 3, 2, 4, 1</div><p>All share <i>Pro</i>/<i>Pru</i>. Compare the fourth letter: Prov&hellip; before Prud&hellip;, then Proverb before Provoke, and Prudence before Prudent.</p>
+<p class="src">Rebuilt from: 2023 Q?, arrange the words as per dictionary order</p>
+</div></article>
+<article class="qc" id="m77" data-i="77">
+<div class="qh"><span class="qn">Q77</span><span>Series Completion &amp; Alphabet Tests</span></div>
+<div class="stem">Which word cannot be formed from the letters of TRANSPORTATION?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>STATION</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>PORTION</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>RATION</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>PRINTER</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) PRINTER</div><p>TRANSPORTATION has no E, and PRINTER needs one.</p>
+<p class="src">Rebuilt from: 2023 Q?, a word that cannot be formed from the given letters</p>
+</div></article>
+<article class="qc" id="m78" data-i="78">
+<div class="qh"><span class="qn">Q78</span><span>Analogy, Classification &amp; Chart Logic</span></div>
+<div class="stem">Thermometer : Temperature :: Barometer : ?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>Rainfall</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>Altitude</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>Pressure</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>Humidity</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) Pressure</div><p>Each instrument measures the quantity named, so say the relationship in words and test it.</p>
+<p class="src">Rebuilt from: 2023 Q?, Distance : Odometer</p>
+</div></article>
+<article class="qc" id="m79" data-i="79">
+<div class="qh"><span class="qn">Q79</span><span>Analogy, Classification &amp; Chart Logic</span></div>
+<div class="stem">Doctor : Hospital :: Teacher : ?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>Lesson</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>School</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>Student</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>Book</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) School</div><p>The relationship is worker to workplace, not worker to the person served.</p>
+<p class="src">Rebuilt from: 2023 Q?, select the related word</p>
+</div></article>
+<article class="qc" id="m80" data-i="80">
+<div class="qh"><span class="qn">Q80</span><span>Analogy, Classification &amp; Chart Logic</span></div>
+<div class="stem">5 : 30 :: 8 : ?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>56</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>72</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>48</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>64</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) 72</div><p>n : n(n + 1), since 5 &times; 6 = 30, so 8 &times; 9 = 72.</p>
+<p class="src">Rebuilt from: 2023 Q?, select the related number</p>
+</div></article>
+<article class="qc" id="m81" data-i="81">
+<div class="qh"><span class="qn">Q81</span><span>Analogy, Classification &amp; Chart Logic</span></div>
+<div class="stem">Three of these belong together. Find the odd one out:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>Carrot</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>Cabbage</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>Spinach</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>Lettuce</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) Carrot</div><p>Cabbage, spinach and lettuce are all leafy vegetables; the carrot is a root vegetable.</p>
+<p class="src">Rebuilt from: 2023 Q?, find the odd word pair</p>
+</div></article>
+<article class="qc" id="m82" data-i="82">
+<div class="qh"><span class="qn">Q82</span><span>Analogy, Classification &amp; Chart Logic</span></div>
+<div class="stem">The average of 10 numbers is 24. If one number recorded as 36 was actually 63, the correct average is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>26.7</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>24.0</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>27.0</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>25.5</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) 26.7</div><p>The total rises by 63 &minus; 36 = 27, spread over 10 numbers: 24 + 2.7.</p>
+<p class="src">Rebuilt from: 2022 Q?, the average marks of 50 students</p>
+</div></article>
+<article class="qc" id="m83" data-i="83">
+<div class="qh"><span class="qn">Q83</span><span>Coding-Decoding &amp; Blood Relations</span></div>
+<div class="stem">In a certain code, RAIN is written as SBJO. How is CLOUD written?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>DMPVE</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>DMPUE</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>CMPVE</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>DNPVE</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) DMPVE</div><p>Each letter moves one place forward in the alphabet.</p>
+<p class="src">Rebuilt from: 2025 June 24 Shift 2 Q9, CAT is written as DBU</p>
+</div></article>
+<article class="qc" id="m84" data-i="84">
+<div class="qh"><span class="qn">Q84</span><span>Coding-Decoding &amp; Blood Relations</span></div>
+<div class="stem">If 3 # 4 = 25 and 5 # 12 = 169, then 8 # 15 = ?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>289</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>225</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>169</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>196</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) 289</div><p>a # b = (a<sup>2</sup> + b<sup>2</sup>), and 64 + 225 = 289.</p>
+<p class="src">Rebuilt from: 2023 Q?, if 5 # 6 = 121 and 10 # 8 = 324</p>
+</div></article>
+<article class="qc" id="m85" data-i="85">
+<div class="qh"><span class="qn">Q85</span><span>Coding-Decoding &amp; Blood Relations</span></div>
+<div class="stem">Pointing to a woman, Ravi said, &ldquo;She is the only daughter of my grandfather's only son.&rdquo; How is she related to Ravi?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>Cousin</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>Sister</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>Mother</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>Aunt</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) Sister</div><p>His grandfather's only son is Ravi's father, so the woman is his father's only daughter. Work backwards from the last clause.</p>
+<p class="src">Rebuilt from: 2023 Q?, pointing to a photograph</p>
+</div></article>
+<article class="qc" id="m86" data-i="86">
+<div class="qh"><span class="qn">Q86</span><span>Logical Deduction &amp; Syllogism</span></div>
+<div class="stem">Statements: All pens are tools. Some tools are sharp.<br>Which conclusion must follow?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>All pens are sharp</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>Some pens are sharp</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>No pen is sharp</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>None of the conclusions follows</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) None of the conclusions follows</div><p>The sharp tools need not be the pens. A conclusion must hold in <i>every</i> arrangement consistent with the premises.</p>
+<p class="src">Rebuilt from: 2025 June 23 Shift 2 Q11, all roses are flowers</p>
+</div></article>
+<article class="qc" id="m87" data-i="87">
+<div class="qh"><span class="qn">Q87</span><span>Logical Deduction &amp; Syllogism</span></div>
+<div class="stem">Statements: No cat is a dog. All dogs are animals.<br>Which conclusion must follow?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>No animal is a cat</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>All animals are dogs</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>Some cats are dogs</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>Some animals are not cats</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) Some animals are not cats</div><p>Dogs are animals and no dog is a cat, so at least those animals are not cats. The stronger universal does not follow.</p>
+<p class="src">Rebuilt from: 2025 June 25 Shift 1 Q8, all flowers are beautiful</p>
+</div></article>
+<article class="qc" id="m88" data-i="88">
+<div class="qh"><span class="qn">Q88</span><span>Logical Deduction &amp; Syllogism</span></div>
+<div class="stem">70% of the employees of a firm own a car. Mr Shah works at the firm. It follows that:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>nothing definite can be said about whether Mr Shah owns a car</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>Mr Shah owns a car</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>Mr Shah does not own a car</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>Mr Shah owns more than one car</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) nothing definite can be said about whether Mr Shah owns a car</div><p>A statistical statement about a group says nothing certain about a named member of it.</p>
+<p class="src">Rebuilt from: 2023 Q?, 60% of government employees went on strike</p>
+</div></article>
+<article class="qc" id="m89" data-i="89">
+<div class="qh"><span class="qn">Q89</span><span>Arrangements &amp; Puzzles</span></div>
+<div class="stem">Five friends sit in a row. C is to the right of A but to the left of B. D is to the left of A. E is at the extreme right. Who is in the middle?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>A</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>B</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>D</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>C</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) C</div><p>D, A, C, B, E from left to right, so the middle seat is C's. Start from the clue that fixes a position outright - here E at the extreme right.</p>
+<p class="src">Rebuilt from: 2023 Q?, five friends bought cars priced differently</p>
+</div></article>
+<article class="qc" id="m90" data-i="90">
+<div class="qh"><span class="qn">Q90</span><span>Series Completion &amp; Alphabet Tests</span></div>
+<div class="stem">Find the next term: 1, 1, 2, 3, 5, 8, ?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>12</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>15</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>13</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>11</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 13</div><p>Each term is the sum of the two before it.</p>
+<p class="src">Rebuilt from: 2025 June 26 Shift 2 Q14, a sequence defined by a recurrence</p>
+</div></article>
+<div class="sec">Mathematics</div>
+<article class="qc" id="m91" data-i="91">
+<div class="qh"><span class="qn">Q91</span><span>Trigonometric Functions, Identities &amp; Equations</span></div>
+<div class="stem">The value of sin 15&deg; cos 15&deg; is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>1/2</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>&radic;3/4</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>1/8</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>1/4</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) 1/4</div><p>sin15&deg;cos15&deg; = &frac12; sin30&deg; = &frac12; &times; &frac12;.</p>
+<p class="src">Rebuilt from: 2025 May 30 Shift 1 Q4, sin75cos15 + cos75sin15</p>
+</div></article>
+<article class="qc" id="m92" data-i="92">
+<div class="qh"><span class="qn">Q92</span><span>Trigonometric Functions, Identities &amp; Equations</span></div>
+<div class="stem">If tan&theta; + cot&theta; = 3, then tan<sup>2</sup>&theta; + cot<sup>2</sup>&theta; equals:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>11</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>5</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>7</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>9</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 7</div><p>(t + 1/t)<sup>2</sup> = t<sup>2</sup> + 1/t<sup>2</sup> + 2, so the answer is 9 &minus; 2.</p>
+<p class="src">Rebuilt from: 2025 May 30 Shift 2 Q3, tan&amp;theta; + cot&amp;theta; = 4</p>
+</div></article>
+<article class="qc" id="m93" data-i="93">
+<div class="qh"><span class="qn">Q93</span><span>Trigonometric Functions, Identities &amp; Equations</span></div>
+<div class="stem">The general solution of sin&theta; = 1/2 is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>&theta; = n&pi; + (&minus;1)<sup>n</sup>&pi;/6</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>&theta; = 2n&pi; &plusmn; &pi;/6</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>&theta; = n&pi; + &pi;/6</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>&theta; = n&pi;/2 + &pi;/6</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) &theta; = n&pi; + (&minus;1)<sup>n</sup>&pi;/6</div><p>For sin&theta; = sin&alpha; the general solution is n&pi; + (&minus;1)<sup>n</sup>&alpha;, with &alpha; = &pi;/6.</p>
+<p class="src">Rebuilt from: 2022 Q?, general value of &amp;theta; from sec&amp;sup2;&amp;theta;</p>
+</div></article>
+<article class="qc" id="m94" data-i="94">
+<div class="qh"><span class="qn">Q94</span><span>Trigonometric Functions, Identities &amp; Equations</span></div>
+<div class="stem">From the top of a 40 m tower the angle of depression of a point on the ground is 30&deg;. The distance of the point from the foot of the tower is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>20&radic;3 m</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>80 m</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>40&radic;3 m</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>40/&radic;3 m</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 40&radic;3 m</div><p>tan30&deg; = 40/d, so d = 40/tan30&deg; = 40&radic;3 m.</p>
+<p class="src">Rebuilt from: 2025 May 26 Shift 1 Q9, angles of depression from a 50 m building</p>
+</div></article>
+<article class="qc" id="m95" data-i="95">
+<div class="qh"><span class="qn">Q95</span><span>Permutations, Combinations &amp; Binomial Theorem</span></div>
+<div class="stem">The number of ways of arranging the letters of the word BANANA is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>360</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>720</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>60</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>120</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 60</div><p>6 letters with A three times and N twice: 6!/(3!2!) = 720/12.</p>
+<p class="src">Rebuilt from: 2024 bank, arrangements of HAVANA</p>
+</div></article>
+<article class="qc" id="m96" data-i="96">
+<div class="qh"><span class="qn">Q96</span><span>Permutations, Combinations &amp; Binomial Theorem</span></div>
+<div class="stem">The coefficient of x<sup>3</sup> in the expansion of (1 + x)<sup>7</sup> is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>21</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>42</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>7</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>35</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) 35</div><p><sup>7</sup>C<sub>3</sub> = 35.</p>
+<p class="src">Rebuilt from: 2024 bank, term independent of x in (1+x)&amp;#8319;(1+1/x)&amp;#8319;</p>
+</div></article>
+<article class="qc" id="m97" data-i="97">
+<div class="qh"><span class="qn">Q97</span><span>Permutations, Combinations &amp; Binomial Theorem</span></div>
+<div class="stem">In how many ways can 6 people be seated around a circular table?</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>60</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>120</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>720</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>24</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) 120</div><p>Fixing one person, the rest arrange in (6 &minus; 1)! = 120 ways.</p>
+<p class="src">Rebuilt from: 2024 bank, 10 friends at two round tables</p>
+</div></article>
+<article class="qc" id="m98" data-i="98">
+<div class="qh"><span class="qn">Q98</span><span>Sets, Relations &amp; Functions</span></div>
+<div class="stem">If n(A) = 20, n(B) = 15 and n(A &cap; B) = 5, then n(A &cup; B) is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>35</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>25</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>40</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>30</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) 30</div><p>n(A &cup; B) = 20 + 15 &minus; 5.</p>
+<p class="src">Rebuilt from: 2024 bank, 1003 families of Calcutta</p>
+</div></article>
+<article class="qc" id="m99" data-i="99">
+<div class="qh"><span class="qn">Q99</span><span>Sets, Relations &amp; Functions</span></div>
+<div class="stem">The domain of f(x) = 1/&radic;(x &minus; 3) is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>(3, &infin;)</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>[3, &infin;)</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>(&minus;&infin;, 3)</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>&real; &minus; {3}</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) (3, &infin;)</div><p>The radicand must be positive &mdash; strictly, because it also sits in a denominator.</p>
+<p class="src">Rebuilt from: 2025 May 29 Shift 2 Q3, domain of &amp;radic;(log(1&amp;minus;x&amp;sup2;))</p>
+</div></article>
+<article class="qc" id="m100" data-i="100">
+<div class="qh"><span class="qn">Q100</span><span>Sets, Relations &amp; Functions</span></div>
+<div class="stem">If f(x) = 2x + 3, then f<sup>&minus;1</sup>(x) is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>(x + 3)/2</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>2x &minus; 3</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>1/(2x + 3)</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>(x &minus; 3)/2</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) (x &minus; 3)/2</div><p>Set y = 2x + 3 and solve for x.</p>
+<p class="src">Rebuilt from: 2024 bank, g&amp;thinsp;&amp;omicron;&amp;thinsp;f composition item</p>
+</div></article>
+<article class="qc" id="m101" data-i="101">
+<div class="qh"><span class="qn">Q101</span><span>Probability</span></div>
+<div class="stem">A card is drawn from a well-shuffled pack of 52. The probability that it is a face card is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>4/13</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>1/4</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>3/13</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>1/13</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 3/13</div><p>There are 12 face cards, so 12/52 = 3/13.</p>
+<p class="src">Rebuilt from: 2024 bank, probability of a diamond</p>
+</div></article>
+<article class="qc" id="m102" data-i="102">
+<div class="qh"><span class="qn">Q102</span><span>Probability</span></div>
+<div class="stem">Two dice are thrown. The probability that the sum is 8 is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>7/36</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>5/36</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>1/6</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>1/9</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) 5/36</div><p>The favourable outcomes are (2,6), (3,5), (4,4), (5,3), (6,2).</p>
+<p class="src">Rebuilt from: 2025 May 28 Shift 2 Q7, sum at least 10</p>
+</div></article>
+<article class="qc" id="m103" data-i="103">
+<div class="qh"><span class="qn">Q103</span><span>Matrices &amp; Determinants</span></div>
+<div class="stem">If A is a 3 &times; 3 matrix with |A| = 4, then |2A| is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>32</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>8</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>4</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>64</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) 32</div><p>|kA| = k<sup>n</sup>|A| for an n &times; n matrix, so 2<sup>3</sup> &times; 4.</p>
+<p class="src">Rebuilt from: 2025 May 27 Shift 2 Q1, determinant of the adjoint of A&amp;sup2;</p>
+</div></article>
+<article class="qc" id="m104" data-i="104">
+<div class="qh"><span class="qn">Q104</span><span>Matrices &amp; Determinants</span></div>
+<div class="stem">The system x + y = 2, 2x + 2y = 5 has:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>a unique solution</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>infinitely many solutions</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>exactly two solutions</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>no solution</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) no solution</div><p>The coefficient determinant is zero but the equations are inconsistent &mdash; the lines are parallel and distinct.</p>
+<p class="src">Rebuilt from: 2024 May 23, matrices: when is the solution not defined</p>
+</div></article>
+<article class="qc" id="m105" data-i="105">
+<div class="qh"><span class="qn">Q105</span><span>Complex Numbers</span></div>
+<div class="stem">The modulus of the complex number 3 &minus; 4i is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>1</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>25</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>5</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>7</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 5</div><p>|z| = &radic;(3<sup>2</sup> + 4<sup>2</sup>).</p>
+<p class="src">Rebuilt from: 2024 bank, |z1| = 2, |z2| = 3, |z3| = 4</p>
+</div></article>
+<article class="qc" id="m106" data-i="106">
+<div class="qh"><span class="qn">Q106</span><span>Complex Numbers</span></div>
+<div class="stem">If &omega; is a non-real cube root of unity, then 1 + &omega; + &omega;<sup>2</sup> equals:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>&omega;</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>3</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>0</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>1</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 0</div><p>The three cube roots of unity sum to zero, which collapses most identities in one line.</p>
+<p class="src">Rebuilt from: 2024 bank, x&lt;sup&gt;2007&lt;/sup&gt; + x&lt;sup&gt;&amp;minus;2007&lt;/sup&gt;</p>
+</div></article>
+<article class="qc" id="m107" data-i="107">
+<div class="qh"><span class="qn">Q107</span><span>Applications of Derivatives</span></div>
+<div class="stem">The slope of the tangent to y = x<sup>3</sup> &minus; 2x at x = 2 is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>6</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>8</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>10</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>4</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 10</div><p>dy/dx = 3x<sup>2</sup> &minus; 2 = 12 &minus; 2.</p>
+<p class="src">Rebuilt from: 2025 May 28 Shift 2 Q6, tangent to y = x&amp;sup3; &amp;minus; 3x + 1</p>
+</div></article>
+<article class="qc" id="m108" data-i="108">
+<div class="qh"><span class="qn">Q108</span><span>Applications of Derivatives</span></div>
+<div class="stem">The function f(x) = x<sup>3</sup> &minus; 3x has a local maximum at:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>x = 1</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>x = 0</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>x = 3</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>x = &minus;1</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) x = &minus;1</div><p>f&prime; = 3x<sup>2</sup> &minus; 3 vanishes at x = &plusmn;1, and f&prime;&prime; = 6x is negative at x = &minus;1.</p>
+<p class="src">Rebuilt from: 2024 bank, maxima and minima item</p>
+</div></article>
+<article class="qc" id="m109" data-i="109">
+<div class="qh"><span class="qn">Q109</span><span>Indefinite Integration</span></div>
+<div class="stem">&int; sec<sup>2</sup>x dx equals:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>sec x tan x + C</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>ln|sec x| + C</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>tan x + C</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>cot x + C</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) tan x + C</div><p>This is a standard integral &mdash; the derivative of tan x is sec<sup>2</sup>x.</p>
+<p class="src">Rebuilt from: 2024 bank, standard integrals set</p>
+</div></article>
+<article class="qc" id="m110" data-i="110">
+<div class="qh"><span class="qn">Q110</span><span>Indefinite Integration</span></div>
+<div class="stem">&int; x e<sup>x</sup> dx equals:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>x<sup>2</sup>e<sup>x</sup>/2 + C</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>e<sup>x</sup> + C</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>e<sup>x</sup>(x &minus; 1) + C</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>e<sup>x</sup>(x + 1) + C</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) e<sup>x</sup>(x &minus; 1) + C</div><p>Integration by parts with u = x and dv = e<sup>x</sup>dx gives xe<sup>x</sup> &minus; e<sup>x</sup>.</p>
+<p class="src">Rebuilt from: 2025 May 28 Shift 1 Q1</p>
+</div></article>
+<article class="qc" id="m111" data-i="111">
+<div class="qh"><span class="qn">Q111</span><span>Sequences &amp; Series</span></div>
+<div class="stem">The 10th term of the arithmetic progression 5, 9, 13, … is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>45</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>37</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>49</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>41</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) 41</div><p>a + 9d = 5 + 9(4).</p>
+<p class="src">Rebuilt from: 2025 May 30 Shift 1 Q1, 5th and 12th terms of an AP</p>
+</div></article>
+<article class="qc" id="m112" data-i="112">
+<div class="qh"><span class="qn">Q112</span><span>Sequences &amp; Series</span></div>
+<div class="stem">The sum of the infinite geometric series 9 + 3 + 1 + … is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>12</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>15</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>18</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>13.5</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) 13.5</div><p>S<sub>&infin;</sub> = a/(1 &minus; r) = 9/(1 &minus; 1/3) = 27/2.</p>
+<p class="src">Rebuilt from: 2025 May 28 Shift 2 Q10</p>
+</div></article>
+<article class="qc" id="m113" data-i="113">
+<div class="qh"><span class="qn">Q113</span><span>Straight Lines &amp; Coordinate Basics</span></div>
+<div class="stem">The distance of the point (3, 4) from the line 3x + 4y &minus; 5 = 0 is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>20</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>4</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>5</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>2</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) 4</div><p>|3(3) + 4(4) &minus; 5|/&radic;(9 + 16) = 20/5.</p>
+<p class="src">Rebuilt from: 2024 May 22, distance of a point from a line</p>
+</div></article>
+<article class="qc" id="m114" data-i="114">
+<div class="qh"><span class="qn">Q114</span><span>Straight Lines &amp; Coordinate Basics</span></div>
+<div class="stem">The lines 2x + 3y = 5 and 3x &minus; 2y = 7 are:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>inclined at 45&deg;</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>perpendicular</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>parallel</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>coincident</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) perpendicular</div><p>The slopes are &minus;2/3 and 3/2, whose product is &minus;1.</p>
+<p class="src">Rebuilt from: 2025 May 27 Shift 2 Q6, slope of a line through two points</p>
+</div></article>
+<article class="qc" id="m115" data-i="115">
+<div class="qh"><span class="qn">Q115</span><span>Conic Sections</span></div>
+<div class="stem">The length of the latus rectum of the parabola y<sup>2</sup> = 12x is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>6</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>3</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>24</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>12</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) 12</div><p>For y<sup>2</sup> = 4ax the latus rectum is 4a, and here 4a = 12.</p>
+<p class="src">Rebuilt from: 2024 bank, normal to a parabola y&amp;sup2; = 8x</p>
+</div></article>
+<article class="qc" id="m116" data-i="116">
+<div class="qh"><span class="qn">Q116</span><span>Conic Sections</span></div>
+<div class="stem">The eccentricity of the ellipse x<sup>2</sup>/25 + y<sup>2</sup>/16 = 1 is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>9/25</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>3/5</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>4/5</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>5/4</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) 3/5</div><p>b<sup>2</sup> = a<sup>2</sup>(1 &minus; e<sup>2</sup>): 16 = 25(1 &minus; e<sup>2</sup>), so e<sup>2</sup> = 9/25.</p>
+<p class="src">Rebuilt from: 2026 May 25 Shift 2 Q11, eccentricity of an ellipse</p>
+</div></article>
+<article class="qc" id="m117" data-i="117">
+<div class="qh"><span class="qn">Q117</span><span>Limits, Continuity &amp; Differentiability</span></div>
+<div class="stem">lim<sub>x&rarr;0</sub> (sin 5x)/x equals:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>5</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>1</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>1/5</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>0</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) 5</div><p>Write it as 5 &times; (sin5x)/(5x), and the bracket tends to 1.</p>
+<p class="src">Rebuilt from: 2025 May 29 Shift 2 Q8, limit of (&amp;radic;(1+x) &amp;minus; &amp;radic;(1&amp;minus;x))/x</p>
+</div></article>
+<article class="qc" id="m118" data-i="118">
+<div class="qh"><span class="qn">Q118</span><span>Limits, Continuity &amp; Differentiability</span></div>
+<div class="stem">The function f(x) = |x &minus; 2| is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>discontinuous at x = 2</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>neither continuous nor differentiable anywhere</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>continuous everywhere but not differentiable at x = 2</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>differentiable everywhere</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) continuous everywhere but not differentiable at x = 2</div><p>A modulus has a corner, not a break: the one-sided derivatives are &minus;1 and +1.</p>
+<p class="src">Rebuilt from: 2024 bank, continuity and differentiability item</p>
+</div></article>
+<article class="qc" id="m119" data-i="119">
+<div class="qh"><span class="qn">Q119</span><span>Differential Equations</span></div>
+<div class="stem">The order and degree of (d<sup>2</sup>y/dx<sup>2</sup>)<sup>3</sup> + (dy/dx)<sup>4</sup> = 0 are:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>2 and 3</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>3 and 2</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>2 and 4</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>3 and 4</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (A) 2 and 3</div><p>Order is the highest derivative present, degree is its power once the equation is free of radicals in the derivatives.</p>
+<p class="src">Rebuilt from: 2024 May 23, x = log p and y = 1/p differential equation</p>
+</div></article>
+<article class="qc" id="m120" data-i="120">
+<div class="qh"><span class="qn">Q120</span><span>3-D Geometry</span></div>
+<div class="stem">The direction cosines of the line joining (1, 2, 3) and (3, 4, 5) are proportional to:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>3, 4, 5</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>1, 1, 1</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>1, 2, 3</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>2, 4, 6</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) 1, 1, 1</div><p>The direction ratios are the differences 2, 2, 2, which reduce to 1, 1, 1.</p>
+<p class="src">Rebuilt from: 2024 bank, projection of the line joining two points</p>
+</div></article>
+<article class="qc" id="m121" data-i="121">
+<div class="qh"><span class="qn">Q121</span><span>Circles</span></div>
+<div class="stem">The centre of the circle x<sup>2</sup> + y<sup>2</sup> &minus; 4x + 6y &minus; 12 = 0 is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>(&minus;4, 6)</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>(2, &minus;3)</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>(&minus;2, 3)</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>(4, &minus;6)</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) (2, &minus;3)</div><p>For x<sup>2</sup> + y<sup>2</sup> + 2gx + 2fy + c = 0 the centre is (&minus;g, &minus;f), with g = &minus;2 and f = 3.</p>
+<p class="src">Rebuilt from: 2025 May 28 Shift 2 Q5, circle through three points</p>
+</div></article>
+<article class="qc" id="m122" data-i="122">
+<div class="qh"><span class="qn">Q122</span><span>Inverse Trigonometric Functions</span></div>
+<div class="stem">The value of sin<sup>&minus;1</sup>(1/2) + cos<sup>&minus;1</sup>(1/2) is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>&pi;</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>&pi;/2</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>&pi;/3</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>&pi;/6</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) &pi;/2</div><p>sin<sup>&minus;1</sup>x + cos<sup>&minus;1</sup>x = &pi;/2 for every x in [&minus;1, 1].</p>
+<p class="src">Rebuilt from: 2024 bank, tan&lt;sup&gt;&amp;minus;1&lt;/sup&gt; addition item</p>
+</div></article>
+<article class="qc" id="m123" data-i="123">
+<div class="qh"><span class="qn">Q123</span><span>Area under Curves</span></div>
+<div class="stem">The area bounded by y = x<sup>2</sup>, the x-axis and the lines x = 0 and x = 3 is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>3</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>18</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>9</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>27</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 9</div><p>&int;<sub>0</sub><sup>3</sup>x<sup>2</sup>dx = x<sup>3</sup>/3 from 0 to 3.</p>
+<p class="src">Rebuilt from: 2025 May 26 Shift 2 Q12, area bounded by y = x&amp;sup2; and y = 4</p>
+</div></article>
+<article class="qc" id="m124" data-i="124">
+<div class="qh"><span class="qn">Q124</span><span>Mathematical Logic &amp; Modelling</span></div>
+<div class="stem">The contrapositive of &ldquo;if it rains, the match is cancelled&rdquo; is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>if the match is cancelled, it rains</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>if it does not rain, the match is not cancelled</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>it rains and the match is not cancelled</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>if the match is not cancelled, it does not rain</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) if the match is not cancelled, it does not rain</div><p>The contrapositive of p &rarr; q is ~q &rarr; ~p, and it is the only one of the four always equivalent to the original.</p>
+<p class="src">Rebuilt from: 2024 bank, negation of a Boolean expression</p>
+</div></article>
+<article class="qc" id="m125" data-i="125">
+<div class="qh"><span class="qn">Q125</span><span>Quadratic Equations &amp; Theory of Equations</span></div>
+<div class="stem">If the roots of x<sup>2</sup> &minus; 6x + k = 0 are equal, then k is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>3</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>36</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>9</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>6</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 9</div><p>The discriminant 36 &minus; 4k must vanish.</p>
+<p class="src">Rebuilt from: 2025 May 28 Shift 2 Q1, x&amp;sup2; &amp;minus; 5x + k with equal roots</p>
+</div></article>
+<article class="qc" id="m126" data-i="126">
+<div class="qh"><span class="qn">Q126</span><span>Statistics</span></div>
+<div class="stem">The mean of 10 observations is 15. If each is increased by 4, the new mean is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>19/10</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>19</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>15</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>60</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (B) 19</div><p>Adding a constant to every observation shifts the mean by that constant.</p>
+<p class="src">Rebuilt from: 2024 bank, the mean of n items is X</p>
+</div></article>
+<article class="qc" id="m127" data-i="127">
+<div class="qh"><span class="qn">Q127</span><span>Vectors</span></div>
+<div class="stem">If <b>a</b> = 2<b>i</b> + 3<b>j</b> and <b>b</b> = 3<b>i</b> &minus; 2<b>j</b>, then <b>a</b> &middot; <b>b</b> is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>12</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>13</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>5</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>0</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) 0</div><p>6 &minus; 6 = 0, so the two vectors are perpendicular.</p>
+<p class="src">Rebuilt from: 2025 June 22 Shift 2 Q6, dot product of two vectors</p>
+</div></article>
+<article class="qc" id="m128" data-i="128">
+<div class="qh"><span class="qn">Q128</span><span>Differentiation</span></div>
+<div class="stem">If y = e<sup>2x</sup>, then dy/dx is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>e<sup>2x</sup></li>
+<li class="opt" data-k="B"><span class="k">(B)</span>2e<sup>x</sup></li>
+<li class="opt" data-k="C"><span class="k">(C)</span>e<sup>2x</sup>/2</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>2e<sup>2x</sup></li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) 2e<sup>2x</sup></div><p>Chain rule: differentiate the exponential and multiply by the derivative of the exponent.</p>
+<p class="src">Rebuilt from: 2025 May 30 Shift 2 Q7, derivative of e&lt;sup&gt;2x&lt;/sup&gt;sin x</p>
+</div></article>
+<article class="qc" id="m129" data-i="129">
+<div class="qh"><span class="qn">Q129</span><span>Definite Integrals &amp; Properties</span></div>
+<div class="stem">&int;<sub>&minus;2</sub><sup>2</sup> x<sup>3</sup> dx equals:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>8</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>16</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>4</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>0</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (D) 0</div><p>x<sup>3</sup> is odd and the limits are symmetric about the origin.</p>
+<p class="src">Rebuilt from: 2024 bank, definite integral of an odd function</p>
+</div></article>
+<article class="qc" id="m130" data-i="130">
+<div class="qh"><span class="qn">Q130</span><span>Logarithms, Inequalities &amp; Number Theory</span></div>
+<div class="stem">If log<sub>3</sub>x = 4, then x is:</div>
+<ul class="opts">
+<li class="opt" data-k="A"><span class="k">(A)</span>64</li>
+<li class="opt" data-k="B"><span class="k">(B)</span>27</li>
+<li class="opt" data-k="C"><span class="k">(C)</span>81</li>
+<li class="opt" data-k="D"><span class="k">(D)</span>12</li>
+</ul>
+<div class="sol"><div class="ans">Answer: (C) 81</div><p>x = 3<sup>4</sup>.</p>
+<p class="src">Rebuilt from: 2025 June 25 Shift 1 Q?, log&lt;sub&gt;8&lt;/sub&gt;x = 1/3</p>
+</div></article>
+</div>
+<p class="foot">Questions in <code>src/mock_*.py</code>, checked by <code>src/verify_mocks.py</code>. Nothing here is an official BITSAT paper.</p>
+</div>
+<script>
+(function(){
+ var KEY='bitsat-mock-1-v1', MIN=180, N=130;
+ var ANS={"1": "B", "2": "D", "3": "D", "4": "B", "5": "D", "6": "D", "7": "D", "8": "A", "9": "C", "10": "B", "11": "C", "12": "C", "13": "D", "14": "A", "15": "B", "16": "D", "17": "B", "18": "B", "19": "C", "20": "C", "21": "B", "22": "A", "23": "D", "24": "C", "25": "C", "26": "A", "27": "C", "28": "A", "29": "A", "30": "A", "31": "B", "32": "C", "33": "A", "34": "C", "35": "C", "36": "C", "37": "B", "38": "D", "39": "A", "40": "B", "41": "C", "42": "B", "43": "B", "44": "D", "45": "C", "46": "A", "47": "A", "48": "D", "49": "A", "50": "A", "51": "A", "52": "A", "53": "A", "54": "C", "55": "C", "56": "C", "57": "A", "58": "D", "59": "C", "60": "B", "61": "B", "62": "B", "63": "B", "64": "D", "65": "C", "66": "B", "67": "C", "68": "B", "69": "C", "70": "A", "71": "D", "72": "B", "73": "C", "74": "B", "75": "B", "76": "C", "77": "D", "78": "C", "79": "B", "80": "B", "81": "A", "82": "A", "83": "A", "84": "A", "85": "B", "86": "D", "87": "D", "88": "A", "89": "D", "90": "C", "91": "D", "92": "C", "93": "A", "94": "C", "95": "C", "96": "D", "97": "B", "98": "D", "99": "A", "100": "D", "101": "C", "102": "B", "103": "A", "104": "D", "105": "C", "106": "C", "107": "C", "108": "D", "109": "C", "110": "C", "111": "D", "112": "D", "113": "B", "114": "B", "115": "D", "116": "B", "117": "A", "118": "C", "119": "A", "120": "B", "121": "B", "122": "B", "123": "C", "124": "D", "125": "C", "126": "B", "127": "D", "128": "D", "129": "D", "130": "C"}, SUBJ={"1": "Physics", "2": "Physics", "3": "Physics", "4": "Physics", "5": "Physics", "6": "Physics", "7": "Physics", "8": "Physics", "9": "Physics", "10": "Physics", "11": "Physics", "12": "Physics", "13": "Physics", "14": "Physics", "15": "Physics", "16": "Physics", "17": "Physics", "18": "Physics", "19": "Physics", "20": "Physics", "21": "Physics", "22": "Physics", "23": "Physics", "24": "Physics", "25": "Physics", "26": "Physics", "27": "Physics", "28": "Physics", "29": "Physics", "30": "Physics", "31": "Chemistry", "32": "Chemistry", "33": "Chemistry", "34": "Chemistry", "35": "Chemistry", "36": "Chemistry", "37": "Chemistry", "38": "Chemistry", "39": "Chemistry", "40": "Chemistry", "41": "Chemistry", "42": "Chemistry", "43": "Chemistry", "44": "Chemistry", "45": "Chemistry", "46": "Chemistry", "47": "Chemistry", "48": "Chemistry", "49": "Chemistry", "50": "Chemistry", "51": "Chemistry", "52": "Chemistry", "53": "Chemistry", "54": "Chemistry", "55": "Chemistry", "56": "Chemistry", "57": "Chemistry", "58": "Chemistry", "59": "Chemistry", "60": "Chemistry", "61": "English-Proficiency", "62": "English-Proficiency", "63": "English-Proficiency", "64": "English-Proficiency", "65": "English-Proficiency", "66": "English-Proficiency", "67": "English-Proficiency", "68": "English-Proficiency", "69": "English-Proficiency", "70": "English-Proficiency", "71": "Logical-Reasoning", "72": "Logical-Reasoning", "73": "Logical-Reasoning", "74": "Logical-Reasoning", "75": "Logical-Reasoning", "76": "Logical-Reasoning", "77": "Logical-Reasoning", "78": "Logical-Reasoning", "79": "Logical-Reasoning", "80": "Logical-Reasoning", "81": "Logical-Reasoning", "82": "Logical-Reasoning", "83": "Logical-Reasoning", "84": "Logical-Reasoning", "85": "Logical-Reasoning", "86": "Logical-Reasoning", "87": "Logical-Reasoning", "88": "Logical-Reasoning", "89": "Logical-Reasoning", "90": "Logical-Reasoning", "91": "Mathematics", "92": "Mathematics", "93": "Mathematics", "94": "Mathematics", "95": "Mathematics", "96": "Mathematics", "97": "Mathematics", "98": "Mathematics", "99": "Mathematics", "100": "Mathematics", "101": "Mathematics", "102": "Mathematics", "103": "Mathematics", "104": "Mathematics", "105": "Mathematics", "106": "Mathematics", "107": "Mathematics", "108": "Mathematics", "109": "Mathematics", "110": "Mathematics", "111": "Mathematics", "112": "Mathematics", "113": "Mathematics", "114": "Mathematics", "115": "Mathematics", "116": "Mathematics", "117": "Mathematics", "118": "Mathematics", "119": "Mathematics", "120": "Mathematics", "121": "Mathematics", "122": "Mathematics", "123": "Mathematics", "124": "Mathematics", "125": "Mathematics", "126": "Mathematics", "127": "Mathematics", "128": "Mathematics", "129": "Mathematics", "130": "Mathematics"};
+ var st=null;
+ function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } }
+ function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
+ function $(id){ return document.getElementById(id); }
+
+ function fmt(s){ s=Math.max(0,Math.round(s));
+   var h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60;
+   return (h?h+':':'')+(h?String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0'); }
+
+ function start(){
+   st={state:'running', deadline:Date.now()+MIN*60000, picks:{}};
+   save(); show('paper'); tick(); render();
+ }
+ function show(w){
+   $('gate').hidden = w!=='gate'; $('paper').hidden = w!=='paper';
+   $('bar').hidden = w!=='paper'; $('result').hidden = w!=='result';
+   if(w==='result') $('paper').hidden=false;
+ }
+ var timer=null;
+ function paint(){
+   // re-read the deadline from storage every time rather than capturing it, so the
+   // clock cannot drift and stops the moment the attempt is finalised elsewhere
+   var s=load();
+   if(!s||s.state!=='running'){ if(timer) clearInterval(timer); return false; }
+   var left=(s.deadline-Date.now())/1000;
+   $('clock').textContent=fmt(left);
+   if(left<=0){ if(timer) clearInterval(timer); finish(true); return false; }
+   return true;
+ }
+ function tick(){
+   if(timer) clearInterval(timer);
+   paint();                      // show the full time at once, not after the first tick
+   timer=setInterval(paint,500);
+ }
+ function render(){
+   document.querySelectorAll('.qc').forEach(function(card){
+     var i=card.dataset.i, pick=st.picks[i];
+     card.querySelectorAll('.opt').forEach(function(li){
+       li.classList.toggle('picked', li.dataset.k===pick); });
+   });
+   var done=Object.keys(st.picks).length;
+   $('count').textContent=done+' / '+N+' answered';
+ }
+ function finish(auto){
+   var s=load()||st; if(!s) return;
+   s.state='done'; st=s; save();
+   if(timer) clearInterval(timer);
+   var right=0,wrong=0,blank=0, per={};
+   Object.keys(SUBJ).forEach(function(k){ per[SUBJ[k]]=per[SUBJ[k]]||{r:0,w:0,b:0}; });
+   for(var i=1;i<=N;i++){
+     var p=s.picks[i], sub=SUBJ[i], c=per[sub];
+     if(!p){ blank++; c.b++; }
+     else if(p===ANS[i]){ right++; c.r++; }
+     else { wrong++; c.w++; }
+   }
+   var score=right*3+wrong*(-1);
+   var rows='';
+   Object.keys(per).forEach(function(k){ var c=per[k];
+     rows+='<tr><td>'+k.replace(/-/g,' ')+'</td><td class="n">'+c.r+'</td><td class="n">'+c.w+
+           '</td><td class="n">'+c.b+'</td><td class="n">'+(c.r*3+c.w*(-1))+'</td></tr>'; });
+   $('result').innerHTML='<h2>'+(auto?'Time up &mdash; paper submitted automatically':'Your paper')+
+     '</h2><p class="big">'+score+' <span>out of '+(N*3)+'</span></p>'+
+     '<p class="lede">'+right+' correct, '+wrong+' wrong, '+blank+' not attempted. '+
+     'Every question below now shows the answer and the working, right or wrong.</p>'+
+     '<table><thead><tr><th>Section</th><th class="n">Right</th><th class="n">Wrong</th>'+
+     '<th class="n">Blank</th><th class="n">Marks</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+     '<p><button class="pri" data-act="again">Clear and sit it again</button></p>';
+   document.querySelectorAll('.qc').forEach(function(card){
+     var i=card.dataset.i, pick=s.picks[i], ans=ANS[i];
+     card.classList.add('marked','open');
+     card.querySelectorAll('.opt').forEach(function(li){
+       if(li.dataset.k===ans) li.classList.add('right');
+       if(li.dataset.k===pick && pick!==ans) li.classList.add('wrong'); });
+   });
+   show('result');
+   window.scrollTo(0,0);          // the score must not be 130 questions below
+ }
+
+ document.addEventListener('click',function(ev){
+   var t=ev.target;
+   if(t.closest('[data-act=begin]')){ start(); return; }
+   if(t.closest('[data-act=submit]')){
+     var done=Object.keys(st.picks||{}).length;
+     if(done<N && !confirm((N-done)+' question'+(N-done===1?'':'s')+
+        ' are unanswered. Submit anyway?')) return;
+     finish(false); return; }
+   if(t.closest('[data-act=again]')){
+     try{ localStorage.removeItem(KEY); }catch(e){}
+     location.reload(); return; }
+   var li=t.closest('.opt');
+   if(li && st && st.state==='running'){
+     var card=li.closest('.qc'), i=card.dataset.i;
+     st.picks[i] = (st.picks[i]===li.dataset.k) ? undefined : li.dataset.k;
+     if(!st.picks[i]) delete st.picks[i];
+     save(); render(); }
+ });
+
+ // Recovery runs on load, not on unload: pagehide is unreliable, this is not.
+ var s=load();
+ if(s && s.state==='running'){
+   st=s;
+   if(Date.now()>=s.deadline){ finish(true); }
+   else { show('paper'); tick(); render(); }
+ } else if(s && s.state==='done'){
+   st=s; finish(false);
+ } else { show('gate'); }
+})();
+</script>
+</body></html>

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BITSAT English Proficiency — Revision Booklet</title>
+<style>
+:root{
+  --ink:#1a1a1a; --dim:#5b6470; --rule:#d8dde4; --bg:#ffffff; --panel:#f6f8fa;
+  --accent:#1f5d8c; --accent2:#0e7c6b; --warn:#9a3a1e; --soft:#eef3f8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+.wrap{max-width:52rem;margin:0 auto;padding:2.4rem 1.2rem 5rem;}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 .3rem;letter-spacing:-.01em}
+h1 .sub{display:block;font-size:.95rem;font-weight:400;color:var(--dim);margin-top:.45rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0}
+h2{font-size:1.28rem;margin:2.6rem 0 .6rem;padding-bottom:.3rem;border-bottom:2px solid var(--accent);}
+h3{font-size:1.06rem;margin:1.8rem 0 .4rem;color:var(--accent);}
+h4{font-size:.98rem;margin:1.2rem 0 .3rem;}
+p{margin:.55rem 0}
+a{color:var(--accent)}
+.lede{color:var(--dim);font-size:.96rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.note{background:var(--panel);border-left:3px solid var(--accent);padding:.7rem .9rem;
+  margin:1rem 0;font-size:.92rem;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.note b{color:var(--accent)}
+.warnbox{background:#fdf4f0;border-left:3px solid var(--warn);}
+.warnbox b{color:var(--warn)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+th,td{border-bottom:1px solid var(--rule);padding:.42rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;font-size:.82rem;text-transform:uppercase;
+  letter-spacing:.03em;color:var(--dim);border-bottom:2px solid var(--rule)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.unit td{background:#fbfcfd;font-weight:600}
+tbody tr:hover{background:#fcfdff}
+.bar{display:inline-block;height:.62rem;background:var(--accent);border-radius:1px;
+  vertical-align:middle;min-width:1px}
+.bar.r{background:var(--accent2);opacity:.65}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;
+  font-family:system-ui,sans-serif;background:var(--soft);color:var(--dim);
+  border-radius:3px;padding:.1rem .4rem;margin-right:.35rem}
+.tag.hot{background:#fdecea;color:#9a3a1e}
+.tag.core{background:#e7f2f8;color:var(--accent)}
+ul,ol{margin:.5rem 0 .5rem 1.15rem;padding:0}
+li{margin:.24rem 0}
+.concept{border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;margin:1rem 0;}
+.concept > .name{font-weight:700;font-size:1.02rem}
+.concept .idea{margin:.35rem 0 .1rem}
+.dm{text-align:center;margin:.7rem 0;font-size:1.02rem}
+.fr{display:inline-block;vertical-align:-0.52em;text-align:center;margin:0 .18em;line-height:1.12}
+.fr .nu{display:block;padding:0 .25em;border-bottom:1.3px solid currentColor}
+.fr .de{display:block;padding:0 .25em}
+.rad{white-space:nowrap}
+.rad .rx{border-top:1.3px solid currentColor;padding:0 .12em .02em}
+.vec{position:relative;white-space:nowrap}
+.vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.72em;font-size:.72em;text-align:center}
+.unit{font-style:normal;color:var(--dim)}
+.ex{background:var(--panel);border-radius:5px;padding:.7rem .9rem;margin:.7rem 0 .2rem;
+  font-size:.94rem}
+.ex .q{font-weight:600}
+.ex .s{margin-top:.4rem}
+.ex .a{margin-top:.4rem;font-weight:700;color:var(--accent2)}
+.trap{font-size:.89rem;color:var(--warn);margin-top:.45rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.asked{font-size:.86rem;color:var(--dim);margin:.5rem 0 0;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.asked li{margin:.18rem 0}
+.toc{columns:2;column-gap:2rem;font-size:.92rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.toc a{text-decoration:none}
+.toc div{break-inside:avoid;margin:.18rem 0}
+hr{border:0;border-top:1px solid var(--rule);margin:2.4rem 0}
+.foot{color:var(--dim);font-size:.85rem;margin-top:3rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--soft);
+  padding:.06em .3em;border-radius:3px}
+@media (max-width:640px){ .toc{columns:1} .wrap{padding:1.5rem .9rem 3rem} }
+@media print{
+  /* Paper, not a screen dump. The page box is set by the PDF builder (A4 with
+     real margins and a page number in the footer), so nothing here fights it. */
+  @page{ size:A4 }
+  body{font-size:10.2pt;line-height:1.5}
+  .wrap{max-width:none;padding:0}
+  h1{font-size:19pt} h2{font-size:13pt;margin-top:1.5em} h3{font-size:11pt}
+  /* a heading must not be the last thing on a sheet */
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  /* a chapter heading and its weightage line must travel with the first block
+     under them, or the heading is stranded alone at the foot of a sheet */
+  .chlede{break-after:avoid;page-break-after:avoid;break-inside:avoid}
+  .concept,.ex,.note,table,.dm{break-inside:avoid;page-break-inside:avoid}
+  p,li{orphans:3;widows:3}
+  /* the tints are what separate an example from the prose - keep them */
+  .concept,.ex,.note,th,tr.unit td,.bar{
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit;text-decoration:none}
+  .toc{columns:2}
+  .foot{border-top:1px solid var(--rule);padding-top:.5em}
+  /* opt-in: start every chapter on a fresh sheet (build_pdfs.py --chapter-breaks) */
+  body.chbreaks h2.ch{break-before:page;page-break-before:always}
+  body.chbreaks h2.ch:first-of-type{break-before:auto;page-break-before:auto}
+}
+</style>
+</head><body><div class="wrap">
+<h1>BITSAT English Proficiency — Revision Booklet<span class="sub">Concept, explanation, worked example. Ordered by how much of the paper each chapter has been worth. Generated by src/build_docs.py.</span></h1>
+<p class="lede">Every concept the BITSAT English Proficiency paper actually tests, explained and then shown working on an example. <b>5 chapters, 27 concepts, 14 worked examples.</b> Chapters are ordered by weightage, heaviest first, so reading top to bottom is reading in order of return.</p>
+<div class="note">The companion sheet <b>BITSAT-English-Proficiency-Concepts-and-Weightage.html</b> has the same chapters with the numbers behind that ordering, and real past questions for each.</div>
+<h2>Contents</h2><div class='toc'>
+<div><a href="#b-synonyms-antonyms-one-word-substitution">Synonyms, Antonyms &amp; One-word Substitution</a> <span style="color:var(--dim)">5.9</span></div>
+<div><a href="#b-grammar-sentence-correction">Grammar &amp; Sentence Correction</a> <span style="color:var(--dim)">1.4</span></div>
+<div><a href="#b-reading-comprehension">Reading Comprehension</a> <span style="color:var(--dim)">1.4</span></div>
+<div><a href="#b-rearrangement-sentence-improvement">Rearrangement &amp; Sentence Improvement</a> <span style="color:var(--dim)">1.4</span></div>
+<div><a href="#b-idioms-phrasal-verbs">Idioms &amp; Phrasal Verbs</a> <span style="color:var(--dim)">0.0</span></div>
+</div>
+<h2 class="ch" id="b-synonyms-antonyms-one-word-substitution">Synonyms, Antonyms &amp; One-word Substitution</h2>
+<p class="lede chlede">Vocabulary &middot; about <b>5.9</b> of the 10 questions</p>
+<div class="concept">
+<div class="name">Read the sentence, not just the word</div>
+<p class="idea">BITSAT usually gives the word inside a sentence; the context rules out two of the four options before you start.</p>
+<div class="ex"><div class="q">Example. <i>Forthrightness</i> in speech may not always be a desirable quality. Choose the synonym: (A) Outspokenness (B) Obliqueness (C) Mendacity (D) Equivocation.</div><div class="s">Forthright means direct and frank. Obliqueness and equivocation are the opposite; mendacity is lying.</div><div class="a">Answer: (A) Outspokenness</div></div>
+</div>
+<div class="concept">
+<div class="name">Use the root, prefix and suffix</div>
+<p class="idea"><i>in-, un-, dis-, mal-, mis-</i> reverse; <i>bene-, eu-</i> are favourable; <i>-cide</i> kills, <i>-phile</i> loves, <i>-phobia</i> fears.</p>
+<div class="ex"><div class="q">Example. Choose the antonym of <i>benevolent</i>: (A) Kind (B) Malevolent (C) Generous (D) Compassionate.</div><div class="s"><i>bene-</i> means well, <i>male-</i> means ill.</div><div class="a">Answer: (B) Malevolent</div></div>
+</div>
+<div class="concept">
+<div class="name">One-word substitution</div>
+<p class="idea">A definition is given and you name it. These repeat year after year - learn the standard list.</p>
+<p>A few that have appeared: <i>altruism</i> (regard for others as a principle of action), <i>protocol</i> (code of diplomatic etiquette), <i>dipsomaniac</i> (uncontrollable urge to drink), <i>kleptomaniac</i> (to steal), <i>pyromaniac</i> (to set fires), <i>megalomaniac</i> (delusions of grandeur).</p>
+<div class="ex"><div class="q">Example. The person with an uncontrollable urge to consume alcohol is called: (A) Dipsomaniac (B) Kleptomaniac (C) Megalomaniac (D) Pyromaniac.</div><div class="s"><i>dipso-</i> is from the Greek for thirst.</div><div class="a">Answer: (A) Dipsomaniac</div></div>
+</div>
+<div class="concept">
+<div class="name">Words that look alike</div>
+<p class="idea"><i>Retribution</i> is punishment, not compensation; <i>sumptuous</i> is lavish, not irritable.</p>
+<p>Other pairs worth fixing: eminent/imminent, principal/principle, stationary/stationery, complement/compliment, affect/effect, ingenious/ingenuous.</p>
+<div class="ex"><div class="q">Example. Choose the antonym of RETRIBUTION: (A) compensation (B) forgiveness (C) contempt (D) grudge.</div><div class="s">Retribution is punishment for a wrong; its opposite is pardoning the wrong.</div><div class="a">Answer: (B) forgiveness</div></div>
+</div>
+<div class="concept">
+<div class="name">Eliminate rather than recognise</div>
+<p class="idea">If you know two options are wrong, guessing between the other two is worth it: +3 against &minus;1.</p>
+<p>The expected value of a two-way guess is (3 &minus; 1)/2 = +1 per question. A four-way blind guess is worth 0, so never guess without eliminating at least one option.</p>
+</div>
+<h2 class="ch" id="b-grammar-sentence-correction">Grammar &amp; Sentence Correction</h2>
+<p class="lede chlede">Grammar &middot; about <b>1.4</b> of the 10 questions</p>
+<div class="concept">
+<div class="name">Subject&ndash;verb agreement</div>
+<p class="idea">With <i>neither&hellip;nor</i> and <i>either&hellip;or</i>, the verb agrees with the <b>nearer</b> subject.</p>
+<div class="ex"><div class="q">Example. Find the error: &ldquo;Neither the manager nor the employees / willing to accept / the new terms.&rdquo;</div><div class="s">The nearer subject is <i>employees</i>, plural, and the verb is missing altogether.</div><div class="a">Answer: It should read <i>are willing to accept</i></div></div>
+</div>
+<div class="concept">
+<div class="name">Tense sequence</div>
+<p class="idea">After <i>Hardly&hellip;when</i> and <i>No sooner&hellip;than</i>, the first clause is past perfect and the sentence inverts.</p>
+<div class="ex"><div class="q">Example. Which is correct? (A) Hardly he had entered the room than he was greeted. (B) Hardly had he entered the room when he was greeted.</div><div class="s"><i>Hardly</i> at the front forces the inversion <i>had he</i>, and it pairs with <i>when</i>, not <i>than</i>.</div><div class="a">Answer: (B)</div></div>
+<p class="trap"><b>Trap.</b> <i>Hardly&hellip;than</i> and <i>No sooner&hellip;when</i> are both wrong pairings.</p>
+</div>
+<div class="concept">
+<div class="name">Prepositions after common verbs</div>
+<p class="idea"><i>Despite</i> takes no <i>of</i>; <i>in spite</i> does take <i>of</i>.</p>
+<div class="ex"><div class="q">Example. Improve: &ldquo;Despite of being tired, she continued working.&rdquo;</div><div class="s">Either drop <i>of</i>, or use <i>in spite of</i>.</div><div class="a">Answer: Despite being tired, she continued working</div></div>
+</div>
+<div class="concept">
+<div class="name">Each, every, none, one of</div>
+<p class="idea"><i>Each</i>, <i>every</i> and <i>none</i> take a singular verb; <i>one of the X</i> is followed by a plural noun but a singular verb.</p>
+<div class="ex"><div class="q">Example. Find the error: &ldquo;Each of the students / have submitted / their assignment.&rdquo;</div><div class="s"><i>Each</i> is singular.</div><div class="a">Answer: <i>has submitted</i></div></div>
+</div>
+<div class="concept">
+<div class="name">Active and passive voice</div>
+<p class="idea">The object becomes the subject, the verb takes the right form of <i>be</i> + past participle, and the tense is preserved.</p>
+<div class="ex"><div class="q">Example. Change to active voice: &ldquo;Then her face was bowed.&rdquo;</div><div class="s">The agent is <i>she</i>, and the tense is simple past.</div><div class="a">Answer: Then she bowed her face</div></div>
+</div>
+<div class="concept">
+<div class="name">Simple, complex and compound</div>
+<p class="idea">A complex sentence has one main clause and at least one subordinate clause, joined by <i>if, when, because, although, that</i>.</p>
+<div class="ex"><div class="q">Example. Give the complex form of &ldquo;Spare the rod and spoil the child.&rdquo;</div><div class="s">The imperative-and-imperative construction is an implied condition.</div><div class="a">Answer: If the rod is spared, the child is spoiled</div></div>
+</div>
+<div class="concept">
+<div class="name">Articles</div>
+<p class="idea"><i>a</i> before a consonant <i>sound</i>, <i>an</i> before a vowel sound - an hour, a university, an MP.</p>
+<p>It is the sound that decides, not the letter.</p>
+</div>
+<div class="concept">
+<div class="name">Conditionals</div>
+<p class="idea">Type 1 real (if + present, will), type 2 unreal present (if + past, would), type 3 unreal past (if + had, would have).</p>
+<p><i>If I were</i>, not <i>if I was</i>, in the unreal present.</p>
+</div>
+<h2 class="ch" id="b-reading-comprehension">Reading Comprehension</h2>
+<p class="lede chlede">Reading Comprehension &middot; about <b>1.4</b> of the 10 questions</p>
+<div class="concept">
+<div class="name">Read the questions first</div>
+<p class="idea">There are only two or three per passage; knowing them turns reading into searching.</p>
+<p>BITSAT's passages are short. Do not skim - the questions are usually answerable from one or two specific sentences.</p>
+</div>
+<div class="concept">
+<div class="name">Fact against inference</div>
+<p class="idea">A 'according to the passage' question wants what is stated; an 'it can be inferred' question wants one short step beyond.</p>
+<p class="trap"><b>Trap.</b> The commonest wrong answer is true in the world but not supported by the passage. Everything must be justifiable from the text.</p>
+</div>
+<div class="concept">
+<div class="name">Beware absolutes</div>
+<p class="idea">Options containing <i>always, never, all, only</i> are usually wrong, because passages rarely claim that much.</p>
+<div class="ex"><div class="q">Example. &ldquo;Music is often linked to ______.&rdquo; Options: (A) anger (B) mood (C) anxiety (D) sleep.</div><div class="s">The passage speaks of music and emotional state generally; <i>mood</i> is the broad term the text supports.</div><div class="a">Answer: (B) mood</div></div>
+</div>
+<div class="concept">
+<div class="name">Vocabulary in context</div>
+<p class="idea">When asked what a word means <i>as used here</i>, substitute each option into the sentence and read it back.</p>
+</div>
+<h2 class="ch" id="b-rearrangement-sentence-improvement">Rearrangement &amp; Sentence Improvement</h2>
+<p class="lede chlede">Composition &middot; about <b>1.4</b> of the 10 questions</p>
+<div class="concept">
+<div class="name">Find the opening sentence first</div>
+<p class="idea">The opener introduces the subject by its full name and contains no pronoun referring backwards.</p>
+<div class="ex"><div class="q">Example. Arrange: (A) Now under liberalisation&hellip; (B) Banks had to&hellip; (C) Nationalisation set social objectives&hellip; (D) The result&hellip;</div><div class="s">C gives the background, B follows from it, A is the contrast, D the consequence.</div><div class="a">Answer: C &rarr; B &rarr; A &rarr; D</div></div>
+</div>
+<div class="concept">
+<div class="name">Follow the pronouns and the connectives</div>
+<p class="idea"><i>This, these, it, they, such</i> must point back to something already named; <i>however, but, therefore, hence</i> mark the turn.</p>
+<p>Look for a mandatory pair - two sentences that must be adjacent - and lock it in before you consider the rest. That usually eliminates two options at once.</p>
+</div>
+<div class="concept">
+<div class="name">Chronology and logic</div>
+<p class="idea">Events go in order; cause precedes effect; the general statement precedes the example.</p>
+<p>In a PQRS question, decide only the first and last positions if you can - most option sets differ there.</p>
+</div>
+<div class="concept">
+<div class="name">Sentence improvement</div>
+<p class="idea">Choose the shortest option that is grammatical and does not change the meaning.</p>
+<div class="ex"><div class="q">Example. Improve: &ldquo;She gave a beautiful speech, which everyone enjoyed it.&rdquo;</div><div class="s"><i>which</i> already stands for the speech, so <i>it</i> is redundant.</div><div class="a">Answer: &hellip;which everyone enjoyed</div></div>
+<p class="trap"><b>Trap.</b> Never pick an option that is grammatical but says something different. Meaning first, brevity second.</p>
+</div>
+<div class="concept">
+<div class="name">Redundancy</div>
+<p class="idea"><i>Return back, repeat again, revert back, cope up with, discuss about</i> are all wrong.</p>
+<p>The prefix or the verb already carries the sense, so the extra word is an error, not a style choice.</p>
+</div>
+<div class="concept">
+<div class="name">Parallel structure</div>
+<p class="idea">Items in a list must share a grammatical form: <i>reading, writing and speaking</i>, not <i>reading, writing and to speak</i>.</p>
+</div>
+<div class="concept">
+<div class="name">Misplaced modifiers</div>
+<p class="idea">A participial phrase at the front must describe the subject of the main clause.</p>
+<p>&ldquo;Walking down the road, the tree fell&rdquo; says the tree was walking.</p>
+</div>
+<h2 class="ch" id="b-idioms-phrasal-verbs">Idioms &amp; Phrasal Verbs</h2>
+<p class="lede chlede">Vocabulary &middot; about <b>0.0</b> of the 10 questions</p>
+<div class="concept">
+<div class="name">Learn them as whole units</div>
+<p class="idea">An idiom cannot be worked out from its parts - <i>to throw in the towel</i> has nothing to do with towels.</p>
+<div class="ex"><div class="q">Example. Choose the meaning of <i>to throw in the towel</i>: (A) to clean up (B) to give up (C) to challenge (D) to celebrate.</div><div class="s">From boxing, where a second throws a towel into the ring to concede.</div><div class="a">Answer: (B) to give up</div></div>
+</div>
+<div class="concept">
+<div class="name">The high-frequency list</div>
+<p class="idea">A few dozen recur across papers.</p>
+<p><i>Call off</i> cancel &middot; <i>put off</i> postpone &middot; <i>carry out</i> execute &middot; <i>look into</i> investigate &middot; <i>break out</i> begin suddenly &middot; <i>turn down</i> reject &middot; <i>bring up</i> raise a child or a topic &middot; <i>get over</i> recover from &middot; <i>a blessing in disguise</i> &middot; <i>once in a blue moon</i> &middot; <i>bite the bullet</i> &middot; <i>let the cat out of the bag</i> &middot; <i>a retrograde step</i> backwards.</p>
+</div>
+<div class="concept">
+<div class="name">Particles change everything</div>
+<p class="idea"><i>Take after</i> resemble, <i>take off</i> remove or depart, <i>take on</i> accept a challenge, <i>take over</i> assume control.</p>
+<p>The verb tells you almost nothing; the particle carries the meaning.</p>
+</div>
+<p class="foot">Concepts in src/concepts_*.py, weightage in src/weightage.py. Rebuild with <code>python3 build_docs.py</code>.</p>
+</div></body></html>

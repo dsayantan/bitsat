@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BITSAT Physics — Concepts and Weightage</title>
+<style>
+:root{
+  --ink:#1a1a1a; --dim:#5b6470; --rule:#d8dde4; --bg:#ffffff; --panel:#f6f8fa;
+  --accent:#1f5d8c; --accent2:#0e7c6b; --warn:#9a3a1e; --soft:#eef3f8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+.wrap{max-width:52rem;margin:0 auto;padding:2.4rem 1.2rem 5rem;}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 .3rem;letter-spacing:-.01em}
+h1 .sub{display:block;font-size:.95rem;font-weight:400;color:var(--dim);margin-top:.45rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0}
+h2{font-size:1.28rem;margin:2.6rem 0 .6rem;padding-bottom:.3rem;border-bottom:2px solid var(--accent);}
+h3{font-size:1.06rem;margin:1.8rem 0 .4rem;color:var(--accent);}
+h4{font-size:.98rem;margin:1.2rem 0 .3rem;}
+p{margin:.55rem 0}
+a{color:var(--accent)}
+.lede{color:var(--dim);font-size:.96rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.note{background:var(--panel);border-left:3px solid var(--accent);padding:.7rem .9rem;
+  margin:1rem 0;font-size:.92rem;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.note b{color:var(--accent)}
+.warnbox{background:#fdf4f0;border-left:3px solid var(--warn);}
+.warnbox b{color:var(--warn)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+th,td{border-bottom:1px solid var(--rule);padding:.42rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;font-size:.82rem;text-transform:uppercase;
+  letter-spacing:.03em;color:var(--dim);border-bottom:2px solid var(--rule)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.unit td{background:#fbfcfd;font-weight:600}
+tbody tr:hover{background:#fcfdff}
+.bar{display:inline-block;height:.62rem;background:var(--accent);border-radius:1px;
+  vertical-align:middle;min-width:1px}
+.bar.r{background:var(--accent2);opacity:.65}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;
+  font-family:system-ui,sans-serif;background:var(--soft);color:var(--dim);
+  border-radius:3px;padding:.1rem .4rem;margin-right:.35rem}
+.tag.hot{background:#fdecea;color:#9a3a1e}
+.tag.core{background:#e7f2f8;color:var(--accent)}
+ul,ol{margin:.5rem 0 .5rem 1.15rem;padding:0}
+li{margin:.24rem 0}
+.concept{border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;margin:1rem 0;}
+.concept > .name{font-weight:700;font-size:1.02rem}
+.concept .idea{margin:.35rem 0 .1rem}
+.dm{text-align:center;margin:.7rem 0;font-size:1.02rem}
+.fr{display:inline-block;vertical-align:-0.52em;text-align:center;margin:0 .18em;line-height:1.12}
+.fr .nu{display:block;padding:0 .25em;border-bottom:1.3px solid currentColor}
+.fr .de{display:block;padding:0 .25em}
+.rad{white-space:nowrap}
+.rad .rx{border-top:1.3px solid currentColor;padding:0 .12em .02em}
+.vec{position:relative;white-space:nowrap}
+.vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.72em;font-size:.72em;text-align:center}
+.unit{font-style:normal;color:var(--dim)}
+.ex{background:var(--panel);border-radius:5px;padding:.7rem .9rem;margin:.7rem 0 .2rem;
+  font-size:.94rem}
+.ex .q{font-weight:600}
+.ex .s{margin-top:.4rem}
+.ex .a{margin-top:.4rem;font-weight:700;color:var(--accent2)}
+.trap{font-size:.89rem;color:var(--warn);margin-top:.45rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.asked{font-size:.86rem;color:var(--dim);margin:.5rem 0 0;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.asked li{margin:.18rem 0}
+.toc{columns:2;column-gap:2rem;font-size:.92rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.toc a{text-decoration:none}
+.toc div{break-inside:avoid;margin:.18rem 0}
+hr{border:0;border-top:1px solid var(--rule);margin:2.4rem 0}
+.foot{color:var(--dim);font-size:.85rem;margin-top:3rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--soft);
+  padding:.06em .3em;border-radius:3px}
+@media (max-width:640px){ .toc{columns:1} .wrap{padding:1.5rem .9rem 3rem} }
+@media print{
+  /* Paper, not a screen dump. The page box is set by the PDF builder (A4 with
+     real margins and a page number in the footer), so nothing here fights it. */
+  @page{ size:A4 }
+  body{font-size:10.2pt;line-height:1.5}
+  .wrap{max-width:none;padding:0}
+  h1{font-size:19pt} h2{font-size:13pt;margin-top:1.5em} h3{font-size:11pt}
+  /* a heading must not be the last thing on a sheet */
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  /* a chapter heading and its weightage line must travel with the first block
+     under them, or the heading is stranded alone at the foot of a sheet */
+  .chlede{break-after:avoid;page-break-after:avoid;break-inside:avoid}
+  .concept,.ex,.note,table,.dm{break-inside:avoid;page-break-inside:avoid}
+  p,li{orphans:3;widows:3}
+  /* the tints are what separate an example from the prose - keep them */
+  .concept,.ex,.note,th,tr.unit td,.bar{
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit;text-decoration:none}
+  .toc{columns:2}
+  .foot{border-top:1px solid var(--rule);padding-top:.5em}
+  /* opt-in: start every chapter on a fresh sheet (build_pdfs.py --chapter-breaks) */
+  body.chbreaks h2.ch{break-before:page;page-break-before:always}
+  body.chbreaks h2.ch:first-of-type{break-before:auto;page-break-before:auto}
+}
+</style>
+</head><body><div class="wrap">
+<h1>BITSAT Physics — Concepts and Weightage<span class="sub">Counted from the BITSAT papers in Papers/, 2022&ndash;2026. Generated by src/build_docs.py &mdash; do not edit by hand.</span></h1>
+<p class="lede">Every chapter of the BITSAT Physics syllabus that the past papers actually examine, what to learn in it, and how much of the paper it has been worth. Section size: <b>30 questions</b> of 130.</p>
+<h2>Where the numbers come from</h2>
+<p>The weightage here is <b>counted from the papers in <code>Papers/</code></b>, not quoted
+from anywhere. Two different things are counted, because the sources are not alike.</p>
+<ul>
+<li><b>Base</b> &mdash; the sources that enumerate a whole section, so a chapter's share
+inside its subject is unbiased: the <b>2022</b> paper (130 questions), the <b>2023</b> paper
+(130 questions) and the <b>2024</b> collegedunia bank, which is 90 Physics + 90 Chemistry +
+120 Mathematics &mdash; exactly the 3 : 3 : 4 ratio of the real Part&nbsp;I : II : IV, i.e. three
+papers&rsquo; worth of those three subjects. It carries no English or Logical Reasoning, so
+those two rest on 2022 + 2023 alone.</li>
+<li><b>Recent</b> &mdash; the 2025 and 2026 shift papers. These are memory-based samples of
+about twenty questions a shift, so they are <b>not proportional</b> and cannot be used to
+compute weightage. They are shown separately as a read on what is being asked now.</li>
+</ul>
+<p><b>Expected</b> is the base share scaled to the fixed section size, so the column adds up to
+the number of questions that section really carries.</p>
+<div class="note warnbox"><b>Read the small numbers carefully.</b>
+A chapter resting on two or three questions in the base is a weak estimate &mdash; treat
+anything under <b>1.0 expected</b> as &ldquo;one question some years, none in others&rdquo;
+rather than as a precise figure. And every BITSAT paper in existence is memory-based
+(BITS Pilani publishes none), so the whole table is an estimate built on reconstructions.</div>
+<h2>Weightage by syllabus unit</h2>
+<table><thead><tr><th>Unit</th><th class="n">Expected<br>per paper</th><th class="n">Share</th><th></th><th class="n">Base</th><th class="n">2025&ndash;26<br>sample</th></tr></thead><tbody><tr class="unit"><td>Modern Physics</td><td class="n">3.2</td><td class="n">10.6%</td><td><span class="bar " style="width:90px"></span></td><td class="n">16</td><td class="n">14</td></tr><tr class="unit"><td>Optics</td><td class="n">3.0</td><td class="n">9.9%</td><td><span class="bar " style="width:84px"></span></td><td class="n">15</td><td class="n">10</td></tr><tr class="unit"><td>Electromagnetic Induction</td><td class="n">2.8</td><td class="n">9.3%</td><td><span class="bar " style="width:79px"></span></td><td class="n">14</td><td class="n">2</td></tr><tr class="unit"><td>Heat and Thermodynamics</td><td class="n">2.6</td><td class="n">8.6%</td><td><span class="bar " style="width:73px"></span></td><td class="n">13</td><td class="n">13</td></tr><tr class="unit"><td>Electrostatics</td><td class="n">2.2</td><td class="n">7.3%</td><td><span class="bar " style="width:62px"></span></td><td class="n">11</td><td class="n">13</td></tr><tr class="unit"><td>Magnetic Effect of Current</td><td class="n">2.0</td><td class="n">6.6%</td><td><span class="bar " style="width:56px"></span></td><td class="n">10</td><td class="n">6</td></tr><tr class="unit"><td>Mechanics of Solids and Fluids</td><td class="n">1.8</td><td class="n">6.0%</td><td><span class="bar " style="width:51px"></span></td><td class="n">9</td><td class="n">8</td></tr><tr class="unit"><td>Electronic Devices</td><td class="n">1.8</td><td class="n">6.0%</td><td><span class="bar " style="width:51px"></span></td><td class="n">9</td><td class="n">1</td></tr><tr class="unit"><td>Kinematics</td><td class="n">1.4</td><td class="n">4.6%</td><td><span class="bar " style="width:39px"></span></td><td class="n">7</td><td class="n">14</td></tr><tr class="unit"><td>Current Electricity</td><td class="n">1.4</td><td class="n">4.6%</td><td><span class="bar " style="width:39px"></span></td><td class="n">7</td><td class="n">11</td></tr><tr class="unit"><td>Rotational Motion</td><td class="n">1.4</td><td class="n">4.6%</td><td><span class="bar " style="width:39px"></span></td><td class="n">7</td><td class="n">3</td></tr><tr class="unit"><td>Waves</td><td class="n">1.4</td><td class="n">4.6%</td><td><span class="bar " style="width:39px"></span></td><td class="n">7</td><td class="n">1</td></tr><tr class="unit"><td>Gravitation</td><td class="n">1.2</td><td class="n">4.0%</td><td><span class="bar " style="width:34px"></span></td><td class="n">6</td><td class="n">8</td></tr><tr class="unit"><td>Oscillations</td><td class="n">1.2</td><td class="n">4.0%</td><td><span class="bar " style="width:34px"></span></td><td class="n">6</td><td class="n">5</td></tr><tr class="unit"><td>Impulse and Momentum</td><td class="n">1.0</td><td class="n">3.3%</td><td><span class="bar " style="width:28px"></span></td><td class="n">5</td><td class="n">3</td></tr><tr class="unit"><td>Work and Energy</td><td class="n">0.8</td><td class="n">2.6%</td><td><span class="bar " style="width:22px"></span></td><td class="n">4</td><td class="n">7</td></tr><tr class="unit"><td>Newton's Laws of Motion</td><td class="n">0.6</td><td class="n">2.0%</td><td><span class="bar " style="width:17px"></span></td><td class="n">3</td><td class="n">11</td></tr><tr class="unit"><td>Units &amp; Measurement</td><td class="n">0.4</td><td class="n">1.3%</td><td><span class="bar " style="width:11px"></span></td><td class="n">2</td><td class="n">2</td></tr><tr><td><b>Total</b></td><td class="n"><b>30.0</b></td><td class="n"><b>100%</b></td><td></td><td class="n"><b>151</b></td><td class="n"><b>132</b></td></tr></tbody></table>
+<h2>Weightage by chapter</h2>
+<table><thead><tr><th>Chapter</th><th>Unit</th><th class="n">Expected</th><th></th><th class="n">Base</th><th class="n">Recent</th></tr></thead><tbody><tr><td><a href="#emi-ac-em-waves">EMI, AC &amp; EM Waves</a></td><td style="color:var(--dim);font-size:.85em">Electromagnetic Induction</td><td class="n">2.78</td><td><span class="bar " style="width:70px"></span></td><td class="n">14</td><td class="n">2</td></tr><tr><td><a href="#thermodynamics-kinetic-theory">Thermodynamics &amp; Kinetic Theory</a></td><td style="color:var(--dim);font-size:.85em">Heat and Thermodynamics</td><td class="n">2.58</td><td><span class="bar " style="width:65px"></span></td><td class="n">13</td><td class="n">13</td></tr><tr><td><a href="#electrostatics-capacitors">Electrostatics &amp; Capacitors</a></td><td style="color:var(--dim);font-size:.85em">Electrostatics</td><td class="n">2.19</td><td><span class="bar " style="width:55px"></span></td><td class="n">11</td><td class="n">13</td></tr><tr><td><a href="#magnetic-effect-of-current-magnetism">Magnetic Effect of Current &amp; Magnetism</a></td><td style="color:var(--dim);font-size:.85em">Magnetic Effect of Current</td><td class="n">1.99</td><td><span class="bar " style="width:50px"></span></td><td class="n">10</td><td class="n">6</td></tr><tr><td><a href="#atoms-nuclei">Atoms &amp; Nuclei</a></td><td style="color:var(--dim);font-size:.85em">Modern Physics</td><td class="n">1.99</td><td><span class="bar " style="width:50px"></span></td><td class="n">10</td><td class="n">5</td></tr><tr><td><a href="#mechanical-properties-of-solids-fluids">Mechanical Properties of Solids &amp; Fluids</a></td><td style="color:var(--dim);font-size:.85em">Mechanics of Solids and Fluids</td><td class="n">1.79</td><td><span class="bar " style="width:45px"></span></td><td class="n">9</td><td class="n">8</td></tr><tr><td><a href="#semiconductors-logic-gates">Semiconductors &amp; Logic Gates</a></td><td style="color:var(--dim);font-size:.85em">Electronic Devices</td><td class="n">1.79</td><td><span class="bar " style="width:45px"></span></td><td class="n">9</td><td class="n">1</td></tr><tr><td><a href="#wave-optics">Wave Optics</a></td><td style="color:var(--dim);font-size:.85em">Optics</td><td class="n">1.59</td><td><span class="bar " style="width:40px"></span></td><td class="n">8</td><td class="n">1</td></tr><tr><td><a href="#kinematics">Kinematics</a></td><td style="color:var(--dim);font-size:.85em">Kinematics</td><td class="n">1.39</td><td><span class="bar " style="width:35px"></span></td><td class="n">7</td><td class="n">14</td></tr><tr><td><a href="#current-electricity">Current Electricity</a></td><td style="color:var(--dim);font-size:.85em">Current Electricity</td><td class="n">1.39</td><td><span class="bar " style="width:35px"></span></td><td class="n">7</td><td class="n">11</td></tr><tr><td><a href="#ray-optics-optical-instruments">Ray Optics &amp; Optical Instruments</a></td><td style="color:var(--dim);font-size:.85em">Optics</td><td class="n">1.39</td><td><span class="bar " style="width:35px"></span></td><td class="n">7</td><td class="n">9</td></tr><tr><td><a href="#rotational-motion">Rotational Motion</a></td><td style="color:var(--dim);font-size:.85em">Rotational Motion</td><td class="n">1.39</td><td><span class="bar " style="width:35px"></span></td><td class="n">7</td><td class="n">3</td></tr><tr><td><a href="#waves-sound">Waves &amp; Sound</a></td><td style="color:var(--dim);font-size:.85em">Waves</td><td class="n">1.39</td><td><span class="bar " style="width:35px"></span></td><td class="n">7</td><td class="n">1</td></tr><tr><td><a href="#dual-nature-photoelectric-effect">Dual Nature &amp; Photoelectric Effect</a></td><td style="color:var(--dim);font-size:.85em">Modern Physics</td><td class="n">1.19</td><td><span class="bar " style="width:30px"></span></td><td class="n">6</td><td class="n">9</td></tr><tr><td><a href="#gravitation">Gravitation</a></td><td style="color:var(--dim);font-size:.85em">Gravitation</td><td class="n">1.19</td><td><span class="bar " style="width:30px"></span></td><td class="n">6</td><td class="n">8</td></tr><tr><td><a href="#oscillations-shm">Oscillations &amp; SHM</a></td><td style="color:var(--dim);font-size:.85em">Oscillations</td><td class="n">1.19</td><td><span class="bar " style="width:30px"></span></td><td class="n">6</td><td class="n">5</td></tr><tr><td><a href="#impulse-momentum-collisions">Impulse, Momentum &amp; Collisions</a></td><td style="color:var(--dim);font-size:.85em">Impulse and Momentum</td><td class="n">0.99</td><td><span class="bar " style="width:25px"></span></td><td class="n">5</td><td class="n">3</td></tr><tr><td><a href="#work-energy-and-power">Work, Energy and Power</a></td><td style="color:var(--dim);font-size:.85em">Work and Energy</td><td class="n">0.79</td><td><span class="bar " style="width:20px"></span></td><td class="n">4</td><td class="n">7</td></tr><tr><td><a href="#laws-of-motion-friction">Laws of Motion &amp; Friction</a></td><td style="color:var(--dim);font-size:.85em">Newton's Laws of Motion</td><td class="n">0.60</td><td><span class="bar " style="width:15px"></span></td><td class="n">3</td><td class="n">11</td></tr><tr><td><a href="#units-dimensions-errors">Units, Dimensions &amp; Errors</a></td><td style="color:var(--dim);font-size:.85em">Units &amp; Measurement</td><td class="n">0.40</td><td><span class="bar " style="width:10px"></span></td><td class="n">2</td><td class="n">2</td></tr></tbody></table>
+<h2>What to learn, chapter by chapter</h2>
+<p class="lede">Chapters are in descending order of weight. Under each, the concepts to know; after them, real questions from the papers in <code>Papers/</code> so you can see what the chapter is actually asked to do.</p>
+<h3 id="emi-ac-em-waves">EMI, AC &amp; EM Waves <span class="tag core">high yield</span></h3>
+<p class="lede chlede">Electromagnetic Induction &middot; about <b>2.8</b> questions per paper &middot; 14 in the base, 2 in the 2025&ndash;26 sample &middot; 8 concepts</p>
+<ol>
+<li><b>Faraday and Lenz</b> &mdash; The induced emf is &minus;d&Phi;/dt; the minus sign is the whole physical content.</li>
+<li><b>Motional emf</b> &mdash; A rod of length l moving at v across B generates Blv.</li>
+<li><b>Self and mutual inductance</b> &mdash; L opposes a change of current, exactly as mass opposes a change of velocity.</li>
+<li><b>RMS and average values</b> &mdash; For a sinusoid the rms is the peak over &radic;2; the average over a full cycle is zero, over a half cycle 2I<sub>0</sub>/&pi;.</li>
+<li><b>Series LCR</b> &mdash; Z = &radic;(R<sup>2</sup> + (X<sub>L</sub> &minus; X<sub>C</sub>)<sup>2</sup>); at resonance X<sub>L</sub> = X<sub>C</sub> and Z is at its minimum, R.</li>
+<li><b>Transformer</b> &mdash; Voltage goes up in the turn ratio, current goes down; an ideal transformer conserves power.</li>
+<li><b>Displacement current</b> &mdash; Maxwell's addition: a changing electric flux acts as a current and keeps Ampere's law consistent inside a capacitor.</li>
+<li><b>Electromagnetic waves</b> &mdash; E and B are in phase, mutually perpendicular, and both perpendicular to the direction of travel.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>A parallel plate capacitor consists of two circular plates of radius R = 0.1 m. They are separated by a short distance. If the electric field between the capacitor plates changes as: 21 V dE… <i>(2024)</i></li>
+<li>There are two long co-axial solenoids of the same length l. The inner and outer coils have radii r1 and r2 and the number of turns per unit length n1 and n2 , respectively. The ratio of mutu… <i>(2024)</i></li>
+<li>In an LC oscillator, if the values of inductance and capacitance become twice and eight times, respectively, then the resonant frequency of the oscillator becomes x times its initial resonan… <i>(2023)</i></li>
+</ul></div>
+<h3 id="thermodynamics-kinetic-theory">Thermodynamics &amp; Kinetic Theory <span class="tag core">high yield</span></h3>
+<p class="lede chlede">Heat and Thermodynamics &middot; about <b>2.6</b> questions per paper &middot; 13 in the base, 13 in the 2025&ndash;26 sample &middot; 8 concepts</p>
+<ol>
+<li><b>The first law, with the sign convention</b> &mdash; &Delta;Q = &Delta;U + W: heat put <i>in</i> is positive, work done <i>by</i> the gas is positive.</li>
+<li><b>The four processes</b> &mdash; Isothermal &Delta;U = 0, adiabatic &Delta;Q = 0, isochoric W = 0, isobaric W = P&Delta;V.</li>
+<li><b>Degrees of freedom and the molar specific heats</b> &mdash; f fixes everything: C<sub>V</sub> = fR/2, C<sub>P</sub> = C<sub>V</sub> + R, &gamma; = 1 + 2/f.</li>
+<li><b>Kinetic theory speeds</b> &mdash; Three speeds, one order: v<sub>rms</sub> &gt; v<sub>avg</sub> &gt; v<sub>mp</sub>.</li>
+<li><b>Carnot efficiency</b> &mdash; It depends only on the two absolute temperatures, never on the working substance.</li>
+<li><b>Calorimetry</b> &mdash; Heat lost = heat gained; add mL at every phase change.</li>
+<li><b>Thermal expansion</b> &mdash; Area expands at 2&alpha;, volume at 3&alpha;.</li>
+<li><b>Temperature scales</b> &mdash; An <i>interval</i> converts with the ratio 9/5; only an absolute reading needs the +32.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>A probe is dropped on the moon from a height of 20 m. Both the probe and the moon are initially at the same temperature as the surface of the moon. The specific heat capacity of the probe is… <i>(2026)</i></li>
+<li>A gas can be taken from A to B via two different processes ACB and ADB. When path ACB is used, 60J of heat flows into the system and 30J of work is done by the system. If path ADB is used, t… <i>(2024)</i></li>
+<li>The initial pressure and volume of an ideal gas are P0 and V0 . The final pressure of the gas when the gas is suddenly compressed to volume V0 /4 will be: (Given γ = ratio of specific heats … <i>(2026)</i></li>
+</ul></div>
+<h3 id="electrostatics-capacitors">Electrostatics &amp; Capacitors <span class="tag core">high yield</span> <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Electrostatics &middot; about <b>2.2</b> questions per paper &middot; 11 in the base, 13 in the 2025&ndash;26 sample &middot; 8 concepts</p>
+<ol>
+<li><b>Coulomb's law and the medium</b> &mdash; Putting the charges in a dielectric divides the force by K.</li>
+<li><b>Field and potential of standard charge distributions</b> &mdash; Inside a conducting shell E = 0 but V is not zero - it equals the surface value.</li>
+<li><b>Field on the axis of a charged ring</b> &mdash; Zero at the centre, maximum at x = R/&radic;2.</li>
+<li><b>Electric dipole</b> &mdash; On the axis the field is twice the equatorial field at the same distance, and it points the other way.</li>
+<li><b>Capacitance combinations</b> &mdash; Series is like resistors in parallel; parallel is like resistors in series.</li>
+<li><b>Energy stored in a capacitor</b> &mdash; Three equivalent forms - pick the one whose variables are held constant.</li>
+<li><b>Dielectric slab</b> &mdash; Inserting a slab of thickness t into a gap d gives an effective gap d &minus; t + t/K.</li>
+<li><b>Charge on a conductor and equipotentials</b> &mdash; Charge sits on the outside, field lines meet a conductor at right angles, and field lines crowd where the surface curves sharply.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>. Field due to infinite sheet(gave 2 sheets with same charge density and based net field outside the region common Ans. When considering two infinite sheets with the same charge density and … <i>(2023)</i></li>
+<li>An oil drop of radius 1 µm is held stationary under a constant electric field of 3.65 × 104 N/C due to some excess electrons present on it. If the density of the oil drop is 1.26 g/cm3 , the… <i>(2024)</i></li>
+<li>A parallel plate capacitor with plate area A and plate separation d = 2 m has a capacitance of 4µF . The new capacitance of the system if half of the space between them is filled with a diel… <i>(2024)</i></li>
+</ul></div>
+<h3 id="magnetic-effect-of-current-magnetism">Magnetic Effect of Current &amp; Magnetism</h3>
+<p class="lede chlede">Magnetic Effect of Current &middot; about <b>2.0</b> questions per paper &middot; 10 in the base, 6 in the 2025&ndash;26 sample &middot; 7 concepts</p>
+<ol>
+<li><b>Biot&ndash;Savart and the standard fields</b> &mdash; Learn the three results; they cover most of the section.</li>
+<li><b>Ampere's circuital law</b> &mdash; &oint;B&middot;dl = &mu;<sub>0</sub>I<sub>enclosed</sub> - inside a thick wire only the current within radius r counts.</li>
+<li><b>Force on a moving charge</b> &mdash; F = qvB sin&theta;: no force along the field, maximum across it, and never any work done.</li>
+<li><b>Force between parallel wires</b> &mdash; Like currents attract; the force per unit length is &mu;<sub>0</sub>I<sub>1</sub>I<sub>2</sub>/2&pi;d.</li>
+<li><b>Torque on a current loop</b> &mdash; &tau; = NIAB sin&theta;, with &theta; measured from the <b>normal</b> to the loop, not from its plane.</li>
+<li><b>Moving coil galvanometer</b> &mdash; Current sensitivity NBA/k; converted to an ammeter with a shunt in parallel, to a voltmeter with a resistance in series.</li>
+<li><b>Magnetic materials and the hysteresis loop</b> &mdash; Soft iron: tall, narrow loop, small retentivity - for electromagnets. Steel: fat loop - for permanent magnets.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>An electric current I enters and leaves a uniform circular wire of radius r through diametrically opposite points. A charged particle q moves along the axis of the circular wire and passes t… <i>(2022)</i></li>
+<li>In the arrangement shown in the figure, when the switch S2 is open, the galvanometer shows no deflection for l = 50 cm. When the switch S2 is closed, the galvanometer shows no deflection for… <i>(2022)</i></li>
+<li>A long straight wire of radius a carries a steady current I . The current is uniformly distributed across its cross-section. The ratio of the magnetic field at a/2 and 2a from the axis of th… <i>(2024)</i></li>
+</ul></div>
+<h3 id="atoms-nuclei">Atoms &amp; Nuclei</h3>
+<p class="lede chlede">Modern Physics &middot; about <b>2.0</b> questions per paper &middot; 10 in the base, 5 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>Bohr model</b> &mdash; Radius goes as n<sup>2</sup>/Z, energy as Z<sup>2</sup>/n<sup>2</sup>, speed as Z/n.</li>
+<li><b>Spectral series</b> &mdash; Lyman lands on n = 1 (ultraviolet), Balmer on n = 2 (visible), Paschen on n = 3 (infrared).</li>
+<li><b>Radioactive decay</b> &mdash; N = N<sub>0</sub>e<sup>&minus;&lambda;t</sup>; after n half-lives a fraction 1/2<sup>n</sup> is left.</li>
+<li><b>Mass defect and binding energy</b> &mdash; 1 u = 931.5 MeV. Binding energy per nucleon peaks near iron (A &asymp; 56).</li>
+<li><b>Fission and fusion</b> &mdash; Both release energy because the products sit higher on the binding-energy-per-nucleon curve.</li>
+<li><b>Rutherford scattering</b> &mdash; The number scattered at angle &theta; goes as 1/sin<sup>4</sup>(&theta;/2).</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>Two lighter nuclei combine to form a comparatively heavier nucleus by the relation 2 2 4 X+ X= Y 1 1 2 The binding energies per nucleon of 21 X and 42 Y are 1.1 MeV and 7.6 MeV respectively.… <i>(2026)</i></li>
+<li>The atomic mass of 6 C 12 is 12.000000 u and that of 6 C 13 is 13.003354 u. The required energy to remove a neutron from 6 C 13 , if the mass of the neutron is 1.008665 u, will be: <i>(2024)</i></li>
+<li>The energy levels of an atom are shown in the figure. Which one of these transitions will result in the emission of a photon of wavelength 124.1 nm? Given h = 6.62 × 10−34 Js. <i>(2023)</i></li>
+</ul></div>
+<h3 id="mechanical-properties-of-solids-fluids">Mechanical Properties of Solids &amp; Fluids</h3>
+<p class="lede chlede">Mechanics of Solids and Fluids &middot; about <b>1.8</b> questions per paper &middot; 9 in the base, 8 in the 2025&ndash;26 sample &middot; 7 concepts</p>
+<ol>
+<li><b>Young's modulus and elongation</b> &mdash; Y = stress / strain; the extension depends on length and area, the modulus does not.</li>
+<li><b>Elastic potential energy</b> &mdash; The energy stored per unit volume is half the stress times the strain.</li>
+<li><b>Thermal stress</b> &mdash; A clamped rod that cannot expand develops a stress Y&alpha;&Delta;T, independent of its length.</li>
+<li><b>Surface tension and excess pressure</b> &mdash; A bubble in air has two surfaces, a drop has one.</li>
+<li><b>Coalescing drops</b> &mdash; n small drops merging into one conserve volume, so R = n<sup>1/3</sup>r - and potential goes up by n<sup>2/3</sup>.</li>
+<li><b>Archimedes and floating</b> &mdash; The fraction submerged equals the ratio of the densities.</li>
+<li><b>Equation of continuity and Bernoulli</b> &mdash; Av is constant along a pipe; where the pipe narrows the fluid speeds up and the pressure <i>falls</i>.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>. Gave ratio of volume submerged in 2 diff liquids and they asked ratio of densities of liquid, Ans. If the ratio of volumes submerged in two different liquids is given, we can use Archimede… <i>(2023)</i></li>
+<li>Young’s moduli of the material of wires A and B are in the ratio of 1:4, while its area of cross sections are in the ratio of 1:3. If the same amount of load is applied to both the wires, th… <i>(2026)</i></li>
+<li>Two wires of the same material (Young's modulus = Y) and same length L but radii R and 2R respectively, are joined end to end and a weight ww is suspended from the combination as shown in th… <i>(2024)</i></li>
+</ul></div>
+<h3 id="semiconductors-logic-gates">Semiconductors &amp; Logic Gates</h3>
+<p class="lede chlede">Electronic Devices &middot; about <b>1.8</b> questions per paper &middot; 9 in the base, 1 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>Bands and the energy gap</b> &mdash; Conductor: bands overlap. Semiconductor: gap &asymp; 1 eV. Insulator: gap &gt; 3 eV.</li>
+<li><b>Doping</b> &mdash; Pentavalent donor &rarr; n-type; trivalent acceptor &rarr; p-type. The crystal stays electrically neutral.</li>
+<li><b>The p&ndash;n junction diode</b> &mdash; Forward bias narrows the depletion layer and the diode conducts; reverse bias widens it.</li>
+<li><b>Zener diode</b> &mdash; Operated deliberately in reverse breakdown, where the voltage across it stays fixed - a voltage regulator.</li>
+<li><b>Transistor</b> &mdash; &alpha; = I<sub>C</sub>/I<sub>E</sub>, &beta; = I<sub>C</sub>/I<sub>B</sub>, and I<sub>E</sub> = I<sub>B</sub> + I<sub>C</sub>.</li>
+<li><b>Logic gates and De Morgan</b> &mdash; NAND and NOR are universal; De Morgan's laws turn one into the other.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>A transistor is connected in common-emitter (CE) configuration. The collector supply is 8V and the voltage drop across a resistor of 500 Ω in the collector circuit is 0.6V. If the current ga… <i>(2022)</i></li>
+<li>The effect of an increase in temperature on the number of electrons in the conduction band (ne ) and the resistance of a semiconductor will be as follows: <i>(2023)</i></li>
+<li>The acceptor level of a p-type semiconductor is 6 eV. The maximum wavelength of light which can create a hole would be : Given hc = 1242eV nm . <i>(2024)</i></li>
+</ul></div>
+<h3 id="wave-optics">Wave Optics</h3>
+<p class="lede chlede">Optics &middot; about <b>1.6</b> questions per paper &middot; 8 in the base, 1 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Young's double slit</b> &mdash; Fringe width is &lambda;D/d; it shrinks in a medium because &lambda; does.</li>
+<li><b>Intensity and path difference</b> &mdash; I = 4I<sub>0</sub>cos<sup>2</sup>(&phi;/2), with &phi; = 2&pi;&Delta;x/&lambda;.</li>
+<li><b>Single slit diffraction</b> &mdash; The central maximum is twice as wide as the others, and minima are at a sin&theta; = n&lambda;.</li>
+<li><b>Polarisation and Brewster's law</b> &mdash; At the polarising angle the reflected and refracted rays are perpendicular.</li>
+<li><b>Huygens' principle</b> &mdash; Every point of a wavefront is a source of secondary wavelets; their common tangent is the new wavefront.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>In a Young’s double slit arrangement, frings are produced using light of wavelength 4000 Å. One slit is covered by a thin plate of glass of refractive index 1.4 and the other 34 with anothe… <i>(2022)</i></li>
+<li>In a Young’s double slit experiment, the intensities at two points, for the path difference λ 4 and λ 3 (λ being the wavelength of light used) are I1 and I2 respectively. If I0 denotes the i… <i>(2023)</i></li>
+<li>Young’s double slit experiment is performed in a medium of refractive index 1.33. The maximum intensity is I0 . The intensity at a point on the screen where the path difference between the l… <i>(2024)</i></li>
+</ul></div>
+<h3 id="kinematics">Kinematics <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Kinematics &middot; about <b>1.4</b> question per paper &middot; 7 in the base, 14 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>The three equations, and the trap in them</b> &mdash; They hold only for <b>constant</b> acceleration, and they are vector equations.</li>
+<li><b>Displacement in the n<sup>th</sup> second</b> &mdash; It is a distance, but the formula looks like a velocity - the '1/2 a(2n&minus;1)' is not a typo.</li>
+<li><b>Projectile motion</b> &mdash; Horizontal velocity is constant, vertical motion is free fall; the two are independent.</li>
+<li><b>Relative velocity</b> &mdash; Subtract as vectors: <b>v</b><sub>AB</sub> = <b>v</b><sub>A</sub> &minus; <b>v</b><sub>B</sub>.</li>
+<li><b>Graphs</b> &mdash; Slope of x&ndash;t is velocity, slope of v&ndash;t is acceleration, area under v&ndash;t is displacement.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>A projectile is projected with velocity of 40 m/s at an angle θ with the horizontal. If R is the horizontal range covered by the projectile and after t seconds its inclination with horizonta… <i>(2024)</i></li>
+<li>A particle is moving in a straight line. The variation of position ' x ' as a function of time ' t ' is given as x = (t3 − 6t2 + 20t + 15)m. The velocity of the body when its acceleration be… <i>(2024)</i></li>
+<li>Two balls are thrown, one upwards and the other downwards, with the same velocity from the same height. When they reach the ground with speeds vA and vB respectively, the relation between vA… <i>(2026)</i></li>
+</ul></div>
+<h3 id="current-electricity">Current Electricity <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Current Electricity &middot; about <b>1.4</b> question per paper &middot; 7 in the base, 11 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>Resistance and how stretching changes it</b> &mdash; Stretching keeps the volume constant, so R &prop; L<sup>2</sup> &prop; 1/A<sup>2</sup>.</li>
+<li><b>Series and parallel</b> &mdash; Series adds resistance; parallel adds conductance.</li>
+<li><b>Kirchhoff's rules</b> &mdash; Junction rule is charge conservation; loop rule is energy conservation.</li>
+<li><b>Wheatstone bridge and the metre bridge</b> &mdash; Balanced when P/Q = R/S, and then the galvanometer reading is zero whatever its resistance.</li>
+<li><b>Potentiometer</b> &mdash; It draws no current at balance, so it measures true emf, not terminal voltage.</li>
+<li><b>Heating effect</b> &mdash; H = I<sup>2</sup>Rt; at constant current the largest resistance gets hottest, at constant voltage the smallest does.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>. Block is thrown on inclined plane with friction and asked if velocity with which it will come back be treated or less Ans. When a block is thrown on an inclined plane with friction, the ve… <i>(2023)</i></li>
+<li>In a Wheatstone Bridge, all four arms have equal resistance of 1 Ω each. A battery is connected across the bridge, and a galvanometer is connected between the middle junctions. What is the c… <i>(2026)</i></li>
+<li>Five cells each of emf E and internal resistance r send the same amount of current through an external resistance R whether the cells are connected in parallel or in series. Then the ratio (… <i>(2024)</i></li>
+</ul></div>
+<h3 id="ray-optics-optical-instruments">Ray Optics &amp; Optical Instruments <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Optics &middot; about <b>1.4</b> question per paper &middot; 7 in the base, 9 in the 2025&ndash;26 sample &middot; 7 concepts</p>
+<ol>
+<li><b>Sign convention, then the mirror and lens formulae</b> &mdash; Measure everything from the pole/optical centre, with the incident light travelling left to right.</li>
+<li><b>Lens maker's formula and the power of a combination</b> &mdash; A lens in water is weaker - sometimes so much that a convex lens diverges.</li>
+<li><b>Refraction at a spherical surface</b> &mdash; One surface, two media - this is what the lens formula is built from.</li>
+<li><b>Total internal reflection</b> &mdash; Only from denser to rarer, and only beyond the critical angle.</li>
+<li><b>Prism</b> &mdash; A + &delta; = i + e and A = r<sub>1</sub> + r<sub>2</sub>; at minimum deviation the ray passes symmetrically.</li>
+<li><b>Microscope and telescope</b> &mdash; The telescope's magnification is a ratio of focal lengths; its length is their sum.</li>
+<li><b>Speed of light in a medium</b> &mdash; v = c/n - the frequency is unchanged on refraction, the wavelength is not.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>The magnifying power of a telescope is 9. When it is adjusted for parallel rays, the distance between the objective and eyepiece is 20 cm. The ratio of focal length of objective lens to foca… <i>(2024)</i></li>
+<li>A given ray of light suffers minimum deviation in an equilateral prism P. Additional prisms Q and R of identical shape and of same material as that of P are now combined as shown in the figu… <i>(2026)</i></li>
+<li>In normal adjustment, for a refracting telescope, the distance between the objective 22 and eyepiece is 30 cm. The focal length of the objective, when the angular magnification of the telesc… <i>(2024)</i></li>
+</ul></div>
+<h3 id="rotational-motion">Rotational Motion</h3>
+<p class="lede chlede">Rotational Motion &middot; about <b>1.4</b> question per paper &middot; 7 in the base, 3 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>Moment of inertia of the standard bodies</b> &mdash; Learn the five; everything else comes from the parallel-axis theorem.</li>
+<li><b>Torque and angular acceleration</b> &mdash; &tau; = I&alpha; is the rotational F = ma.</li>
+<li><b>Conservation of angular momentum</b> &mdash; With no external torque, I&omega; is constant - the skater pulling her arms in.</li>
+<li><b>Rolling without slipping</b> &mdash; v = &omega;R, and the kinetic energy splits between translation and rotation.</li>
+<li><b>Angular momentum of a projectile</b> &mdash; About the launch point it is L = mvr<sub>&perp;</sub>, and at the top r<sub>&perp;</sub> is the maximum height.</li>
+<li><b>Centre of mass</b> &mdash; Weighted average of position; with no external force it does not accelerate.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>. If a ring and disc are allowed to come drown through inclined plane, then which will come down first Ans. The ring and the disc will have different rates of descent when allowed to roll do… <i>(2023)</i></li>
+<li>A particle of mass m is projected with velocity v at an angle θ with the horizontal. At its highest point, it explodes into two pieces of equal mass. One of the pieces continues to move on t… <i>(2022)</i></li>
+<li>A disc is rolling without slipping on a surface. The radius of the disc is R. At t = 0, the topmost point on the disc is A as shown in the figure. When the disc completes half of its rotatio… <i>(2023)</i></li>
+</ul></div>
+<h3 id="waves-sound">Waves &amp; Sound</h3>
+<p class="lede chlede">Waves &middot; about <b>1.4</b> question per paper &middot; 7 in the base, 1 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>The wave equation and what to read off it</b> &mdash; y = A sin(&omega;t &minus; kx): &omega; = 2&pi;f, k = 2&pi;/&lambda;, v = &omega;/k = f&lambda;.</li>
+<li><b>Speed of sound in a gas</b> &mdash; v = &radic;(&gamma;RT/M) - it rises with temperature and falls with molar mass.</li>
+<li><b>Speed on a stretched string</b> &mdash; v = &radic;(T/&mu;), with &mu; the mass per unit length.</li>
+<li><b>Resonance column</b> &mdash; The first two resonances differ by exactly half a wavelength, which eliminates the end correction.</li>
+<li><b>Beats</b> &mdash; The beat frequency is |f<sub>1</sub> &minus; f<sub>2</sub>|; loading a fork with wax lowers its frequency.</li>
+<li><b>Doppler effect</b> &mdash; Move the sign so that approach always raises the pitch.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>A submarine A, traveling at 17 m/s, is being chased along the line of its velocity by another submarine B, traveling at 34 m/s. Submarine B sends a sonar signal of 600 Hz to detect A and rec… <i>(2022)</i></li>
+<li>In the diagram shown below, both the strings AB and CD are made of the same material and have the same cross-section. The pulleys are light and frictionless. If the speed of the wave in stri… <i>(2022)</i></li>
+<li>Transverse waves of the same frequency are generated in two steel wires A and B. The diameter of A is twice that of B, and the tension in A is half that in B. The ratio of the velocities of … <i>(2022)</i></li>
+</ul></div>
+<h3 id="dual-nature-photoelectric-effect">Dual Nature &amp; Photoelectric Effect <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Modern Physics &middot; about <b>1.2</b> question per paper &middot; 6 in the base, 9 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Photon energy</b> &mdash; E = hf = hc/&lambda;; the useful shortcut is E(eV) = 1240 / &lambda;(nm).</li>
+<li><b>Einstein's photoelectric equation</b> &mdash; Intensity controls how many electrons; frequency controls how fast they come out.</li>
+<li><b>Stopping potential graph</b> &mdash; V<sub>0</sub> against f is a straight line of slope h/e and intercept &minus;&phi;/e - the slope is the same for every metal.</li>
+<li><b>de Broglie wavelength</b> &mdash; &lambda; = h/p, and for a charged particle accelerated through V there is a shortcut.</li>
+<li><b>How &lambda; responds to a change in kinetic energy</b> &mdash; &lambda; &prop; 1/&radic;K, so doubling K divides the wavelength by &radic;2.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>The stopping potential for photoelectrons emitted from a surface illuminated by light of wavelength λ is Vs . If the intensity of the incident light is doubled while keeping wavelength ident… <i>(2026)</i></li>
+<li>Light of wavelength 400 nm falls on a metal surface with a work function of 2.0 eV. (Planck’s constant h = 6.63 × 10−34 Js, c = 3 × 108 m/s, 1 eV = 1.6 × 10−19 J) Find the maximum kinetic en… <i>(2025)</i></li>
+<li>The de-Broglie wavelength of an electron moving with a velocity c 3 (where c = 3 × 108 m/s) is equal to the wavelength of a photon. The ratio of the kinetic energies of the electron and the … <i>(2022)</i></li>
+</ul></div>
+<h3 id="gravitation">Gravitation <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Gravitation &middot; about <b>1.2</b> question per paper &middot; 6 in the base, 8 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Variation of g</b> &mdash; g falls off as 1/r<sup>2</sup> above the surface but <b>linearly</b> below it.</li>
+<li><b>Escape velocity</b> &mdash; Independent of the mass and the direction of projection.</li>
+<li><b>Orbital velocity and the energy of a satellite</b> &mdash; Total energy is negative and exactly half the potential energy.</li>
+<li><b>Kepler's third law</b> &mdash; T<sup>2</sup> &prop; a<sup>3</sup>, with a the semi-major axis.</li>
+<li><b>Gravitational potential energy between two bodies</b> &mdash; U = &minus;GMm/r, zero at infinity - so U is always negative and gets more negative as they approach.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>A man of mass m starts falling towards a planet of mass M and radius R. As he reaches near to the surface, he realizes that he will pass through a small hole in the planet. As he enters the … <i>(2026)</i></li>
+<li>A satellite is orbiting the Earth and dissipates energy due to some resistive forces. Its initial total mechanical energy is E (negative). If the radius of its orbit becomes half of the orig… <i>(2026)</i></li>
+<li>The kinetic energy of a satellite in its orbit around the earth is E. What should be the kinetic energy of the satellite so as to enable it to escape from the gravitational pull of the earth… <i>(2024)</i></li>
+</ul></div>
+<h3 id="oscillations-shm">Oscillations &amp; SHM</h3>
+<p class="lede chlede">Oscillations &middot; about <b>1.2</b> question per paper &middot; 6 in the base, 5 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>The defining condition</b> &mdash; a = &minus;&omega;<sup>2</sup>x. If the restoring force is proportional to the displacement and opposite to it, the motion is simple harmonic.</li>
+<li><b>Time periods to know</b> &mdash; Spring depends on mass, pendulum does not.</li>
+<li><b>Energy in SHM</b> &mdash; Total energy is constant and goes as A<sup>2</sup>; it swaps between kinetic and potential twice per cycle.</li>
+<li><b>Maximum speed and acceleration</b> &mdash; v<sub>max</sub> = A&omega; at the centre, a<sub>max</sub> = A&omega;<sup>2</sup> at the extremes.</li>
+<li><b>Damped oscillation</b> &mdash; The amplitude decays exponentially: A = A<sub>0</sub>e<sup>&minus;bt/2m</sup>.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>A simple pendulum doing small oscillations at a place R height above the Earth’s surface has a time period of T1 = 4 s. T2 would be its time period if it is brought to a point which is at a … <i>(2024)</i></li>
+<li>Five identical springs are used in the three configurations as shown in figure. The time periods of vertical oscillations in configurations (a), (b) and (c) are in the ratio. p 1 2: p 2 p 1 … <i>(2024/2026)</i></li>
+<li>A simple pendulum performing small oscillations at a height R above Earth’s surface has a time period of T1 = 4 s. What would be its time period at a point which is at a height 2R from Earth… <i>(2025)</i></li>
+</ul></div>
+<h3 id="impulse-momentum-collisions">Impulse, Momentum &amp; Collisions</h3>
+<p class="lede chlede">Impulse and Momentum &middot; about <b>1.0</b> question per paper &middot; 5 in the base, 3 in the 2025&ndash;26 sample &middot; 4 concepts</p>
+<ol>
+<li><b>Impulse&ndash;momentum theorem</b> &mdash; Impulse is the area under the F&ndash;t graph and equals the change in momentum.</li>
+<li><b>Elastic collision in one dimension</b> &mdash; Momentum and kinetic energy are both conserved; for equal masses the velocities are exchanged.</li>
+<li><b>Coefficient of restitution</b> &mdash; e is the ratio of the speed of separation to the speed of approach; e = 1 elastic, e = 0 perfectly inelastic.</li>
+<li><b>Perfectly inelastic collision</b> &mdash; The bodies move together; momentum is conserved but kinetic energy is not.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>A particle of mass 2 kg is on a smooth horizontal table and moves in a circular path of radius 0.6 m. The height of the table from the ground is 0.8 m. If the angular speed of the particle i… <i>(2024)</i></li>
+<li>A particle of mass m is projected with a velocity ' u ' making an angle of 30∘ with the horizontal. The magnitude of angular momentum of the projectile about the point of projection when the… <i>(2024)</i></li>
+<li>Two identical bodies of mass 1 kg each are moving towards each other with velocities of 5 m/s and 3 m/s, respectively. They collide elastically. What will be the velocity of the body initial… <i>(2025)</i></li>
+</ul></div>
+<h3 id="work-energy-and-power">Work, Energy and Power <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Work and Energy &middot; about <b>0.8</b> question per paper &middot; 4 in the base, 7 in the 2025&ndash;26 sample &middot; 4 concepts</p>
+<ol>
+<li><b>Work done by a variable force</b> &mdash; W = &int; F dx - the area under the F&ndash;x graph.</li>
+<li><b>Work&ndash;energy theorem</b> &mdash; Net work equals the change in kinetic energy - and it holds even when the force varies.</li>
+<li><b>Conservation of mechanical energy</b> &mdash; Valid only when the forces doing work are conservative; friction breaks it.</li>
+<li><b>Power</b> &mdash; Average power is W/t; instantaneous power is <b>F</b>&middot;<b>v</b>.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>. work done by tension in circular motion Ans. In circular motion, the tension force does work on an object moving in a circular path. The work done by tension can be determined by consideri… <i>(2023)</i></li>
+<li>. Ek work nikalna tha f diya tha vector form mai s diya tha ek point sai duse point tak Ans. To calculate the work done (W) given a force vector F and displacement vector s, you can use the … <i>(2023)</i></li>
+<li>An ideal massless spring S can be compressed 1 m by a force of 100 N in equilibrium. The same spring is placed at the bottom of a frictionless inclined plane inclined at 30◦ to the horizonta… <i>(2024)</i></li>
+</ul></div>
+<h3 id="laws-of-motion-friction">Laws of Motion &amp; Friction <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Newton's Laws of Motion &middot; about <b>0.6</b> question per paper &middot; 3 in the base, 11 in the 2025&ndash;26 sample &middot; 4 concepts</p>
+<ol>
+<li><b>Free body diagram first</b> &mdash; Draw every force on one body, resolve along and perpendicular to the motion, then apply &Sigma;F = ma.</li>
+<li><b>Pulley with two masses</b> &mdash; One string, one tension, one magnitude of acceleration.</li>
+<li><b>Lift problems</b> &mdash; The apparent weight is the normal reaction, N = m(g &plusmn; a).</li>
+<li><b>Uniform circular motion</b> &mdash; The net inward force is mv<sup>2</sup>/r; it is supplied by something real - friction, tension, gravity.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>A particle moves in a circle of radius R such that its linear speed varies with time t as v = kt, where k is a positive constant. The angle θ between the net acceleration vector and the velo… <i>(2026)</i></li>
+<li>A block is placed on a wedge with coefficient of friction µ = 0.5. The wedge is accelerated horizontally towards the block. What is the minimum acceleration required so that the block does n… <i>(2026)</i></li>
+<li>A person of mass 60 kg is inside a lift of mass 940 kg and presses the button on control panel. The lift starts moving upwards with an acceleration 1.0 m/s2. If g = 10 ms−2, the tension in t… <i>(2024)</i></li>
+</ul></div>
+<h3 id="units-dimensions-errors">Units, Dimensions &amp; Errors</h3>
+<p class="lede chlede">Units &amp; Measurement &middot; about <b>0.4</b> questions per paper &middot; 2 in the base, 2 in the 2025&ndash;26 sample &middot; 4 concepts</p>
+<ol>
+<li><b>Dimensional formula</b> &mdash; Every mechanical quantity is M<sup>a</sup>L<sup>b</sup>T<sup>c</sup>; equate the exponents on both sides of an equation and it must balance.</li>
+<li><b>Error in a product or quotient</b> &mdash; Relative errors add; they never subtract, whatever the sign of the exponent.</li>
+<li><b>Significant figures</b> &mdash; Leading zeros never count, trailing zeros after a decimal point always do.</li>
+<li><b>Vernier and screw gauge</b> &mdash; Least count = one main-scale division &minus; one vernier division; the zero error is subtracted, with its sign.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>In an experiment with Vernier calipers of least count 0.1 mm, when two jaws are joined together the zero of Vernier scale lies right to the zero of the main scale and 6th division of Vernier… <i>(2026)</i></li>
+<li>One main scale division of a vernier caliper is equal to m units. If the mth division of main scale coincides with the (n + 1)th division of vernier scale, the least count of the vernier cal… <i>(2024)</i></li>
+<li>You measure two quantities as A = 1.0 m ± 0.2 m, B = 2.0 m ± 0.2 m. We should report the correct value for √ AB as: <i>(2024)</i></li>
+</ul></div>
+<p class="foot">Built from src/weightage.py and the concept modules in src/. Rebuild with <code>python3 build_docs.py</code>.</p>
+</div></body></html>

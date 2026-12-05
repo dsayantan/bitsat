@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BITSAT Physics — Revision Booklet</title>
+<style>
+:root{
+  --ink:#1a1a1a; --dim:#5b6470; --rule:#d8dde4; --bg:#ffffff; --panel:#f6f8fa;
+  --accent:#1f5d8c; --accent2:#0e7c6b; --warn:#9a3a1e; --soft:#eef3f8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+.wrap{max-width:52rem;margin:0 auto;padding:2.4rem 1.2rem 5rem;}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 .3rem;letter-spacing:-.01em}
+h1 .sub{display:block;font-size:.95rem;font-weight:400;color:var(--dim);margin-top:.45rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0}
+h2{font-size:1.28rem;margin:2.6rem 0 .6rem;padding-bottom:.3rem;border-bottom:2px solid var(--accent);}
+h3{font-size:1.06rem;margin:1.8rem 0 .4rem;color:var(--accent);}
+h4{font-size:.98rem;margin:1.2rem 0 .3rem;}
+p{margin:.55rem 0}
+a{color:var(--accent)}
+.lede{color:var(--dim);font-size:.96rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.note{background:var(--panel);border-left:3px solid var(--accent);padding:.7rem .9rem;
+  margin:1rem 0;font-size:.92rem;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.note b{color:var(--accent)}
+.warnbox{background:#fdf4f0;border-left:3px solid var(--warn);}
+.warnbox b{color:var(--warn)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+th,td{border-bottom:1px solid var(--rule);padding:.42rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;font-size:.82rem;text-transform:uppercase;
+  letter-spacing:.03em;color:var(--dim);border-bottom:2px solid var(--rule)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.unit td{background:#fbfcfd;font-weight:600}
+tbody tr:hover{background:#fcfdff}
+.bar{display:inline-block;height:.62rem;background:var(--accent);border-radius:1px;
+  vertical-align:middle;min-width:1px}
+.bar.r{background:var(--accent2);opacity:.65}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;
+  font-family:system-ui,sans-serif;background:var(--soft);color:var(--dim);
+  border-radius:3px;padding:.1rem .4rem;margin-right:.35rem}
+.tag.hot{background:#fdecea;color:#9a3a1e}
+.tag.core{background:#e7f2f8;color:var(--accent)}
+ul,ol{margin:.5rem 0 .5rem 1.15rem;padding:0}
+li{margin:.24rem 0}
+.concept{border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;margin:1rem 0;}
+.concept > .name{font-weight:700;font-size:1.02rem}
+.concept .idea{margin:.35rem 0 .1rem}
+.dm{text-align:center;margin:.7rem 0;font-size:1.02rem}
+.fr{display:inline-block;vertical-align:-0.52em;text-align:center;margin:0 .18em;line-height:1.12}
+.fr .nu{display:block;padding:0 .25em;border-bottom:1.3px solid currentColor}
+.fr .de{display:block;padding:0 .25em}
+.rad{white-space:nowrap}
+.rad .rx{border-top:1.3px solid currentColor;padding:0 .12em .02em}
+.vec{position:relative;white-space:nowrap}
+.vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.72em;font-size:.72em;text-align:center}
+.unit{font-style:normal;color:var(--dim)}
+.ex{background:var(--panel);border-radius:5px;padding:.7rem .9rem;margin:.7rem 0 .2rem;
+  font-size:.94rem}
+.ex .q{font-weight:600}
+.ex .s{margin-top:.4rem}
+.ex .a{margin-top:.4rem;font-weight:700;color:var(--accent2)}
+.trap{font-size:.89rem;color:var(--warn);margin-top:.45rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.asked{font-size:.86rem;color:var(--dim);margin:.5rem 0 0;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.asked li{margin:.18rem 0}
+.toc{columns:2;column-gap:2rem;font-size:.92rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.toc a{text-decoration:none}
+.toc div{break-inside:avoid;margin:.18rem 0}
+hr{border:0;border-top:1px solid var(--rule);margin:2.4rem 0}
+.foot{color:var(--dim);font-size:.85rem;margin-top:3rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--soft);
+  padding:.06em .3em;border-radius:3px}
+@media (max-width:640px){ .toc{columns:1} .wrap{padding:1.5rem .9rem 3rem} }
+@media print{
+  /* Paper, not a screen dump. The page box is set by the PDF builder (A4 with
+     real margins and a page number in the footer), so nothing here fights it. */
+  @page{ size:A4 }
+  body{font-size:10.2pt;line-height:1.5}
+  .wrap{max-width:none;padding:0}
+  h1{font-size:19pt} h2{font-size:13pt;margin-top:1.5em} h3{font-size:11pt}
+  /* a heading must not be the last thing on a sheet */
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  /* a chapter heading and its weightage line must travel with the first block
+     under them, or the heading is stranded alone at the foot of a sheet */
+  .chlede{break-after:avoid;page-break-after:avoid;break-inside:avoid}
+  .concept,.ex,.note,table,.dm{break-inside:avoid;page-break-inside:avoid}
+  p,li{orphans:3;widows:3}
+  /* the tints are what separate an example from the prose - keep them */
+  .concept,.ex,.note,th,tr.unit td,.bar{
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit;text-decoration:none}
+  .toc{columns:2}
+  .foot{border-top:1px solid var(--rule);padding-top:.5em}
+  /* opt-in: start every chapter on a fresh sheet (build_pdfs.py --chapter-breaks) */
+  body.chbreaks h2.ch{break-before:page;page-break-before:always}
+  body.chbreaks h2.ch:first-of-type{break-before:auto;page-break-before:auto}
+}
+</style>
+</head><body><div class="wrap">
+<h1>BITSAT Physics — Revision Booklet<span class="sub">Concept, explanation, worked example. Ordered by how much of the paper each chapter has been worth. Generated by src/build_docs.py.</span></h1>
+<p class="lede">Every concept the BITSAT Physics paper actually tests, explained and then shown working on an example. <b>20 chapters, 116 concepts, 79 worked examples.</b> Chapters are ordered by weightage, heaviest first, so reading top to bottom is reading in order of return.</p>
+<div class="note">The companion sheet <b>BITSAT-Physics-Concepts-and-Weightage.html</b> has the same chapters with the numbers behind that ordering, and real past questions for each.</div>
+<h2>Contents</h2><div class='toc'>
+<div><a href="#b-emi-ac-em-waves">EMI, AC &amp; EM Waves</a> <span style="color:var(--dim)">2.8</span></div>
+<div><a href="#b-thermodynamics-kinetic-theory">Thermodynamics &amp; Kinetic Theory</a> <span style="color:var(--dim)">2.6</span></div>
+<div><a href="#b-electrostatics-capacitors">Electrostatics &amp; Capacitors</a> <span style="color:var(--dim)">2.2</span></div>
+<div><a href="#b-magnetic-effect-of-current-magnetism">Magnetic Effect of Current &amp; Magnetism</a> <span style="color:var(--dim)">2.0</span></div>
+<div><a href="#b-atoms-nuclei">Atoms &amp; Nuclei</a> <span style="color:var(--dim)">2.0</span></div>
+<div><a href="#b-mechanical-properties-of-solids-fluids">Mechanical Properties of Solids &amp; Fluids</a> <span style="color:var(--dim)">1.8</span></div>
+<div><a href="#b-semiconductors-logic-gates">Semiconductors &amp; Logic Gates</a> <span style="color:var(--dim)">1.8</span></div>
+<div><a href="#b-wave-optics">Wave Optics</a> <span style="color:var(--dim)">1.6</span></div>
+<div><a href="#b-kinematics">Kinematics</a> <span style="color:var(--dim)">1.4</span></div>
+<div><a href="#b-current-electricity">Current Electricity</a> <span style="color:var(--dim)">1.4</span></div>
+<div><a href="#b-ray-optics-optical-instruments">Ray Optics &amp; Optical Instruments</a> <span style="color:var(--dim)">1.4</span></div>
+<div><a href="#b-rotational-motion">Rotational Motion</a> <span style="color:var(--dim)">1.4</span></div>
+<div><a href="#b-waves-sound">Waves &amp; Sound</a> <span style="color:var(--dim)">1.4</span></div>
+<div><a href="#b-dual-nature-photoelectric-effect">Dual Nature &amp; Photoelectric Effect</a> <span style="color:var(--dim)">1.2</span></div>
+<div><a href="#b-gravitation">Gravitation</a> <span style="color:var(--dim)">1.2</span></div>
+<div><a href="#b-oscillations-shm">Oscillations &amp; SHM</a> <span style="color:var(--dim)">1.2</span></div>
+<div><a href="#b-impulse-momentum-collisions">Impulse, Momentum &amp; Collisions</a> <span style="color:var(--dim)">1.0</span></div>
+<div><a href="#b-work-energy-and-power">Work, Energy and Power</a> <span style="color:var(--dim)">0.8</span></div>
+<div><a href="#b-laws-of-motion-friction">Laws of Motion &amp; Friction</a> <span style="color:var(--dim)">0.6</span></div>
+<div><a href="#b-units-dimensions-errors">Units, Dimensions &amp; Errors</a> <span style="color:var(--dim)">0.4</span></div>
+</div>
+<h2 class="ch" id="b-emi-ac-em-waves">EMI, AC &amp; EM Waves</h2>
+<p class="lede chlede">Electromagnetic Induction &middot; about <b>2.8</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Faraday and Lenz</div>
+<p class="idea">The induced emf is &minus;d&Phi;/dt; the minus sign is the whole physical content.</p>
+<div class="dm">&epsilon; = &minus;N<span class="fr"><span class="nu">d&Phi;</span><span class="de">dt</span></span> &nbsp;&nbsp; &Phi; = BA cos&theta;</div>
+<div class="ex"><div class="q">Example. A loop of area 0.01 m<sup>2</sup> sits perpendicular to a field changing at 0.02 T/s. Find the emf.</div><div class="s">&epsilon; = A dB/dt = 0.01 &times; 0.02.</div><div class="a">Answer: 2 &times; 10<sup>&minus;4</sup> V</div></div>
+</div>
+<div class="concept">
+<div class="name">Motional emf</div>
+<p class="idea">A rod of length l moving at v across B generates Blv.</p>
+<div class="dm">&epsilon; = Blv &nbsp;&nbsp; F = <span class="fr"><span class="nu">B<sup>2</sup>l<sup>2</sup>v</span><span class="de">R</span></span></div>
+</div>
+<div class="concept">
+<div class="name">Self and mutual inductance</div>
+<p class="idea">L opposes a change of current, exactly as mass opposes a change of velocity.</p>
+<div class="dm">&epsilon; = &minus;L<span class="fr"><span class="nu">dI</span><span class="de">dt</span></span> &nbsp;&nbsp; solenoid L = &mu;<sub>0</sub>n<sup>2</sup>Al &nbsp;&nbsp; U = <span class="fr"><span class="nu">1</span><span class="de">2</span></span>LI<sup>2</sup></div>
+<p>For two coaxial solenoids the mutual inductance is &mu;<sub>0</sub>n<sub>1</sub>n<sub>2</sub>A<sub>inner</sub>l - the <i>inner</i> area, because that is all the flux the two share.</p>
+</div>
+<div class="concept">
+<div class="name">RMS and average values</div>
+<p class="idea">For a sinusoid the rms is the peak over &radic;2; the average over a full cycle is zero, over a half cycle 2I<sub>0</sub>/&pi;.</p>
+<div class="dm">I<sub>rms</sub> = <span class="fr"><span class="nu">I<sub>0</sub></span><span class="de"><span class="rad">&radic;<span class="rx">2</span></span></span></span> &nbsp;&nbsp; I<sub>avg (half cycle)</sub> = <span class="fr"><span class="nu">2I<sub>0</sub></span><span class="de">&pi;</span></span></div>
+<p>When a d.c. of I<sub>d</sub> is superposed on an a.c. of peak I<sub>0</sub>, I<sub>rms</sub> = &radic;(I<sub>d</sub><sup>2</sup> + I<sub>0</sub><sup>2</sup>/2).</p>
+<div class="ex"><div class="q">Example. V(t) = 220 sin100&pi;t across 50 &Omega;. Find the power dissipated.</div><div class="s">V<sub>rms</sub> = 220/&radic;2 &asymp; 155.6 V; P = V<sub>rms</sub><sup>2</sup>/R = (220<sup>2</sup>/2)/50.</div><div class="a">Answer: 484 W</div></div>
+</div>
+<div class="concept">
+<div class="name">Series LCR</div>
+<p class="idea">Z = &radic;(R<sup>2</sup> + (X<sub>L</sub> &minus; X<sub>C</sub>)<sup>2</sup>); at resonance X<sub>L</sub> = X<sub>C</sub> and Z is at its minimum, R.</p>
+<div class="dm">Z = <span class="rad">&radic;<span class="rx">R<sup>2</sup> + (X<sub>L</sub> &minus; X<sub>C</sub>)<sup>2</sup></span></span> &nbsp;&nbsp; f<sub>0</sub> = <span class="fr"><span class="nu">1</span><span class="de">2&pi;<span class="rad">&radic;<span class="rx">LC</span></span></span></span> &nbsp;&nbsp; cos&phi; = <span class="fr"><span class="nu">R</span><span class="de">Z</span></span></div>
+<div class="ex"><div class="q">Example. R = 80 &Omega;, X<sub>L</sub> = 100 &Omega;, X<sub>C</sub> = 40 &Omega;. Find the impedance.</div><div class="s">Z = &radic;(80<sup>2</sup> + 60<sup>2</sup>).</div><div class="a">Answer: 100 &Omega;</div></div>
+</div>
+<div class="concept">
+<div class="name">Transformer</div>
+<p class="idea">Voltage goes up in the turn ratio, current goes down; an ideal transformer conserves power.</p>
+<div class="dm"><span class="fr"><span class="nu">V<sub>s</sub></span><span class="de">V<sub>p</sub></span></span> = <span class="fr"><span class="nu">N<sub>s</sub></span><span class="de">N<sub>p</sub></span></span> = <span class="fr"><span class="nu">I<sub>p</sub></span><span class="de">I<sub>s</sub></span></span></div>
+</div>
+<div class="concept">
+<div class="name">Displacement current</div>
+<p class="idea">Maxwell's addition: a changing electric flux acts as a current and keeps Ampere's law consistent inside a capacitor.</p>
+<div class="dm">I<sub>d</sub> = &epsilon;<sub>0</sub><span class="fr"><span class="nu">d&Phi;<sub>E</sub></span><span class="de">dt</span></span></div>
+</div>
+<div class="concept">
+<div class="name">Electromagnetic waves</div>
+<p class="idea">E and B are in phase, mutually perpendicular, and both perpendicular to the direction of travel.</p>
+<div class="dm">c = <span class="fr"><span class="nu">1</span><span class="de"><span class="rad">&radic;<span class="rx">&mu;<sub>0</sub>&epsilon;<sub>0</sub></span></span></span></span> &nbsp;&nbsp; <span class="fr"><span class="nu">E<sub>0</sub></span><span class="de">B<sub>0</sub></span></span> = c &nbsp;&nbsp; v = <span class="fr"><span class="nu">c</span><span class="de">n</span></span></div>
+<p>Spectrum in order of increasing frequency: radio, microwave, infrared, visible, ultraviolet, X-ray, gamma. The energy density is shared equally between the electric and magnetic fields, so each carries half the total.</p>
+<div class="ex"><div class="q">Example. An EM wave travels at 1.5 &times; 10<sup>8</sup> m/s in a medium. Find its relative permittivity (&mu;<sub>r</sub> = 1).</div><div class="s">n = c/v = 2, and n = &radic;(&epsilon;<sub>r</sub>&mu;<sub>r</sub>).</div><div class="a">Answer: &epsilon;<sub>r</sub> = 4</div></div>
+</div>
+<h2 class="ch" id="b-thermodynamics-kinetic-theory">Thermodynamics &amp; Kinetic Theory</h2>
+<p class="lede chlede">Heat and Thermodynamics &middot; about <b>2.6</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">The first law, with the sign convention</div>
+<p class="idea">&Delta;Q = &Delta;U + W: heat put <i>in</i> is positive, work done <i>by</i> the gas is positive.</p>
+<div class="dm">&Delta;Q = &Delta;U + W &nbsp;&nbsp; &Delta;U = nC<sub>V</sub>&Delta;T (always)</div>
+<p>&Delta;U depends on temperature alone, so &Delta;U = nC<sub>V</sub>&Delta;T even for a process that is not isochoric. That one line answers a surprising number of questions.</p>
+<div class="ex"><div class="q">Example. In an isobaric process 200 J of heat is supplied and the gas does 50 J of work. Find &Delta;U.</div><div class="s">&Delta;U = &Delta;Q &minus; W = 200 &minus; 50.</div><div class="a">Answer: 150 J</div></div>
+</div>
+<div class="concept">
+<div class="name">The four processes</div>
+<p class="idea">Isothermal &Delta;U = 0, adiabatic &Delta;Q = 0, isochoric W = 0, isobaric W = P&Delta;V.</p>
+<div class="dm">isothermal: W = nRT ln<span class="fr"><span class="nu">V<sub>2</sub></span><span class="de">V<sub>1</sub></span></span> &nbsp;&nbsp; adiabatic: PV<sup>&gamma;</sup> = const, TV<sup>&gamma;&minus;1</sup> = const</div>
+<div class="ex"><div class="q">Example. An ideal gas expands adiabatically from V to 2V. If the initial temperature is T and &gamma; = 5/3, find the final temperature.</div><div class="s">TV<sup>&gamma;&minus;1</sup> = const &rArr; T' = T(V/2V)<sup>2/3</sup>.</div><div class="a">Answer: T / 2<sup>2/3</sup> &asymp; 0.63 T</div></div>
+<p class="trap"><b>Trap.</b> Free expansion into a vacuum is adiabatic <i>and</i> does no work, so &Delta;U = 0 and the temperature does not change - it is not the same as a reversible adiabatic.</p>
+</div>
+<div class="concept">
+<div class="name">Degrees of freedom and the molar specific heats</div>
+<p class="idea">f fixes everything: C<sub>V</sub> = fR/2, C<sub>P</sub> = C<sub>V</sub> + R, &gamma; = 1 + 2/f.</p>
+<div class="dm">monatomic f = 3, &gamma; = <span class="fr"><span class="nu">5</span><span class="de">3</span></span> &nbsp; diatomic f = 5, &gamma; = <span class="fr"><span class="nu">7</span><span class="de">5</span></span> &nbsp; polyatomic f = 6, &gamma; = <span class="fr"><span class="nu">4</span><span class="de">3</span></span></div>
+<div class="ex"><div class="q">Example. A gas mixture has an average of 6 degrees of freedom per molecule and rms speed c. Find the speed of sound.</div><div class="s">&gamma; = 1 + 2/f = 1 + 2/6 = 4/3. Since v<sub>s</sub> = &radic;(&gamma;RT/M) and c = &radic;(3RT/M), v<sub>s</sub> = c&radic;(&gamma;/3) = c&radic;(4/9).</div><div class="a">Answer: 2c/3</div></div>
+</div>
+<div class="concept">
+<div class="name">Kinetic theory speeds</div>
+<p class="idea">Three speeds, one order: v<sub>rms</sub> &gt; v<sub>avg</sub> &gt; v<sub>mp</sub>.</p>
+<div class="dm">v<sub>rms</sub> = <span class="rad">&radic;<span class="rx">3RT/M</span></span> &nbsp; v<sub>avg</sub> = <span class="rad">&radic;<span class="rx">8RT/&pi;M</span></span> &nbsp; v<sub>mp</sub> = <span class="rad">&radic;<span class="rx">2RT/M</span></span></div>
+<div class="ex"><div class="q">Example. The temperature of an ideal gas rises from 200 K to 800 K. By what factor does v<sub>rms</sub> change?</div><div class="s">v &prop; &radic;T, and 800/200 = 4.</div><div class="a">Answer: It doubles</div></div>
+</div>
+<div class="concept">
+<div class="name">Carnot efficiency</div>
+<p class="idea">It depends only on the two absolute temperatures, never on the working substance.</p>
+<div class="dm">&eta; = 1 &minus; <span class="fr"><span class="nu">T<sub>2</sub></span><span class="de">T<sub>1</sub></span></span> &nbsp;&nbsp; (kelvin)</div>
+<div class="ex"><div class="q">Example. A Carnot engine works between 600 K and 300 K and absorbs 900 J. Find the work done.</div><div class="s">&eta; = 1 &minus; 300/600 = 0.5; W = 0.5 &times; 900.</div><div class="a">Answer: 450 J</div></div>
+<p class="trap"><b>Trap.</b> Using Celsius. The ratio is only meaningful in kelvin.</p>
+</div>
+<div class="concept">
+<div class="name">Calorimetry</div>
+<p class="idea">Heat lost = heat gained; add mL at every phase change.</p>
+<div class="dm">Q = mc&Delta;T &nbsp;&nbsp; Q = mL (at a phase change)</div>
+<div class="ex"><div class="q">Example. How much heat raises 2 kg of water from 20&deg;C to 80&deg;C? (c = 4200 J kg<sup>&minus;1</sup>K<sup>&minus;1</sup>)</div><div class="s">Q = 2 &times; 4200 &times; 60.</div><div class="a">Answer: 504 kJ</div></div>
+</div>
+<div class="concept">
+<div class="name">Thermal expansion</div>
+<p class="idea">Area expands at 2&alpha;, volume at 3&alpha;.</p>
+<div class="dm">&Delta;L = L&alpha;&Delta;T &nbsp;&nbsp; &Delta;A = A(2&alpha;)&Delta;T &nbsp;&nbsp; &Delta;V = V(3&alpha;)&Delta;T</div>
+<div class="ex"><div class="q">Example. A metal cube of total surface area 24 m<sup>2</sup> is heated through &Delta;T with &alpha; = 5.0 &times; 10<sup>&minus;4</sup>/&deg;C and &Delta;T = 10&deg;C. Find &Delta;A.</div><div class="s">&Delta;A = 24 &times; 2(5 &times; 10<sup>&minus;4</sup>) &times; 10.</div><div class="a">Answer: 0.24 m<sup>2</sup></div></div>
+</div>
+<div class="concept">
+<div class="name">Temperature scales</div>
+<p class="idea">An <i>interval</i> converts with the ratio 9/5; only an absolute reading needs the +32.</p>
+<div class="ex"><div class="q">Example. A body's temperature rises by 40&deg;C. What is the rise in &deg;F?</div><div class="s">&Delta;F = (9/5)&Delta;C = (9/5)(40).</div><div class="a">Answer: 72&deg;F</div></div>
+<p class="trap"><b>Trap.</b> Adding 32 to a temperature <i>difference</i>.</p>
+</div>
+<h2 class="ch" id="b-electrostatics-capacitors">Electrostatics &amp; Capacitors</h2>
+<p class="lede chlede">Electrostatics &middot; about <b>2.2</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Coulomb's law and the medium</div>
+<p class="idea">Putting the charges in a dielectric divides the force by K.</p>
+<div class="dm">F = <span class="fr"><span class="nu">1</span><span class="de">4&pi;&epsilon;<sub>0</sub>K</span></span><span class="fr"><span class="nu">q<sub>1</sub>q<sub>2</sub></span><span class="de">r<sup>2</sup></span></span></div>
+<div class="ex"><div class="q">Example. Two identical charges 1 m apart repel with 9 N. What is the force if the separation is doubled?</div><div class="s">F &prop; 1/r<sup>2</sup>.</div><div class="a">Answer: 2.25 N</div></div>
+</div>
+<div class="concept">
+<div class="name">Field and potential of standard charge distributions</div>
+<p class="idea">Inside a conducting shell E = 0 but V is not zero - it equals the surface value.</p>
+<div class="dm">shell (r &gt; R): E = <span class="fr"><span class="nu">kQ</span><span class="de">r<sup>2</sup></span></span> &nbsp; (r &lt; R): E = 0, V = <span class="fr"><span class="nu">kQ</span><span class="de">R</span></span></div>
+<p>For an infinite line E = &lambda;/2&pi;&epsilon;<sub>0</sub>r; for an infinite sheet E = &sigma;/2&epsilon;<sub>0</sub>, independent of distance; between the plates of a capacitor E = &sigma;/&epsilon;<sub>0</sub>.</p>
+<div class="ex"><div class="q">Example. Find the electric field inside a uniformly charged spherical shell.</div><div class="s">Gauss's law with a sphere inside the shell encloses no charge.</div><div class="a">Answer: Zero</div></div>
+</div>
+<div class="concept">
+<div class="name">Field on the axis of a charged ring</div>
+<p class="idea">Zero at the centre, maximum at x = R/&radic;2.</p>
+<div class="dm">E = <span class="fr"><span class="nu">kQx</span><span class="de">(R<sup>2</sup> + x<sup>2</sup>)<sup>3/2</sup></span></span></div>
+</div>
+<div class="concept">
+<div class="name">Electric dipole</div>
+<p class="idea">On the axis the field is twice the equatorial field at the same distance, and it points the other way.</p>
+<div class="dm">E<sub>axial</sub> = <span class="fr"><span class="nu">2kp</span><span class="de">r<sup>3</sup></span></span> &nbsp;&nbsp; E<sub>eq</sub> = <span class="fr"><span class="nu">kp</span><span class="de">r<sup>3</sup></span></span> &nbsp;&nbsp; &tau; = pE sin&theta; &nbsp;&nbsp; U = &minus;pE cos&theta;</div>
+</div>
+<div class="concept">
+<div class="name">Capacitance combinations</div>
+<p class="idea">Series is like resistors in parallel; parallel is like resistors in series.</p>
+<div class="dm">series: <span class="fr"><span class="nu">1</span><span class="de">C</span></span> = &Sigma;<span class="fr"><span class="nu">1</span><span class="de">C<sub>i</sub></span></span> &nbsp;&nbsp; parallel: C = &Sigma;C<sub>i</sub></div>
+<p>In series the <i>charge</i> is common; in parallel the <i>voltage</i> is.</p>
+<div class="ex"><div class="q">Example. C<sub>1</sub> = 4 &mu;F and C<sub>2</sub> = 6 &mu;F in series across 60 V. Find the charge.</div><div class="s">C = (4)(6)/10 = 2.4 &mu;F; Q = CV = 2.4 &times; 60.</div><div class="a">Answer: 144 &mu;C</div></div>
+</div>
+<div class="concept">
+<div class="name">Energy stored in a capacitor</div>
+<p class="idea">Three equivalent forms - pick the one whose variables are held constant.</p>
+<div class="dm">U = <span class="fr"><span class="nu">1</span><span class="de">2</span></span>CV<sup>2</sup> = <span class="fr"><span class="nu">1</span><span class="de">2</span></span>QV = <span class="fr"><span class="nu">Q<sup>2</sup></span><span class="de">2C</span></span></div>
+<div class="ex"><div class="q">Example. A 5 &mu;F capacitor charged to 100 V is connected to an identical uncharged one. Find the energy lost.</div><div class="s">Charge is shared, V drops to 50 V. U<sub>i</sub> = &frac12;(5&mu;)(100)<sup>2</sup> = 25 mJ; U<sub>f</sub> = 2 &times; &frac12;(5&mu;)(50)<sup>2</sup> = 12.5 mJ.</div><div class="a">Answer: 12.5 mJ lost</div></div>
+<p class="trap"><b>Trap.</b> Expecting energy to be conserved. Exactly half is always lost, however small the resistance.</p>
+</div>
+<div class="concept">
+<div class="name">Dielectric slab</div>
+<p class="idea">Inserting a slab of thickness t into a gap d gives an effective gap d &minus; t + t/K.</p>
+<div class="dm">C = <span class="fr"><span class="nu">&epsilon;<sub>0</sub>A</span><span class="de">d &minus; t + t/K</span></span></div>
+</div>
+<div class="concept">
+<div class="name">Charge on a conductor and equipotentials</div>
+<p class="idea">Charge sits on the outside, field lines meet a conductor at right angles, and field lines crowd where the surface curves sharply.</p>
+<p>Equipotential surfaces are always perpendicular to the field, and no work is done moving a charge along one.</p>
+</div>
+<h2 class="ch" id="b-magnetic-effect-of-current-magnetism">Magnetic Effect of Current &amp; Magnetism</h2>
+<p class="lede chlede">Magnetic Effect of Current &middot; about <b>2.0</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Biot&ndash;Savart and the standard fields</div>
+<p class="idea">Learn the three results; they cover most of the section.</p>
+<div class="dm">straight wire: B = <span class="fr"><span class="nu">&mu;<sub>0</sub>I</span><span class="de">2&pi;r</span></span> &nbsp; centre of a loop: B = <span class="fr"><span class="nu">&mu;<sub>0</sub>I</span><span class="de">2R</span></span> &nbsp; solenoid: B = &mu;<sub>0</sub>nI</div>
+</div>
+<div class="concept">
+<div class="name">Ampere's circuital law</div>
+<p class="idea">&oint;B&middot;dl = &mu;<sub>0</sub>I<sub>enclosed</sub> - inside a thick wire only the current within radius r counts.</p>
+<div class="dm">inside a wire of radius a: B = <span class="fr"><span class="nu">&mu;<sub>0</sub>Ir</span><span class="de">2&pi;a<sup>2</sup></span></span></div>
+<p>So B rises linearly to the surface and then falls as 1/r outside.</p>
+</div>
+<div class="concept">
+<div class="name">Force on a moving charge</div>
+<p class="idea">F = qvB sin&theta;: no force along the field, maximum across it, and never any work done.</p>
+<div class="dm">F = q(<span class="vec">v</span> &times; <span class="vec">B</span>) &nbsp;&nbsp; r = <span class="fr"><span class="nu">mv</span><span class="de">qB</span></span> &nbsp;&nbsp; T = <span class="fr"><span class="nu">2&pi;m</span><span class="de">qB</span></span></div>
+<p>The period is independent of the speed, which is what makes the cyclotron work. With a velocity component along B the path is a helix.</p>
+<div class="ex"><div class="q">Example. A proton enters a field B at 90&deg; with speed v. Find the radius of its path.</div><div class="s">The magnetic force supplies the centripetal force: qvB = mv<sup>2</sup>/r.</div><div class="a">Answer: r = mv/qB</div></div>
+</div>
+<div class="concept">
+<div class="name">Force between parallel wires</div>
+<p class="idea">Like currents attract; the force per unit length is &mu;<sub>0</sub>I<sub>1</sub>I<sub>2</sub>/2&pi;d.</p>
+<div class="dm"><span class="fr"><span class="nu">F</span><span class="de">l</span></span> = <span class="fr"><span class="nu">&mu;<sub>0</sub>I<sub>1</sub>I<sub>2</sub></span><span class="de">2&pi;d</span></span></div>
+</div>
+<div class="concept">
+<div class="name">Torque on a current loop</div>
+<p class="idea">&tau; = NIAB sin&theta;, with &theta; measured from the <b>normal</b> to the loop, not from its plane.</p>
+<div class="dm">&tau; = NIAB sin&theta; = <span class="vec">m</span> &times; <span class="vec">B</span>, &nbsp; m = NIA</div>
+<p class="trap"><b>Trap.</b> Measuring &theta; from the plane. That turns the sine into a cosine and the answer is wrong by the complement.</p>
+</div>
+<div class="concept">
+<div class="name">Moving coil galvanometer</div>
+<p class="idea">Current sensitivity NBA/k; converted to an ammeter with a shunt in parallel, to a voltmeter with a resistance in series.</p>
+<div class="dm">shunt: S = <span class="fr"><span class="nu">I<sub>g</sub>G</span><span class="de">I &minus; I<sub>g</sub></span></span> &nbsp;&nbsp; series: R = <span class="fr"><span class="nu">V</span><span class="de">I<sub>g</sub></span></span> &minus; G</div>
+</div>
+<div class="concept">
+<div class="name">Magnetic materials and the hysteresis loop</div>
+<p class="idea">Soft iron: tall, narrow loop, small retentivity - for electromagnets. Steel: fat loop - for permanent magnets.</p>
+<p>Diamagnetic &chi; is small and negative; paramagnetic small and positive; ferromagnetic large and positive. The area of the B&ndash;H loop is the energy lost per cycle.</p>
+</div>
+<h2 class="ch" id="b-atoms-nuclei">Atoms &amp; Nuclei</h2>
+<p class="lede chlede">Modern Physics &middot; about <b>2.0</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Bohr model</div>
+<p class="idea">Radius goes as n<sup>2</sup>/Z, energy as Z<sup>2</sup>/n<sup>2</sup>, speed as Z/n.</p>
+<div class="dm">r<sub>n</sub> = 0.53<span class="fr"><span class="nu">n<sup>2</sup></span><span class="de">Z</span></span> &Aring; &nbsp;&nbsp; E<sub>n</sub> = &minus;13.6<span class="fr"><span class="nu">Z<sup>2</sup></span><span class="de">n<sup>2</sup></span></span> eV &nbsp;&nbsp; K = &minus;E, U = 2E</div>
+<div class="ex"><div class="q">Example. The energy of the second orbit of hydrogen is &minus;5.45 &times; 10<sup>&minus;19</sup> J. Find the energy of the first.</div><div class="s">E &prop; 1/n<sup>2</sup>, so E<sub>1</sub> = 4E<sub>2</sub>.</div><div class="a">Answer: &minus;2.18 &times; 10<sup>&minus;18</sup> J</div></div>
+</div>
+<div class="concept">
+<div class="name">Spectral series</div>
+<p class="idea">Lyman lands on n = 1 (ultraviolet), Balmer on n = 2 (visible), Paschen on n = 3 (infrared).</p>
+<div class="dm"><span class="fr"><span class="nu">1</span><span class="de">&lambda;</span></span> = RZ<sup>2</sup>(<span class="fr"><span class="nu">1</span><span class="de">n<sub>1</sub><sup>2</sup></span></span> &minus; <span class="fr"><span class="nu">1</span><span class="de">n<sub>2</sub><sup>2</sup></span></span>)</div>
+<p>The number of spectral lines from level n down is n(n&minus;1)/2. A 12.5 eV electron beam can lift hydrogen only to n = 3 (needs 12.09 eV; n = 4 needs 12.75), so three lines appear.</p>
+<div class="ex"><div class="q">Example. A 12.5 eV electron beam bombards hydrogen. How many spectral lines appear?</div><div class="s">12.5 eV reaches n = 3 but not n = 4. Lines = 3(3&minus;1)/2.</div><div class="a">Answer: 3</div></div>
+</div>
+<div class="concept">
+<div class="name">Radioactive decay</div>
+<p class="idea">N = N<sub>0</sub>e<sup>&minus;&lambda;t</sup>; after n half-lives a fraction 1/2<sup>n</sup> is left.</p>
+<div class="dm">&lambda; = <span class="fr"><span class="nu">0.693</span><span class="de">T<sub>1/2</sub></span></span> &nbsp;&nbsp; N = N<sub>0</sub>(<span class="fr"><span class="nu">1</span><span class="de">2</span></span>)<sup>t/T</sup></div>
+<div class="ex"><div class="q">Example. A sample has a half-life of 10 days. What fraction has <i>decayed</i> after 40 days?</div><div class="s">Four half-lives leave 1/16, so 15/16 has gone.</div><div class="a">Answer: 15/16</div></div>
+<p class="trap"><b>Trap.</b> Answering the fraction remaining when the question asks the fraction decayed.</p>
+</div>
+<div class="concept">
+<div class="name">Mass defect and binding energy</div>
+<p class="idea">1 u = 931.5 MeV. Binding energy per nucleon peaks near iron (A &asymp; 56).</p>
+<div class="dm">&Delta;m = Zm<sub>p</sub> + Nm<sub>n</sub> &minus; M &nbsp;&nbsp; BE = &Delta;m &times; 931.5 MeV</div>
+<div class="ex"><div class="q">Example. m(<sup>12</sup>C) = 12.000000 u, m(<sup>13</sup>C) = 13.003354 u, m<sub>n</sub> = 1.008665 u. Find the energy to remove one neutron from <sup>13</sup>C.</div><div class="s">&Delta;m = 12.000000 + 1.008665 &minus; 13.003354 = 0.005311 u; &times; 931.5.</div><div class="a">Answer: &asymp; 4.95 MeV</div></div>
+</div>
+<div class="concept">
+<div class="name">Fission and fusion</div>
+<p class="idea">Both release energy because the products sit higher on the binding-energy-per-nucleon curve.</p>
+<p>Light nuclei fuse, heavy nuclei fission; the peak of the curve is why both directions release energy.</p>
+</div>
+<div class="concept">
+<div class="name">Rutherford scattering</div>
+<p class="idea">The number scattered at angle &theta; goes as 1/sin<sup>4</sup>(&theta;/2).</p>
+<div class="ex"><div class="q">Example. Find the ratio of alpha particles scattered at 60&deg; to those at 90&deg;.</div><div class="s">N &prop; 1/sin<sup>4</sup>(&theta;/2): sin30&deg; = 0.5, sin45&deg; = 0.707. Ratio = (0.707/0.5)<sup>4</sup> = 4.</div><div class="a">Answer: 4 : 1</div></div>
+</div>
+<h2 class="ch" id="b-mechanical-properties-of-solids-fluids">Mechanical Properties of Solids &amp; Fluids</h2>
+<p class="lede chlede">Mechanics of Solids and Fluids &middot; about <b>1.8</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Young's modulus and elongation</div>
+<p class="idea">Y = stress / strain; the extension depends on length and area, the modulus does not.</p>
+<div class="dm">Y = <span class="fr"><span class="nu">FL</span><span class="de">A&Delta;L</span></span> &nbsp;&rArr;&nbsp; &Delta;L = <span class="fr"><span class="nu">FL</span><span class="de">AY</span></span></div>
+<p>Y depends only on the material, and it <i>decreases</i> as temperature rises.</p>
+<div class="ex"><div class="q">Example. Two wires of the same material have lengths 1 : 2 and diameters 2 : 1 under the same force. Find &Delta;L<sub>X</sub> : &Delta;L<sub>Y</sub>.</div><div class="s">&Delta;L &prop; L/d<sup>2</sup>. X: 1/4; Y: 2/1. Ratio = (1/4) : 2.</div><div class="a">Answer: 1 : 8</div></div>
+</div>
+<div class="concept">
+<div class="name">Elastic potential energy</div>
+<p class="idea">The energy stored per unit volume is half the stress times the strain.</p>
+<div class="dm">u = <span class="fr"><span class="nu">1</span><span class="de">2</span></span> &times; stress &times; strain = <span class="fr"><span class="nu">1</span><span class="de">2</span></span>Y(strain)<sup>2</sup></div>
+</div>
+<div class="concept">
+<div class="name">Thermal stress</div>
+<p class="idea">A clamped rod that cannot expand develops a stress Y&alpha;&Delta;T, independent of its length.</p>
+<div class="dm">stress = Y&alpha;&Delta;T &nbsp;&nbsp; F = YA&alpha;&Delta;T</div>
+<p class="trap"><b>Trap.</b> Looking for the length in the answer. It cancels.</p>
+</div>
+<div class="concept">
+<div class="name">Surface tension and excess pressure</div>
+<p class="idea">A bubble in air has two surfaces, a drop has one.</p>
+<div class="dm">drop: &Delta;P = <span class="fr"><span class="nu">2T</span><span class="de">R</span></span> &nbsp;&nbsp; bubble: &Delta;P = <span class="fr"><span class="nu">4T</span><span class="de">R</span></span></div>
+<div class="ex"><div class="q">Example. The pressures inside two soap bubbles are 1.01 and 1.02 atm. Find the ratio of their volumes.</div><div class="s">&Delta;P &prop; 1/R, so R<sub>1</sub>/R<sub>2</sub> = 0.02/0.01 = 2. Volumes go as R<sup>3</sup>.</div><div class="a">Answer: 8 : 1</div></div>
+</div>
+<div class="concept">
+<div class="name">Coalescing drops</div>
+<p class="idea">n small drops merging into one conserve volume, so R = n<sup>1/3</sup>r - and potential goes up by n<sup>2/3</sup>.</p>
+<div class="dm">R = n<sup>1/3</sup>r &nbsp;&nbsp; V<sub>big</sub> = n<sup>2/3</sup>V<sub>small</sub></div>
+<div class="ex"><div class="q">Example. Eight identical charged drops each at 20 V coalesce. Find the potential of the large drop.</div><div class="s">V &prop; q/r; charge &times;8, radius &times;8<sup>1/3</sup> = 2, so V &times; 4.</div><div class="a">Answer: 80 V</div></div>
+</div>
+<div class="concept">
+<div class="name">Archimedes and floating</div>
+<p class="idea">The fraction submerged equals the ratio of the densities.</p>
+<div class="ex"><div class="q">Example. A hollow glass stopper of relative density 2.5 just sinks in water. What fraction of its volume is glass?</div><div class="s">Just sinks &rArr; mean density = 1. If x is the glass fraction, 2.5x = 1.</div><div class="a">Answer: x = 0.4</div></div>
+</div>
+<div class="concept">
+<div class="name">Equation of continuity and Bernoulli</div>
+<p class="idea">Av is constant along a pipe; where the pipe narrows the fluid speeds up and the pressure <i>falls</i>.</p>
+<div class="dm">A<sub>1</sub>v<sub>1</sub> = A<sub>2</sub>v<sub>2</sub> &nbsp;&nbsp; P + <span class="fr"><span class="nu">1</span><span class="de">2</span></span>&rho;v<sup>2</sup> + &rho;gh = constant</div>
+</div>
+<h2 class="ch" id="b-semiconductors-logic-gates">Semiconductors &amp; Logic Gates</h2>
+<p class="lede chlede">Electronic Devices &middot; about <b>1.8</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Bands and the energy gap</div>
+<p class="idea">Conductor: bands overlap. Semiconductor: gap &asymp; 1 eV. Insulator: gap &gt; 3 eV.</p>
+<p>Raising the temperature of a semiconductor moves electrons into the conduction band, so its resistance <i>falls</i> - the opposite of a metal.</p>
+<div class="ex"><div class="q">Example. For an insulator, the forbidden energy gap is approximately:</div><div class="s">Diamond's gap is about 6 eV; anything above roughly 3 eV counts as an insulator.</div><div class="a">Answer: 6 eV</div></div>
+</div>
+<div class="concept">
+<div class="name">Doping</div>
+<p class="idea">Pentavalent donor &rarr; n-type; trivalent acceptor &rarr; p-type. The crystal stays electrically neutral.</p>
+<div class="dm">n<sub>e</sub>n<sub>h</sub> = n<sub>i</sub><sup>2</sup></div>
+</div>
+<div class="concept">
+<div class="name">The p&ndash;n junction diode</div>
+<p class="idea">Forward bias narrows the depletion layer and the diode conducts; reverse bias widens it.</p>
+<p>An ideal diode is a short circuit when forward biased and an open circuit when reverse biased - which is usually all a circuit question needs.</p>
+</div>
+<div class="concept">
+<div class="name">Zener diode</div>
+<p class="idea">Operated deliberately in reverse breakdown, where the voltage across it stays fixed - a voltage regulator.</p>
+<div class="ex"><div class="q">Example. A reverse-biased Zener diode in the breakdown region works as a:</div><div class="s">The voltage across it is constant while the current varies.</div><div class="a">Answer: Voltage regulator</div></div>
+</div>
+<div class="concept">
+<div class="name">Transistor</div>
+<p class="idea">&alpha; = I<sub>C</sub>/I<sub>E</sub>, &beta; = I<sub>C</sub>/I<sub>B</sub>, and I<sub>E</sub> = I<sub>B</sub> + I<sub>C</sub>.</p>
+<div class="dm">&beta; = <span class="fr"><span class="nu">&alpha;</span><span class="de">1 &minus; &alpha;</span></span> &nbsp;&nbsp; A<sub>V</sub> = &beta;<span class="fr"><span class="nu">R<sub>out</sub></span><span class="de">R<sub>in</sub></span></span></div>
+</div>
+<div class="concept">
+<div class="name">Logic gates and De Morgan</div>
+<p class="idea">NAND and NOR are universal; De Morgan's laws turn one into the other.</p>
+<div class="dm"><span style='text-decoration:overline'>A&middot;B</span> = <span style='text-decoration:overline'>A</span> + <span style='text-decoration:overline'>B</span> &nbsp;&nbsp; <span style='text-decoration:overline'>A+B</span> = <span style='text-decoration:overline'>A</span>&middot;<span style='text-decoration:overline'>B</span></div>
+<div class="ex"><div class="q">Example. Two NOT gates feed a NAND gate. What is the output?</div><div class="s">Y = <span style='text-decoration:overline'>A&#773;&middot;B&#773;</span> = A + B by De Morgan.</div><div class="a">Answer: OR gate</div></div>
+</div>
+<h2 class="ch" id="b-wave-optics">Wave Optics</h2>
+<p class="lede chlede">Optics &middot; about <b>1.6</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Young's double slit</div>
+<p class="idea">Fringe width is &lambda;D/d; it shrinks in a medium because &lambda; does.</p>
+<div class="dm">&beta; = <span class="fr"><span class="nu">&lambda;D</span><span class="de">d</span></span> &nbsp;&nbsp; bright: &Delta;x = n&lambda; &nbsp;&nbsp; dark: &Delta;x = (2n&minus;1)<span class="fr"><span class="nu">&lambda;</span><span class="de">2</span></span></div>
+<div class="ex"><div class="q">Example. &lambda; = 600 nm, d = 0.3 mm, D = 1.8 m. Find the fringe width.</div><div class="s">&beta; = (600 &times; 10<sup>&minus;9</sup>)(1.8)/(0.3 &times; 10<sup>&minus;3</sup>).</div><div class="a">Answer: 3.6 mm</div></div>
+</div>
+<div class="concept">
+<div class="name">Intensity and path difference</div>
+<p class="idea">I = 4I<sub>0</sub>cos<sup>2</sup>(&phi;/2), with &phi; = 2&pi;&Delta;x/&lambda;.</p>
+<div class="dm">I = I<sub>1</sub> + I<sub>2</sub> + 2<span class="rad">&radic;<span class="rx">I<sub>1</sub>I<sub>2</sub></span></span> cos&phi; &nbsp;&nbsp; <span class="fr"><span class="nu">I<sub>max</sub></span><span class="de">I<sub>min</sub></span></span> = (<span class="fr"><span class="nu">a<sub>1</sub>+a<sub>2</sub></span><span class="de">a<sub>1</sub>&minus;a<sub>2</sub></span></span>)<sup>2</sup></div>
+<div class="ex"><div class="q">Example. For a path difference of &lambda;/4, find the ratio of the intensity to the maximum.</div><div class="s">&phi; = &pi;/2, I = 4I<sub>0</sub>cos<sup>2</sup>(&pi;/4) = 2I<sub>0</sub>; I<sub>max</sub> = 4I<sub>0</sub>.</div><div class="a">Answer: 1 : 2</div></div>
+</div>
+<div class="concept">
+<div class="name">Single slit diffraction</div>
+<p class="idea">The central maximum is twice as wide as the others, and minima are at a sin&theta; = n&lambda;.</p>
+<div class="dm">a sin&theta; = n&lambda; (minima) &nbsp;&nbsp; angular width of central max = <span class="fr"><span class="nu">2&lambda;</span><span class="de">a</span></span></div>
+<p class="trap"><b>Trap.</b> If &lambda; &gt; a there is no minimum at all and the whole screen is lit - which is the point of a question where the slit is wider than the wavelength.</p>
+</div>
+<div class="concept">
+<div class="name">Polarisation and Brewster's law</div>
+<p class="idea">At the polarising angle the reflected and refracted rays are perpendicular.</p>
+<div class="dm">tan i<sub>B</sub> = n &nbsp;&nbsp; Malus: I = I<sub>0</sub> cos<sup>2</sup>&theta;</div>
+<p>Polarisation proves light is transverse; Huygens' wave construction cannot explain it, and that is the standard one-mark question.</p>
+</div>
+<div class="concept">
+<div class="name">Huygens' principle</div>
+<p class="idea">Every point of a wavefront is a source of secondary wavelets; their common tangent is the new wavefront.</p>
+<p>It explains reflection, refraction, interference and diffraction - but not polarisation, and not the photoelectric effect.</p>
+</div>
+<h2 class="ch" id="b-kinematics">Kinematics</h2>
+<p class="lede chlede">Kinematics &middot; about <b>1.4</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">The three equations, and the trap in them</div>
+<p class="idea">They hold only for <b>constant</b> acceleration, and they are vector equations.</p>
+<div class="dm">v = u + at &nbsp;&nbsp; s = ut + <span class="fr"><span class="nu">1</span><span class="de">2</span></span>at<sup>2</sup> &nbsp;&nbsp; v<sup>2</sup> = u<sup>2</sup> + 2as</div>
+<p>If the question gives position as a function of time, differentiate instead - x(t) = 3t<sup>2</sup> &minus; t<sup>3</sup> is not uniformly accelerated and the three equations are useless on it.</p>
+<div class="ex"><div class="q">Example. A ball is thrown vertically upward at 49 m/s. How long before it returns to the thrower's hand?</div><div class="s">Up and down are symmetric: t = 2u/g = 2 &times; 49 / 9.8.</div><div class="a">Answer: 10 s</div></div>
+</div>
+<div class="concept">
+<div class="name">Displacement in the n<sup>th</sup> second</div>
+<p class="idea">It is a distance, but the formula looks like a velocity - the '1/2 a(2n&minus;1)' is not a typo.</p>
+<div class="dm">s<sub>n</sub> = u + <span class="fr"><span class="nu">a</span><span class="de">2</span></span>(2n &minus; 1)</div>
+<div class="ex"><div class="q">Example. A particle starts from rest with constant acceleration. Find the ratio of the distance in the 3rd second to that in the 4th.</div><div class="s">u = 0, so s<sub>n</sub> &prop; (2n&minus;1). Ratio = 5 : 7.</div><div class="a">Answer: 5 : 7</div></div>
+</div>
+<div class="concept">
+<div class="name">Projectile motion</div>
+<p class="idea">Horizontal velocity is constant, vertical motion is free fall; the two are independent.</p>
+<div class="dm">R = <span class="fr"><span class="nu">u<sup>2</sup> sin 2&theta;</span><span class="de">g</span></span> &nbsp;&nbsp; H = <span class="fr"><span class="nu">u<sup>2</sup> sin<sup>2</sup>&theta;</span><span class="de">2g</span></span> &nbsp;&nbsp; T = <span class="fr"><span class="nu">2u sin&theta;</span><span class="de">g</span></span></div>
+<p>Two angles &theta; and 90&deg;&minus;&theta; give the same range. At the highest point the speed is u cos&theta;, not zero, so the kinetic energy there is not zero either.</p>
+<div class="ex"><div class="q">Example. The range at 15&deg; is 50 m. With the same speed, what is the range at 45&deg;?</div><div class="s">R &prop; sin2&theta;. sin30&deg; = 1/2, sin90&deg; = 1. So R<sub>45</sub> = 50 &times; (1 / &frac12;).</div><div class="a">Answer: 100 m</div></div>
+<p class="trap"><b>Trap.</b> Assuming the speed at the top of the flight is zero. Only the vertical component is.</p>
+</div>
+<div class="concept">
+<div class="name">Relative velocity</div>
+<p class="idea">Subtract as vectors: <b>v</b><sub>AB</sub> = <b>v</b><sub>A</sub> &minus; <b>v</b><sub>B</sub>.</p>
+<p>For two trains passing in opposite directions the relative speed is the <i>sum</i> of the speeds, and the time to pass is the total length divided by that sum.</p>
+<div class="ex"><div class="q">Example. A passenger in train A, moving at 54 km/h, sees train B (150 m long) pass him in the opposite direction in 5 s. Find B's speed.</div><div class="s">v<sub>A</sub> = 15 m/s. Relative speed = 150/5 = 30 m/s, and for opposite directions that is v<sub>A</sub> + v<sub>B</sub>.</div><div class="a">Answer: v<sub>B</sub> = 15 m/s = 54 km/h</div></div>
+<p class="trap"><b>Trap.</b> Subtracting the speeds. They add when the motions oppose.</p>
+</div>
+<div class="concept">
+<div class="name">Graphs</div>
+<p class="idea">Slope of x&ndash;t is velocity, slope of v&ndash;t is acceleration, area under v&ndash;t is displacement.</p>
+<p>Area counts as negative where the curve is below the axis, which is the difference between displacement and distance travelled.</p>
+<div class="ex"><div class="q">Example. A body is thrown at 9.8 m/s at 30&deg; to the horizontal. When does it hit the ground?</div><div class="s">Vertical component 9.8 sin30&deg; = 4.9 m/s. T = 2 &times; 4.9 / 9.8.</div><div class="a">Answer: 1 s</div></div>
+</div>
+<h2 class="ch" id="b-current-electricity">Current Electricity</h2>
+<p class="lede chlede">Current Electricity &middot; about <b>1.4</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Resistance and how stretching changes it</div>
+<p class="idea">Stretching keeps the volume constant, so R &prop; L<sup>2</sup> &prop; 1/A<sup>2</sup>.</p>
+<div class="dm">R = <span class="fr"><span class="nu">&rho;L</span><span class="de">A</span></span> &nbsp;&nbsp; stretched n times: R' = n<sup>2</sup>R</div>
+<div class="ex"><div class="q">Example. A 5 &Omega; wire is stretched until its diameter halves. Find the new resistance.</div><div class="s">Halving d quarters A, so L goes up 4&times;: R' = 5 &times; 4<sup>2</sup>.</div><div class="a">Answer: 80 &Omega;</div></div>
+<p class="trap"><b>Trap.</b> Using R &prop; L only, and forgetting the area shrinks too.</p>
+</div>
+<div class="concept">
+<div class="name">Series and parallel</div>
+<p class="idea">Series adds resistance; parallel adds conductance.</p>
+<div class="ex"><div class="q">Example. 2 &Omega;, 3 &Omega; and 6 &Omega; in parallel. Find the equivalent resistance.</div><div class="s">1/R = 1/2 + 1/3 + 1/6 = 1.</div><div class="a">Answer: 1 &Omega;</div></div>
+</div>
+<div class="concept">
+<div class="name">Kirchhoff's rules</div>
+<p class="idea">Junction rule is charge conservation; loop rule is energy conservation.</p>
+<p>Assign a direction to each current before you start and let the algebra fix the sign; a negative answer just means you guessed the direction wrongly.</p>
+</div>
+<div class="concept">
+<div class="name">Wheatstone bridge and the metre bridge</div>
+<p class="idea">Balanced when P/Q = R/S, and then the galvanometer reading is zero whatever its resistance.</p>
+<div class="dm"><span class="fr"><span class="nu">P</span><span class="de">Q</span></span> = <span class="fr"><span class="nu">R</span><span class="de">S</span></span> &nbsp;&nbsp; metre bridge: <span class="fr"><span class="nu">R</span><span class="de">S</span></span> = <span class="fr"><span class="nu">l</span><span class="de">100 &minus; l</span></span></div>
+<p class="trap"><b>Trap.</b> At balance the bridge resistance is <i>not</i> affected by the galvanometer, so you may remove it before simplifying.</p>
+</div>
+<div class="concept">
+<div class="name">Potentiometer</div>
+<p class="idea">It draws no current at balance, so it measures true emf, not terminal voltage.</p>
+<div class="dm">&epsilon; = kl &nbsp;&nbsp; <span class="fr"><span class="nu">&epsilon;<sub>1</sub></span><span class="de">&epsilon;<sub>2</sub></span></span> = <span class="fr"><span class="nu">l<sub>1</sub></span><span class="de">l<sub>2</sub></span></span> &nbsp;&nbsp; r = R(<span class="fr"><span class="nu">l<sub>1</sub> &minus; l<sub>2</sub></span><span class="de">l<sub>2</sub></span></span>)</div>
+</div>
+<div class="concept">
+<div class="name">Heating effect</div>
+<p class="idea">H = I<sup>2</sup>Rt; at constant current the largest resistance gets hottest, at constant voltage the smallest does.</p>
+<div class="dm">H = I<sup>2</sup>Rt = <span class="fr"><span class="nu">V<sup>2</sup></span><span class="de">R</span></span>t</div>
+<div class="ex"><div class="q">Example. 3 A flows through 4 &Omega; for 2 minutes. Find the heat produced.</div><div class="s">H = 9 &times; 4 &times; 120.</div><div class="a">Answer: 4320 J</div></div>
+</div>
+<h2 class="ch" id="b-ray-optics-optical-instruments">Ray Optics &amp; Optical Instruments</h2>
+<p class="lede chlede">Optics &middot; about <b>1.4</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Sign convention, then the mirror and lens formulae</div>
+<p class="idea">Measure everything from the pole/optical centre, with the incident light travelling left to right.</p>
+<div class="dm">mirror: <span class="fr"><span class="nu">1</span><span class="de">v</span></span> + <span class="fr"><span class="nu">1</span><span class="de">u</span></span> = <span class="fr"><span class="nu">1</span><span class="de">f</span></span> &nbsp;&nbsp; lens: <span class="fr"><span class="nu">1</span><span class="de">v</span></span> &minus; <span class="fr"><span class="nu">1</span><span class="de">u</span></span> = <span class="fr"><span class="nu">1</span><span class="de">f</span></span> &nbsp;&nbsp; m = <span class="fr"><span class="nu">v</span><span class="de">u</span></span></div>
+<div class="ex"><div class="q">Example. An object is 30 cm in front of a convex lens of focal length 20 cm. Find the image position.</div><div class="s">1/v = 1/f + 1/u with u = &minus;30: 1/v = 1/20 &minus; 1/30 = 1/60.</div><div class="a">Answer: 60 cm on the far side, real and inverted</div></div>
+</div>
+<div class="concept">
+<div class="name">Lens maker's formula and the power of a combination</div>
+<p class="idea">A lens in water is weaker - sometimes so much that a convex lens diverges.</p>
+<div class="dm"><span class="fr"><span class="nu">1</span><span class="de">f</span></span> = (<span class="fr"><span class="nu">n<sub>lens</sub></span><span class="de">n<sub>medium</sub></span></span> &minus; 1)(<span class="fr"><span class="nu">1</span><span class="de">R<sub>1</sub></span></span> &minus; <span class="fr"><span class="nu">1</span><span class="de">R<sub>2</sub></span></span>) &nbsp;&nbsp; P = &Sigma;P<sub>i</sub></div>
+<div class="ex"><div class="q">Example. A lens of focal length f in air (n = 1.5) is immersed in water (n = 4/3). Find its new focal length.</div><div class="s">(1.5&minus;1) = 0.5 in air; (1.5/(4/3) &minus; 1) = 1/8 in water. f' / f = 0.5 / (1/8).</div><div class="a">Answer: 4f</div></div>
+</div>
+<div class="concept">
+<div class="name">Refraction at a spherical surface</div>
+<p class="idea">One surface, two media - this is what the lens formula is built from.</p>
+<div class="dm"><span class="fr"><span class="nu">n<sub>2</sub></span><span class="de">v</span></span> &minus; <span class="fr"><span class="nu">n<sub>1</sub></span><span class="de">u</span></span> = <span class="fr"><span class="nu">n<sub>2</sub> &minus; n<sub>1</sub></span><span class="de">R</span></span></div>
+</div>
+<div class="concept">
+<div class="name">Total internal reflection</div>
+<p class="idea">Only from denser to rarer, and only beyond the critical angle.</p>
+<div class="dm">sin C = <span class="fr"><span class="nu">1</span><span class="de">n</span></span></div>
+<div class="ex"><div class="q">Example. A medium has n = 1.5. Find its critical angle for light going into air.</div><div class="s">sin C = 1/1.5 = 0.667.</div><div class="a">Answer: C &asymp; 41.8&deg;</div></div>
+</div>
+<div class="concept">
+<div class="name">Prism</div>
+<p class="idea">A + &delta; = i + e and A = r<sub>1</sub> + r<sub>2</sub>; at minimum deviation the ray passes symmetrically.</p>
+<div class="dm">n = <span class="fr"><span class="nu">sin((A + &delta;<sub>m</sub>)/2)</span><span class="de">sin(A/2)</span></span></div>
+<p>&delta;<sub>m</sub> depends on the prism angle and the material, not on how many identical prisms you stack in the path.</p>
+</div>
+<div class="concept">
+<div class="name">Microscope and telescope</div>
+<p class="idea">The telescope's magnification is a ratio of focal lengths; its length is their sum.</p>
+<div class="dm">telescope: M = <span class="fr"><span class="nu">f<sub>o</sub></span><span class="de">f<sub>e</sub></span></span>, L = f<sub>o</sub> + f<sub>e</sub> &nbsp;&nbsp; microscope: M = <span class="fr"><span class="nu">v<sub>o</sub></span><span class="de">u<sub>o</sub></span></span>(1 + <span class="fr"><span class="nu">D</span><span class="de">f<sub>e</sub></span></span>)</div>
+<div class="ex"><div class="q">Example. A telescope has magnifying power 9 and length 20 cm in normal adjustment. Find f<sub>o</sub> and f<sub>e</sub>.</div><div class="s">f<sub>o</sub>/f<sub>e</sub> = 9 and f<sub>o</sub> + f<sub>e</sub> = 20, so f<sub>e</sub> = 2.</div><div class="a">Answer: f<sub>o</sub> = 18 cm, f<sub>e</sub> = 2 cm</div></div>
+</div>
+<div class="concept">
+<div class="name">Speed of light in a medium</div>
+<p class="idea">v = c/n - the frequency is unchanged on refraction, the wavelength is not.</p>
+<div class="ex"><div class="q">Example. A radio wave enters a medium of refractive index 1.5. Find its speed there.</div><div class="s">v = 3 &times; 10<sup>8</sup> / 1.5.</div><div class="a">Answer: 2 &times; 10<sup>8</sup> m/s</div></div>
+</div>
+<h2 class="ch" id="b-rotational-motion">Rotational Motion</h2>
+<p class="lede chlede">Rotational Motion &middot; about <b>1.4</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Moment of inertia of the standard bodies</div>
+<p class="idea">Learn the five; everything else comes from the parallel-axis theorem.</p>
+<div class="dm">ring MR<sup>2</sup> &nbsp; disc <span class="fr"><span class="nu">1</span><span class="de">2</span></span>MR<sup>2</sup> &nbsp; solid sphere <span class="fr"><span class="nu">2</span><span class="de">5</span></span>MR<sup>2</sup> &nbsp; shell <span class="fr"><span class="nu">2</span><span class="de">3</span></span>MR<sup>2</sup> &nbsp; rod (centre) <span class="fr"><span class="nu">1</span><span class="de">12</span></span>ML<sup>2</sup></div>
+<p>Parallel axis: I = I<sub>cm</sub> + Md<sup>2</sup>. Perpendicular axis (planar bodies only): I<sub>z</sub> = I<sub>x</sub> + I<sub>y</sub>.</p>
+</div>
+<div class="concept">
+<div class="name">Torque and angular acceleration</div>
+<p class="idea">&tau; = I&alpha; is the rotational F = ma.</p>
+<div class="dm">&tau; = <span class="vec">r</span> &times; <span class="vec">F</span> = I&alpha;</div>
+<div class="ex"><div class="q">Example. A rigid body has &omega; = &alpha; &minus; &beta;t. Through what angle does it turn before stopping?</div><div class="s">It stops at t = &alpha;/&beta;. &theta; = &int;<sub>0</sub><sup>&alpha;/&beta;</sup>(&alpha; &minus; &beta;t)dt = &alpha;<sup>2</sup>/&beta; &minus; &alpha;<sup>2</sup>/2&beta;.</div><div class="a">Answer: &alpha;<sup>2</sup>/2&beta;</div></div>
+</div>
+<div class="concept">
+<div class="name">Conservation of angular momentum</div>
+<p class="idea">With no external torque, I&omega; is constant - the skater pulling her arms in.</p>
+<div class="dm">I<sub>1</sub>&omega;<sub>1</sub> = I<sub>2</sub>&omega;<sub>2</sub></div>
+<div class="ex"><div class="q">Example. A disc of moment of inertia I rotating at &omega; has a ring of the same mass and radius dropped on it. Find the new angular speed.</div><div class="s">Disc I = &frac12;MR<sup>2</sup>, ring MR<sup>2</sup>, total 3I. So &omega;' = I&omega;/3I.</div><div class="a">Answer: &omega;/3</div></div>
+</div>
+<div class="concept">
+<div class="name">Rolling without slipping</div>
+<p class="idea">v = &omega;R, and the kinetic energy splits between translation and rotation.</p>
+<div class="dm">K = <span class="fr"><span class="nu">1</span><span class="de">2</span></span>mv<sup>2</sup>(1 + <span class="fr"><span class="nu">k<sup>2</sup></span><span class="de">R<sup>2</sup></span></span>) &nbsp;&nbsp; a = <span class="fr"><span class="nu">g sin&theta;</span><span class="de">1 + k<sup>2</sup>/R<sup>2</sup></span></span></div>
+<p>k<sup>2</sup>/R<sup>2</sup> is 1 for a ring, &frac12; for a disc, 2/5 for a solid sphere - so a sphere always beats a disc, which always beats a ring, whatever the mass or radius.</p>
+</div>
+<div class="concept">
+<div class="name">Angular momentum of a projectile</div>
+<p class="idea">About the launch point it is L = mvr<sub>&perp;</sub>, and at the top r<sub>&perp;</sub> is the maximum height.</p>
+<div class="ex"><div class="q">Example. A particle of mass m is projected at u, 30&deg; to the horizontal. Find its angular momentum about the launch point at the highest point.</div><div class="s">At the top, speed = u cos30&deg;, height H = u<sup>2</sup>sin<sup>2</sup>30&deg;/2g = u<sup>2</sup>/8g. L = m(u cos30&deg;)(u<sup>2</sup>/8g).</div><div class="a">Answer: &radic;3 mu<sup>3</sup> / 16g</div></div>
+</div>
+<div class="concept">
+<div class="name">Centre of mass</div>
+<p class="idea">Weighted average of position; with no external force it does not accelerate.</p>
+<div class="dm"><span class="vec">r</span><sub>cm</sub> = <span class="fr"><span class="nu">&Sigma;m<sub>i</sub><span class="vec">r</span><sub>i</sub></span><span class="de">&Sigma;m<sub>i</sub></span></span></div>
+<p>For a body with a hole cut out, treat the hole as negative mass.</p>
+</div>
+<h2 class="ch" id="b-waves-sound">Waves &amp; Sound</h2>
+<p class="lede chlede">Waves &middot; about <b>1.4</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">The wave equation and what to read off it</div>
+<p class="idea">y = A sin(&omega;t &minus; kx): &omega; = 2&pi;f, k = 2&pi;/&lambda;, v = &omega;/k = f&lambda;.</p>
+<div class="ex"><div class="q">Example. y = 2 cos 2&pi;(330t &minus; x) m. Find the frequency.</div><div class="s">Comparing with cos2&pi;(ft &minus; x/&lambda;), f = 330.</div><div class="a">Answer: 330 Hz</div></div>
+</div>
+<div class="concept">
+<div class="name">Speed of sound in a gas</div>
+<p class="idea">v = &radic;(&gamma;RT/M) - it rises with temperature and falls with molar mass.</p>
+<div class="dm">v = <span class="rad">&radic;<span class="rx">&gamma;RT/M</span></span></div>
+<div class="ex"><div class="q">Example. Find the ratio of the speed of sound in hydrogen to that in oxygen at the same temperature (both diatomic).</div><div class="s">&gamma; is the same, so v &prop; 1/&radic;M. &radic;(32/2) = 4.</div><div class="a">Answer: 4 : 1</div></div>
+</div>
+<div class="concept">
+<div class="name">Speed on a stretched string</div>
+<p class="idea">v = &radic;(T/&mu;), with &mu; the mass per unit length.</p>
+<div class="ex"><div class="q">Example. Two wires of the same material and cross-section carry tensions T and 4T. Find the ratio of wave speeds.</div><div class="s">Same &mu;, so v &prop; &radic;T.</div><div class="a">Answer: 1 : 2</div></div>
+</div>
+<div class="concept">
+<div class="name">Resonance column</div>
+<p class="idea">The first two resonances differ by exactly half a wavelength, which eliminates the end correction.</p>
+<div class="dm">&lambda; = 2(l<sub>2</sub> &minus; l<sub>1</sub>) &nbsp;&nbsp; v = f&lambda;</div>
+<div class="ex"><div class="q">Example. Resonances occur at 24 cm and 78 cm with a 500 Hz fork. Find the speed of sound.</div><div class="s">&lambda; = 2(78 &minus; 24) = 108 cm. v = 500 &times; 1.08.</div><div class="a">Answer: 540 m/s</div></div>
+<p class="trap"><b>Trap.</b> Using 4l<sub>1</sub> for &lambda;. That ignores the end correction; the difference method does not.</p>
+</div>
+<div class="concept">
+<div class="name">Beats</div>
+<p class="idea">The beat frequency is |f<sub>1</sub> &minus; f<sub>2</sub>|; loading a fork with wax lowers its frequency.</p>
+<p>Which fork is which is decided by seeing whether the beat count rises or falls after loading.</p>
+</div>
+<div class="concept">
+<div class="name">Doppler effect</div>
+<p class="idea">Move the sign so that approach always raises the pitch.</p>
+<div class="dm">f' = f <span class="fr"><span class="nu">v &plusmn; v<sub>o</sub></span><span class="de">v &#8723; v<sub>s</sub></span></span></div>
+<div class="ex"><div class="q">Example. A 500 Hz source approaches a stationary observer at 30 m/s; v = 330 m/s. Find the apparent frequency.</div><div class="s">f' = 500 &times; 330/(330 &minus; 30) = 500 &times; 1.1.</div><div class="a">Answer: 550 Hz</div></div>
+</div>
+<h2 class="ch" id="b-dual-nature-photoelectric-effect">Dual Nature &amp; Photoelectric Effect</h2>
+<p class="lede chlede">Modern Physics &middot; about <b>1.2</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Photon energy</div>
+<p class="idea">E = hf = hc/&lambda;; the useful shortcut is E(eV) = 1240 / &lambda;(nm).</p>
+<div class="dm">E = hf = <span class="fr"><span class="nu">hc</span><span class="de">&lambda;</span></span> &nbsp;&nbsp; p = <span class="fr"><span class="nu">h</span><span class="de">&lambda;</span></span></div>
+</div>
+<div class="concept">
+<div class="name">Einstein's photoelectric equation</div>
+<p class="idea">Intensity controls how many electrons; frequency controls how fast they come out.</p>
+<div class="dm">K<sub>max</sub> = hf &minus; &phi; = eV<sub>0</sub> &nbsp;&nbsp; f<sub>0</sub> = <span class="fr"><span class="nu">&phi;</span><span class="de">h</span></span></div>
+<p>Below the threshold frequency nothing happens no matter how bright the light - that is the observation classical wave theory could not survive.</p>
+<div class="ex"><div class="q">Example. 400 nm light falls on a metal of work function 2.0 eV. Find K<sub>max</sub>.</div><div class="s">E = 1240/400 = 3.1 eV. K = 3.1 &minus; 2.0.</div><div class="a">Answer: 1.1 eV</div></div>
+<p class="trap"><b>Trap.</b> Doubling the intensity does not change K<sub>max</sub>; doubling the frequency more than doubles it, because &phi; is subtracted.</p>
+</div>
+<div class="concept">
+<div class="name">Stopping potential graph</div>
+<p class="idea">V<sub>0</sub> against f is a straight line of slope h/e and intercept &minus;&phi;/e - the slope is the same for every metal.</p>
+<p>Two metals give two parallel lines; the one with the larger work function crosses the axis further right.</p>
+</div>
+<div class="concept">
+<div class="name">de Broglie wavelength</div>
+<p class="idea">&lambda; = h/p, and for a charged particle accelerated through V there is a shortcut.</p>
+<div class="dm">&lambda; = <span class="fr"><span class="nu">h</span><span class="de">mv</span></span> = <span class="fr"><span class="nu">h</span><span class="de"><span class="rad">&radic;<span class="rx">2mK</span></span></span></span> &nbsp;&nbsp; electron: &lambda; = <span class="fr"><span class="nu">12.27</span><span class="de"><span class="rad">&radic;<span class="rx">V(volts)</span></span></span></span> &Aring;</div>
+<div class="ex"><div class="q">Example. Find the de Broglie wavelength of an electron accelerated through 100 V.</div><div class="s">&lambda; = 12.27/&radic;100 &Aring;.</div><div class="a">Answer: 1.227 &Aring;</div></div>
+</div>
+<div class="concept">
+<div class="name">How &lambda; responds to a change in kinetic energy</div>
+<p class="idea">&lambda; &prop; 1/&radic;K, so doubling K divides the wavelength by &radic;2.</p>
+<div class="ex"><div class="q">Example. Two particles have kinetic energies in the ratio K<sub>B</sub>/K<sub>A</sub> = 3/2 and the same mass. Find &lambda;<sub>A</sub>/&lambda;<sub>B</sub>.</div><div class="s">&lambda; &prop; K<sup>&minus;1/2</sup>, so &lambda;<sub>A</sub>/&lambda;<sub>B</sub> = &radic;(K<sub>B</sub>/K<sub>A</sub>).</div><div class="a">Answer: &radic;(3/2)</div></div>
+</div>
+<h2 class="ch" id="b-gravitation">Gravitation</h2>
+<p class="lede chlede">Gravitation &middot; about <b>1.2</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Variation of g</div>
+<p class="idea">g falls off as 1/r<sup>2</sup> above the surface but <b>linearly</b> below it.</p>
+<div class="dm">height: g' = g(1 &minus; <span class="fr"><span class="nu">2h</span><span class="de">R</span></span>) &nbsp;&nbsp; depth: g' = g(1 &minus; <span class="fr"><span class="nu">d</span><span class="de">R</span></span>)</div>
+<p>Inside a uniform shell the field is exactly zero, which is why g is linear inside a solid sphere - only the mass below you counts.</p>
+<div class="ex"><div class="q">Example. A simple pendulum at height R above the Earth's surface has time period T. What is its period at the surface?</div><div class="s">At r = 2R, g' = g/4, so T &prop; 1/&radic;g' makes the raised period twice the surface one.</div><div class="a">Answer: T/2</div></div>
+<p class="trap"><b>Trap.</b> Using the 1/r<sup>2</sup> law below the surface. It is linear there.</p>
+</div>
+<div class="concept">
+<div class="name">Escape velocity</div>
+<p class="idea">Independent of the mass and the direction of projection.</p>
+<div class="dm">v<sub>e</sub> = <span class="rad">&radic;<span class="rx">2GM/R</span></span> = <span class="rad">&radic;<span class="rx">2gR</span></span></div>
+<div class="ex"><div class="q">Example. The escape velocity from a planet is v<sub>e</sub>. What is it for a planet of twice the radius and the same density?</div><div class="s">v<sub>e</sub> &prop; R&radic;&rho;, so doubling R at fixed &rho; doubles v<sub>e</sub>.</div><div class="a">Answer: 2v<sub>e</sub></div></div>
+</div>
+<div class="concept">
+<div class="name">Orbital velocity and the energy of a satellite</div>
+<p class="idea">Total energy is negative and exactly half the potential energy.</p>
+<div class="dm">v<sub>o</sub> = <span class="rad">&radic;<span class="rx">GM/r</span></span> &nbsp;&nbsp; K = <span class="fr"><span class="nu">GMm</span><span class="de">2r</span></span> &nbsp;&nbsp; U = &minus;<span class="fr"><span class="nu">GMm</span><span class="de">r</span></span> &nbsp;&nbsp; E = &minus;<span class="fr"><span class="nu">GMm</span><span class="de">2r</span></span></div>
+<p>So E = &minus;K and E = U/2. A satellite losing energy to drag spirals <i>inwards</i> and speeds up.</p>
+<div class="ex"><div class="q">Example. A satellite in orbit has kinetic energy E. What energy must be supplied to escape?</div><div class="s">Total energy = &minus;E; escape needs total energy 0.</div><div class="a">Answer: E</div></div>
+</div>
+<div class="concept">
+<div class="name">Kepler's third law</div>
+<p class="idea">T<sup>2</sup> &prop; a<sup>3</sup>, with a the semi-major axis.</p>
+<div class="ex"><div class="q">Example. If the Sun&ndash;Earth distance became 2R, how long would a year be?</div><div class="s">T &prop; R<sup>3/2</sup>, so T' = 2<sup>3/2</sup> &times; 1 year.</div><div class="a">Answer: 2&radic;2 &asymp; 2.83 years</div></div>
+</div>
+<div class="concept">
+<div class="name">Gravitational potential energy between two bodies</div>
+<p class="idea">U = &minus;GMm/r, zero at infinity - so U is always negative and gets more negative as they approach.</p>
+<div class="ex"><div class="q">Example. A body at rest at height R above the Earth's surface (radius R) falls freely. Find its speed on arrival.</div><div class="s">From r = 2R to r = R: &frac12;mv<sup>2</sup> = GMm(1/R &minus; 1/2R) = GMm/2R = mgR/2.</div><div class="a">Answer: v = &radic;(gR)</div></div>
+</div>
+<h2 class="ch" id="b-oscillations-shm">Oscillations &amp; SHM</h2>
+<p class="lede chlede">Oscillations &middot; about <b>1.2</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">The defining condition</div>
+<p class="idea">a = &minus;&omega;<sup>2</sup>x. If the restoring force is proportional to the displacement and opposite to it, the motion is simple harmonic.</p>
+<div class="dm">x = A sin(&omega;t + &phi;) &nbsp;&nbsp; v = &omega;<span class="rad">&radic;<span class="rx">A<sup>2</sup> &minus; x<sup>2</sup></span></span> &nbsp;&nbsp; a<sub>max</sub> = &omega;<sup>2</sup>A</div>
+</div>
+<div class="concept">
+<div class="name">Time periods to know</div>
+<p class="idea">Spring depends on mass, pendulum does not.</p>
+<div class="dm">spring T = 2&pi;<span class="rad">&radic;<span class="rx">m/k</span></span> &nbsp;&nbsp; pendulum T = 2&pi;<span class="rad">&radic;<span class="rx">l/g</span></span></div>
+<p>Springs in series add compliances (1/k<sub>eff</sub> = &Sigma;1/k<sub>i</sub>); in parallel the stiffnesses add.</p>
+<div class="ex"><div class="q">Example. A pendulum has period 2 s at the Earth's surface. What is it at height R?</div><div class="s">g' = g/4 at r = 2R, and T &prop; 1/&radic;g.</div><div class="a">Answer: 4 s</div></div>
+</div>
+<div class="concept">
+<div class="name">Energy in SHM</div>
+<p class="idea">Total energy is constant and goes as A<sup>2</sup>; it swaps between kinetic and potential twice per cycle.</p>
+<div class="dm">E = <span class="fr"><span class="nu">1</span><span class="de">2</span></span>m&omega;<sup>2</sup>A<sup>2</sup></div>
+<p>Kinetic and potential energy are each maximum twice per period, so the energy oscillates at <i>twice</i> the frequency of the displacement.</p>
+</div>
+<div class="concept">
+<div class="name">Maximum speed and acceleration</div>
+<p class="idea">v<sub>max</sub> = A&omega; at the centre, a<sub>max</sub> = A&omega;<sup>2</sup> at the extremes.</p>
+<div class="ex"><div class="q">Example. A pendulum of length 1 m oscillates with amplitude 0.1 m. Find the maximum speed. (g = 10)</div><div class="s">&omega; = &radic;(g/l) = &radic;10 &asymp; 3.16 rad/s; v = A&omega;.</div><div class="a">Answer: &asymp; 0.32 m/s</div></div>
+</div>
+<div class="concept">
+<div class="name">Damped oscillation</div>
+<p class="idea">The amplitude decays exponentially: A = A<sub>0</sub>e<sup>&minus;bt/2m</sup>.</p>
+<div class="ex"><div class="q">Example. The amplitude of a damped oscillator halves in 10 s. What fraction remains after 30 s?</div><div class="s">Each 10 s multiplies by &frac12;; three such intervals.</div><div class="a">Answer: 1/8</div></div>
+</div>
+<h2 class="ch" id="b-impulse-momentum-collisions">Impulse, Momentum &amp; Collisions</h2>
+<p class="lede chlede">Impulse and Momentum &middot; about <b>1.0</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Impulse&ndash;momentum theorem</div>
+<p class="idea">Impulse is the area under the F&ndash;t graph and equals the change in momentum.</p>
+<div class="dm">J = &int;F dt = &Delta;p = m(v &minus; u)</div>
+<div class="ex"><div class="q">Example. A ball of 0.2 kg hits a wall at 10 m/s and rebounds at 8 m/s. Find the impulse.</div><div class="s">Take towards the wall positive: &Delta;p = 0.2(&minus;8 &minus; 10).</div><div class="a">Answer: &minus;3.6 N s, magnitude 3.6 N s</div></div>
+<p class="trap"><b>Trap.</b> Using 10 &minus; 8 = 2. The direction reverses, so the speeds add.</p>
+</div>
+<div class="concept">
+<div class="name">Elastic collision in one dimension</div>
+<p class="idea">Momentum and kinetic energy are both conserved; for equal masses the velocities are exchanged.</p>
+<div class="dm">v<sub>1</sub> = <span class="fr"><span class="nu">m<sub>1</sub>&minus;m<sub>2</sub></span><span class="de">m<sub>1</sub>+m<sub>2</sub></span></span>u<sub>1</sub>, &nbsp; v<sub>2</sub> = <span class="fr"><span class="nu">2m<sub>1</sub></span><span class="de">m<sub>1</sub>+m<sub>2</sub></span></span>u<sub>1</sub></div>
+<div class="ex"><div class="q">Example. A 2 kg block at 3 m/s hits a stationary 3 kg block elastically. Find both final velocities.</div><div class="s">v<sub>1</sub> = (2&minus;3)/5 &times; 3 = &minus;0.6, v<sub>2</sub> = (4/5) &times; 3 = 2.4.</div><div class="a">Answer: &minus;0.6 m/s and 2.4 m/s</div></div>
+</div>
+<div class="concept">
+<div class="name">Coefficient of restitution</div>
+<p class="idea">e is the ratio of the speed of separation to the speed of approach; e = 1 elastic, e = 0 perfectly inelastic.</p>
+<div class="dm">e = <span class="fr"><span class="nu">v<sub>2</sub> &minus; v<sub>1</sub></span><span class="de">u<sub>1</sub> &minus; u<sub>2</sub></span></span> &nbsp;&nbsp; after n bounces: h<sub>n</sub> = e<sup>2n</sup>h<sub>0</sub></div>
+<div class="ex"><div class="q">Example. A ball dropped from 4.9 m has e = 3/4. To what height does it rise after the first bounce?</div><div class="s">h<sub>1</sub> = e<sup>2</sup>h<sub>0</sub> = (9/16)(4.9).</div><div class="a">Answer: 2.76 m</div></div>
+</div>
+<div class="concept">
+<div class="name">Perfectly inelastic collision</div>
+<p class="idea">The bodies move together; momentum is conserved but kinetic energy is not.</p>
+<div class="ex"><div class="q">Example. Two 1 kg bodies approach each other at 4 m/s and 2 m/s and stick together. Find the common velocity.</div><div class="s">p = 1(4) + 1(&minus;2) = 2 kg m/s, total mass 2 kg.</div><div class="a">Answer: 1 m/s in the direction of the faster body</div></div>
+</div>
+<h2 class="ch" id="b-work-energy-and-power">Work, Energy and Power</h2>
+<p class="lede chlede">Work and Energy &middot; about <b>0.8</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Work done by a variable force</div>
+<p class="idea">W = &int; F dx - the area under the F&ndash;x graph.</p>
+<div class="dm">W = &int;<sub>x&#8321;</sub><sup>x&#8322;</sup> F(x) dx</div>
+<div class="ex"><div class="q">Example. A particle moves along x under F(x) = 6x<sup>2</sup> N. Find the work from x = 0 to x = 2 m.</div><div class="s">W = &int;<sub>0</sub><sup>2</sup>6x<sup>2</sup>dx = 2x<sup>3</sup>|<sub>0</sub><sup>2</sup> = 16.</div><div class="a">Answer: 16 J</div></div>
+</div>
+<div class="concept">
+<div class="name">Work&ndash;energy theorem</div>
+<p class="idea">Net work equals the change in kinetic energy - and it holds even when the force varies.</p>
+<div class="dm">W<sub>net</sub> = &Delta;K = <span class="fr"><span class="nu">1</span><span class="de">2</span></span>mv<sup>2</sup> &minus; <span class="fr"><span class="nu">1</span><span class="de">2</span></span>mu<sup>2</sup></div>
+<div class="ex"><div class="q">Example. How much work is needed to stop a 2 kg body moving at 5 m/s?</div><div class="s">W = 0 &minus; &frac12;(2)(25).</div><div class="a">Answer: &minus;25 J, i.e. 25 J must be taken out</div></div>
+</div>
+<div class="concept">
+<div class="name">Conservation of mechanical energy</div>
+<p class="idea">Valid only when the forces doing work are conservative; friction breaks it.</p>
+<div class="ex"><div class="q">Example. A 20 kg ball rolls from rest down a smooth 100 m hill. Find its speed at the bottom. (g = 10)</div><div class="s">mgh = &frac12;mv<sup>2</sup> &rArr; v = &radic;(2gh) = &radic;2000.</div><div class="a">Answer: &asymp; 44.7 m/s</div></div>
+</div>
+<div class="concept">
+<div class="name">Power</div>
+<p class="idea">Average power is W/t; instantaneous power is <b>F</b>&middot;<b>v</b>.</p>
+<div class="dm">P = <span class="fr"><span class="nu">dW</span><span class="de">dt</span></span> = F v cos&theta;</div>
+<div class="ex"><div class="q">Example. A machine gun fires 300 bullets per minute, each 10 g at 500 m/s. Find the power.</div><div class="s">Energy per bullet = &frac12;(0.01)(500)<sup>2</sup> = 1250 J; 5 bullets per second.</div><div class="a">Answer: 6250 W</div></div>
+</div>
+<h2 class="ch" id="b-laws-of-motion-friction">Laws of Motion &amp; Friction</h2>
+<p class="lede chlede">Newton's Laws of Motion &middot; about <b>0.6</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Free body diagram first</div>
+<p class="idea">Draw every force on one body, resolve along and perpendicular to the motion, then apply &Sigma;F = ma.</p>
+<p>On an incline of angle &theta;, the component along the slope is mg sin&theta; and the normal reaction is mg cos&theta;, so limiting friction is &mu;mg cos&theta;.</p>
+<div class="ex"><div class="q">Example. A 5 kg block on a rough horizontal surface is pushed with 25 N; &mu; = 0.3. Find the acceleration. (g = 10)</div><div class="s">f = &mu;mg = 0.3 &times; 5 &times; 10 = 15 N. a = (25 &minus; 15)/5.</div><div class="a">Answer: 2 m/s<sup>2</sup></div></div>
+</div>
+<div class="concept">
+<div class="name">Pulley with two masses</div>
+<p class="idea">One string, one tension, one magnitude of acceleration.</p>
+<div class="dm">a = <span class="fr"><span class="nu">(m<sub>2</sub> &minus; m<sub>1</sub>)g</span><span class="de">m<sub>1</sub> + m<sub>2</sub></span></span> &nbsp;&nbsp; T = <span class="fr"><span class="nu">2m<sub>1</sub>m<sub>2</sub>g</span><span class="de">m<sub>1</sub> + m<sub>2</sub></span></span></div>
+<p>Note that T is less than m<sub>2</sub>g and more than m<sub>1</sub>g - if your answer is outside that range you have a sign wrong.</p>
+<div class="ex"><div class="q">Example. Masses 3 kg and 5 kg hang over a light frictionless pulley. Find the tension. (g = 10)</div><div class="s">T = 2(3)(5)(10)/8 = 300/8.</div><div class="a">Answer: 37.5 N</div></div>
+</div>
+<div class="concept">
+<div class="name">Lift problems</div>
+<p class="idea">The apparent weight is the normal reaction, N = m(g &plusmn; a).</p>
+<p>Accelerating upward gives N = m(g + a); downward, m(g &minus; a); free fall, N = 0.</p>
+<div class="ex"><div class="q">Example. A 60 kg person in a lift accelerating upward at 2 m/s<sup>2</sup> reads what weight? (g = 10)</div><div class="s">N = 60(10 + 2).</div><div class="a">Answer: 720 N</div></div>
+</div>
+<div class="concept">
+<div class="name">Uniform circular motion</div>
+<p class="idea">The net inward force is mv<sup>2</sup>/r; it is supplied by something real - friction, tension, gravity.</p>
+<div class="dm">a<sub>c</sub> = <span class="fr"><span class="nu">v<sup>2</sup></span><span class="de">r</span></span> = &omega;<sup>2</sup>r</div>
+<p>On a banked road with friction the safe speed satisfies v<sup>2</sup> = rg(tan&theta; + &mu;)/(1 &minus; &mu;tan&theta;). Where speed also changes with time there is a tangential acceleration as well, and the total is the vector sum.</p>
+<div class="ex"><div class="q">Example. A particle moves in a circle of radius 2 m at 6 m/s. Find the centripetal acceleration.</div><div class="s">a = v<sup>2</sup>/r = 36/2.</div><div class="a">Answer: 18 m/s<sup>2</sup></div></div>
+<p class="trap"><b>Trap.</b> Calling centripetal force an extra force in the free body diagram. It is the resultant, not an addition.</p>
+</div>
+<h2 class="ch" id="b-units-dimensions-errors">Units, Dimensions &amp; Errors</h2>
+<p class="lede chlede">Units &amp; Measurement &middot; about <b>0.4</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Dimensional formula</div>
+<p class="idea">Every mechanical quantity is M<sup>a</sup>L<sup>b</sup>T<sup>c</sup>; equate the exponents on both sides of an equation and it must balance.</p>
+<div class="dm">[force] = MLT<sup>&minus;2</sup> &nbsp;&nbsp; [energy] = ML<sup>2</sup>T<sup>&minus;2</sup> &nbsp;&nbsp; [power] = ML<sup>2</sup>T<sup>&minus;3</sup></div>
+<p>BITSAT rarely asks you to derive anything here - it asks which of four quantities shares a dimension with a fifth. Learn the awkward ones: latent heat is L<sup>2</sup>T<sup>&minus;2</sup> (energy per unit mass, so M cancels), self-inductance is ML<sup>2</sup>T<sup>&minus;2</sup>A<sup>&minus;2</sup>, magnetic flux is ML<sup>2</sup>T<sup>&minus;2</sup>A<sup>&minus;1</sup>, and Planck's constant shares its dimension with angular momentum.</p>
+<div class="ex"><div class="q">Example. The dimensional formula of latent heat is:</div><div class="s">Latent heat L = Q/m, energy per unit mass. [Q] = ML<sup>2</sup>T<sup>&minus;2</sup>, divide by M.</div><div class="a">Answer: M<sup>0</sup>L<sup>2</sup>T<sup>&minus;2</sup></div></div>
+<p class="trap"><b>Trap.</b> Latent heat is not energy - the mass divides out, so there is no M in it.</p>
+</div>
+<div class="concept">
+<div class="name">Error in a product or quotient</div>
+<p class="idea">Relative errors add; they never subtract, whatever the sign of the exponent.</p>
+<div class="dm">Z = A<sup>p</sup>B<sup>q</sup> &nbsp;&rArr;&nbsp; <span class="fr"><span class="nu">&Delta;Z</span><span class="de">Z</span></span> = |p|<span class="fr"><span class="nu">&Delta;A</span><span class="de">A</span></span> + |q|<span class="fr"><span class="nu">&Delta;B</span><span class="de">B</span></span></div>
+<p>For a sum or difference the <i>absolute</i> errors add instead. Round the final absolute error to one significant figure and then round the value to the same decimal place.</p>
+<div class="ex"><div class="q">Example. A = 1.0 &plusmn; 0.2 m and B = 2.0 &plusmn; 0.2 m. Report Y = AB correctly.</div><div class="s">Y = 2.0 m<sup>2</sup>. &Delta;Y/Y = 0.2/1.0 + 0.2/2.0 = 0.3, so &Delta;Y = 0.6 &rarr; one significant figure, 0.6.</div><div class="a">Answer: Y = 2.0 &plusmn; 0.6 m<sup>2</sup></div></div>
+<p class="trap"><b>Trap.</b> Adding the errors of A and B directly (0.4) instead of the relative errors.</p>
+</div>
+<div class="concept">
+<div class="name">Significant figures</div>
+<p class="idea">Leading zeros never count, trailing zeros after a decimal point always do.</p>
+<p>0.00456 has three significant figures; 4.560 has four; 4560 is ambiguous unless written 4.56 &times; 10<sup>3</sup>. In a product, keep as many significant figures as the <i>least</i> precise factor; in a sum, as many decimal places.</p>
+<div class="ex"><div class="q">Example. The number of significant figures in 0.00456 is:</div><div class="s">The three zeros only fix the decimal point.</div><div class="a">Answer: 3</div></div>
+</div>
+<div class="concept">
+<div class="name">Vernier and screw gauge</div>
+<p class="idea">Least count = one main-scale division &minus; one vernier division; the zero error is subtracted, with its sign.</p>
+<div class="dm">reading = MSR + VSR &times; LC &minus; zero error</div>
+<p>A zero error to the <i>right</i> of the main-scale zero is positive and is subtracted; to the left it is negative and is therefore added. For a screw gauge, LC = pitch / number of circular divisions.</p>
+<div class="ex"><div class="q">Example. One main scale division is <i>m</i> units and the <i>m</i>th vernier division coincides with the (<i>m</i>&minus;1)th main scale division. The least count is:</div><div class="s">n vernier divisions span (n&minus;1) main divisions, so LC = MSD/n with n = m.</div><div class="a">Answer: m/m = 1 unit &divide; m, i.e. LC = m/m</div></div>
+<p class="trap"><b>Trap.</b> Forgetting the sign convention on zero error - it costs the whole question.</p>
+</div>
+<p class="foot">Concepts in src/concepts_*.py, weightage in src/weightage.py. Rebuild with <code>python3 build_docs.py</code>.</p>
+</div></body></html>

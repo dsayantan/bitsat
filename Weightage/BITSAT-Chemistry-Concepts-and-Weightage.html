@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BITSAT Chemistry — Concepts and Weightage</title>
+<style>
+:root{
+  --ink:#1a1a1a; --dim:#5b6470; --rule:#d8dde4; --bg:#ffffff; --panel:#f6f8fa;
+  --accent:#1f5d8c; --accent2:#0e7c6b; --warn:#9a3a1e; --soft:#eef3f8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+.wrap{max-width:52rem;margin:0 auto;padding:2.4rem 1.2rem 5rem;}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 .3rem;letter-spacing:-.01em}
+h1 .sub{display:block;font-size:.95rem;font-weight:400;color:var(--dim);margin-top:.45rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0}
+h2{font-size:1.28rem;margin:2.6rem 0 .6rem;padding-bottom:.3rem;border-bottom:2px solid var(--accent);}
+h3{font-size:1.06rem;margin:1.8rem 0 .4rem;color:var(--accent);}
+h4{font-size:.98rem;margin:1.2rem 0 .3rem;}
+p{margin:.55rem 0}
+a{color:var(--accent)}
+.lede{color:var(--dim);font-size:.96rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.note{background:var(--panel);border-left:3px solid var(--accent);padding:.7rem .9rem;
+  margin:1rem 0;font-size:.92rem;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.note b{color:var(--accent)}
+.warnbox{background:#fdf4f0;border-left:3px solid var(--warn);}
+.warnbox b{color:var(--warn)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+th,td{border-bottom:1px solid var(--rule);padding:.42rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;font-size:.82rem;text-transform:uppercase;
+  letter-spacing:.03em;color:var(--dim);border-bottom:2px solid var(--rule)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.unit td{background:#fbfcfd;font-weight:600}
+tbody tr:hover{background:#fcfdff}
+.bar{display:inline-block;height:.62rem;background:var(--accent);border-radius:1px;
+  vertical-align:middle;min-width:1px}
+.bar.r{background:var(--accent2);opacity:.65}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;
+  font-family:system-ui,sans-serif;background:var(--soft);color:var(--dim);
+  border-radius:3px;padding:.1rem .4rem;margin-right:.35rem}
+.tag.hot{background:#fdecea;color:#9a3a1e}
+.tag.core{background:#e7f2f8;color:var(--accent)}
+ul,ol{margin:.5rem 0 .5rem 1.15rem;padding:0}
+li{margin:.24rem 0}
+.concept{border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;margin:1rem 0;}
+.concept > .name{font-weight:700;font-size:1.02rem}
+.concept .idea{margin:.35rem 0 .1rem}
+.dm{text-align:center;margin:.7rem 0;font-size:1.02rem}
+.fr{display:inline-block;vertical-align:-0.52em;text-align:center;margin:0 .18em;line-height:1.12}
+.fr .nu{display:block;padding:0 .25em;border-bottom:1.3px solid currentColor}
+.fr .de{display:block;padding:0 .25em}
+.rad{white-space:nowrap}
+.rad .rx{border-top:1.3px solid currentColor;padding:0 .12em .02em}
+.vec{position:relative;white-space:nowrap}
+.vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.72em;font-size:.72em;text-align:center}
+.unit{font-style:normal;color:var(--dim)}
+.ex{background:var(--panel);border-radius:5px;padding:.7rem .9rem;margin:.7rem 0 .2rem;
+  font-size:.94rem}
+.ex .q{font-weight:600}
+.ex .s{margin-top:.4rem}
+.ex .a{margin-top:.4rem;font-weight:700;color:var(--accent2)}
+.trap{font-size:.89rem;color:var(--warn);margin-top:.45rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.asked{font-size:.86rem;color:var(--dim);margin:.5rem 0 0;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.asked li{margin:.18rem 0}
+.toc{columns:2;column-gap:2rem;font-size:.92rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.toc a{text-decoration:none}
+.toc div{break-inside:avoid;margin:.18rem 0}
+hr{border:0;border-top:1px solid var(--rule);margin:2.4rem 0}
+.foot{color:var(--dim);font-size:.85rem;margin-top:3rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--soft);
+  padding:.06em .3em;border-radius:3px}
+@media (max-width:640px){ .toc{columns:1} .wrap{padding:1.5rem .9rem 3rem} }
+@media print{
+  /* Paper, not a screen dump. The page box is set by the PDF builder (A4 with
+     real margins and a page number in the footer), so nothing here fights it. */
+  @page{ size:A4 }
+  body{font-size:10.2pt;line-height:1.5}
+  .wrap{max-width:none;padding:0}
+  h1{font-size:19pt} h2{font-size:13pt;margin-top:1.5em} h3{font-size:11pt}
+  /* a heading must not be the last thing on a sheet */
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  /* a chapter heading and its weightage line must travel with the first block
+     under them, or the heading is stranded alone at the foot of a sheet */
+  .chlede{break-after:avoid;page-break-after:avoid;break-inside:avoid}
+  .concept,.ex,.note,table,.dm{break-inside:avoid;page-break-inside:avoid}
+  p,li{orphans:3;widows:3}
+  /* the tints are what separate an example from the prose - keep them */
+  .concept,.ex,.note,th,tr.unit td,.bar{
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit;text-decoration:none}
+  .toc{columns:2}
+  .foot{border-top:1px solid var(--rule);padding-top:.5em}
+  /* opt-in: start every chapter on a fresh sheet (build_pdfs.py --chapter-breaks) */
+  body.chbreaks h2.ch{break-before:page;page-break-before:always}
+  body.chbreaks h2.ch:first-of-type{break-before:auto;page-break-before:auto}
+}
+</style>
+</head><body><div class="wrap">
+<h1>BITSAT Chemistry — Concepts and Weightage<span class="sub">Counted from the BITSAT papers in Papers/, 2022&ndash;2026. Generated by src/build_docs.py &mdash; do not edit by hand.</span></h1>
+<p class="lede">Every chapter of the BITSAT Chemistry syllabus that the past papers actually examine, what to learn in it, and how much of the paper it has been worth. Section size: <b>30 questions</b> of 130.</p>
+<h2>Where the numbers come from</h2>
+<p>The weightage here is <b>counted from the papers in <code>Papers/</code></b>, not quoted
+from anywhere. Two different things are counted, because the sources are not alike.</p>
+<ul>
+<li><b>Base</b> &mdash; the sources that enumerate a whole section, so a chapter's share
+inside its subject is unbiased: the <b>2022</b> paper (130 questions), the <b>2023</b> paper
+(130 questions) and the <b>2024</b> collegedunia bank, which is 90 Physics + 90 Chemistry +
+120 Mathematics &mdash; exactly the 3 : 3 : 4 ratio of the real Part&nbsp;I : II : IV, i.e. three
+papers&rsquo; worth of those three subjects. It carries no English or Logical Reasoning, so
+those two rest on 2022 + 2023 alone.</li>
+<li><b>Recent</b> &mdash; the 2025 and 2026 shift papers. These are memory-based samples of
+about twenty questions a shift, so they are <b>not proportional</b> and cannot be used to
+compute weightage. They are shown separately as a read on what is being asked now.</li>
+</ul>
+<p><b>Expected</b> is the base share scaled to the fixed section size, so the column adds up to
+the number of questions that section really carries.</p>
+<div class="note warnbox"><b>Read the small numbers carefully.</b>
+A chapter resting on two or three questions in the base is a weak estimate &mdash; treat
+anything under <b>1.0 expected</b> as &ldquo;one question some years, none in others&rdquo;
+rather than as a precise figure. And every BITSAT paper in existence is memory-based
+(BITS Pilani publishes none), so the whole table is an estimate built on reconstructions.</div>
+<h2>Weightage by syllabus unit</h2>
+<table><thead><tr><th>Unit</th><th class="n">Expected<br>per paper</th><th class="n">Share</th><th></th><th class="n">Base</th><th class="n">2025&ndash;26<br>sample</th></tr></thead><tbody><tr class="unit"><td>Atomic Structure</td><td class="n">4.9</td><td class="n">16.2%</td><td><span class="bar " style="width:90px"></span></td><td class="n">23</td><td class="n">21</td></tr><tr class="unit"><td>Organic Compounds with Oxygen and Nitrogen</td><td class="n">4.4</td><td class="n">14.8%</td><td><span class="bar " style="width:82px"></span></td><td class="n">21</td><td class="n">10</td></tr><tr class="unit"><td>p-, d- and f-block Elements</td><td class="n">4.0</td><td class="n">13.4%</td><td><span class="bar " style="width:74px"></span></td><td class="n">19</td><td class="n">12</td></tr><tr class="unit"><td>Physical and Chemical Equilibria</td><td class="n">3.2</td><td class="n">10.6%</td><td><span class="bar " style="width:59px"></span></td><td class="n">15</td><td class="n">21</td></tr><tr class="unit"><td>Principles of Organic Chemistry and Hydrocarbons</td><td class="n">2.1</td><td class="n">7.0%</td><td><span class="bar " style="width:39px"></span></td><td class="n">10</td><td class="n">12</td></tr><tr class="unit"><td>States of Matter</td><td class="n">2.1</td><td class="n">7.0%</td><td><span class="bar " style="width:39px"></span></td><td class="n">10</td><td class="n">14</td></tr><tr class="unit"><td>Hydrogen and s-block Elements</td><td class="n">1.7</td><td class="n">5.6%</td><td><span class="bar " style="width:31px"></span></td><td class="n">8</td><td class="n">9</td></tr><tr class="unit"><td>Thermodynamics</td><td class="n">1.5</td><td class="n">4.9%</td><td><span class="bar " style="width:27px"></span></td><td class="n">7</td><td class="n">3</td></tr><tr class="unit"><td>Chemical Kinetics</td><td class="n">1.3</td><td class="n">4.2%</td><td><span class="bar " style="width:23px"></span></td><td class="n">6</td><td class="n">12</td></tr><tr class="unit"><td>Electrochemistry</td><td class="n">1.3</td><td class="n">4.2%</td><td><span class="bar " style="width:23px"></span></td><td class="n">6</td><td class="n">5</td></tr><tr class="unit"><td>Biological, Industrial and Environmental Chemistry</td><td class="n">1.3</td><td class="n">4.2%</td><td><span class="bar " style="width:23px"></span></td><td class="n">6</td><td class="n">0</td></tr><tr class="unit"><td>Surface Chemistry</td><td class="n">0.8</td><td class="n">2.8%</td><td><span class="bar " style="width:16px"></span></td><td class="n">4</td><td class="n">1</td></tr><tr class="unit"><td>Stereochemistry</td><td class="n">0.6</td><td class="n">2.1%</td><td><span class="bar " style="width:12px"></span></td><td class="n">3</td><td class="n">2</td></tr><tr class="unit"><td>Periodicity</td><td class="n">0.4</td><td class="n">1.4%</td><td><span class="bar " style="width:8px"></span></td><td class="n">2</td><td class="n">7</td></tr><tr class="unit"><td>Theoretical Principles of Experimental Chemistry</td><td class="n">0.4</td><td class="n">1.4%</td><td><span class="bar " style="width:8px"></span></td><td class="n">2</td><td class="n">2</td></tr><tr><td><b>Total</b></td><td class="n"><b>30.0</b></td><td class="n"><b>100%</b></td><td></td><td class="n"><b>142</b></td><td class="n"><b>131</b></td></tr></tbody></table>
+<h2>Weightage by chapter</h2>
+<table><thead><tr><th>Chapter</th><th>Unit</th><th class="n">Expected</th><th></th><th class="n">Base</th><th class="n">Recent</th></tr></thead><tbody><tr><td><a href="#atomic-structure-chemical-bonding">Atomic Structure &amp; Chemical Bonding</a></td><td style="color:var(--dim);font-size:.85em">Atomic Structure</td><td class="n">4.86</td><td><span class="bar " style="width:70px"></span></td><td class="n">23</td><td class="n">21</td></tr><tr><td><a href="#p-d-and-f-block-elements">p-, d- and f-block Elements</a></td><td style="color:var(--dim);font-size:.85em">p-, d- and f-block Elements</td><td class="n">4.01</td><td><span class="bar " style="width:58px"></span></td><td class="n">19</td><td class="n">12</td></tr><tr><td><a href="#equilibrium-ionic-equilibrium-solutions">Equilibrium, Ionic Equilibrium &amp; Solutions</a></td><td style="color:var(--dim);font-size:.85em">Physical and Chemical Equilibria</td><td class="n">3.17</td><td><span class="bar " style="width:46px"></span></td><td class="n">15</td><td class="n">21</td></tr><tr><td><a href="#biomolecules-polymers">Biomolecules &amp; Polymers</a></td><td style="color:var(--dim);font-size:.85em">Organic Compounds with Oxygen and Nitrogen</td><td class="n">2.75</td><td><span class="bar " style="width:40px"></span></td><td class="n">13</td><td class="n">3</td></tr><tr><td><a href="#goc-hydrocarbons-aromaticity">GOC, Hydrocarbons &amp; Aromaticity</a></td><td style="color:var(--dim);font-size:.85em">Principles of Organic Chemistry and Hydrocarbons</td><td class="n">1.69</td><td><span class="bar " style="width:24px"></span></td><td class="n">8</td><td class="n">11</td></tr><tr><td><a href="#hydrogen-s-block-elements">Hydrogen &amp; s-block Elements</a></td><td style="color:var(--dim);font-size:.85em">Hydrogen and s-block Elements</td><td class="n">1.69</td><td><span class="bar " style="width:24px"></span></td><td class="n">8</td><td class="n">9</td></tr><tr><td><a href="#states-of-matter-solid-state">States of Matter &amp; Solid State</a></td><td style="color:var(--dim);font-size:.85em">States of Matter</td><td class="n">1.69</td><td><span class="bar " style="width:24px"></span></td><td class="n">8</td><td class="n">4</td></tr><tr><td><a href="#chemical-thermodynamics">Chemical Thermodynamics</a></td><td style="color:var(--dim);font-size:.85em">Thermodynamics</td><td class="n">1.48</td><td><span class="bar " style="width:21px"></span></td><td class="n">7</td><td class="n">3</td></tr><tr><td><a href="#chemical-kinetics">Chemical Kinetics</a></td><td style="color:var(--dim);font-size:.85em">Chemical Kinetics</td><td class="n">1.27</td><td><span class="bar " style="width:18px"></span></td><td class="n">6</td><td class="n">12</td></tr><tr><td><a href="#electrochemistry">Electrochemistry</a></td><td style="color:var(--dim);font-size:.85em">Electrochemistry</td><td class="n">1.27</td><td><span class="bar " style="width:18px"></span></td><td class="n">6</td><td class="n">5</td></tr><tr><td><a href="#everyday-industrial-environmental-chemistry">Everyday, Industrial &amp; Environmental Chemistry</a></td><td style="color:var(--dim);font-size:.85em">Biological, Industrial and Environmental Chemistry</td><td class="n">1.27</td><td><span class="bar " style="width:18px"></span></td><td class="n">6</td><td class="n">0</td></tr><tr><td><a href="#alcohols-phenols-ethers">Alcohols, Phenols &amp; Ethers</a></td><td style="color:var(--dim);font-size:.85em">Organic Compounds with Oxygen and Nitrogen</td><td class="n">0.85</td><td><span class="bar " style="width:12px"></span></td><td class="n">4</td><td class="n">3</td></tr><tr><td><a href="#surface-chemistry-colloids">Surface Chemistry &amp; Colloids</a></td><td style="color:var(--dim);font-size:.85em">Surface Chemistry</td><td class="n">0.85</td><td><span class="bar " style="width:12px"></span></td><td class="n">4</td><td class="n">1</td></tr><tr><td><a href="#aldehydes-ketones-carboxylic-acids">Aldehydes, Ketones &amp; Carboxylic Acids</a></td><td style="color:var(--dim);font-size:.85em">Organic Compounds with Oxygen and Nitrogen</td><td class="n">0.63</td><td><span class="bar " style="width:9px"></span></td><td class="n">3</td><td class="n">4</td></tr><tr><td><a href="#stereochemistry-isomerism">Stereochemistry &amp; Isomerism</a></td><td style="color:var(--dim);font-size:.85em">Stereochemistry</td><td class="n">0.63</td><td><span class="bar " style="width:9px"></span></td><td class="n">3</td><td class="n">2</td></tr><tr><td><a href="#mole-concept-stoichiometry">Mole Concept &amp; Stoichiometry</a></td><td style="color:var(--dim);font-size:.85em">States of Matter</td><td class="n">0.42</td><td><span class="bar " style="width:6px"></span></td><td class="n">2</td><td class="n">10</td></tr><tr><td><a href="#periodic-table-periodicity">Periodic Table &amp; Periodicity</a></td><td style="color:var(--dim);font-size:.85em">Periodicity</td><td class="n">0.42</td><td><span class="bar " style="width:6px"></span></td><td class="n">2</td><td class="n">7</td></tr><tr><td><a href="#practical-analytical-chemistry">Practical &amp; Analytical Chemistry</a></td><td style="color:var(--dim);font-size:.85em">Theoretical Principles of Experimental Chemistry</td><td class="n">0.42</td><td><span class="bar " style="width:6px"></span></td><td class="n">2</td><td class="n">2</td></tr><tr><td><a href="#haloalkanes-haloarenes">Haloalkanes &amp; Haloarenes</a></td><td style="color:var(--dim);font-size:.85em">Principles of Organic Chemistry and Hydrocarbons</td><td class="n">0.42</td><td><span class="bar " style="width:6px"></span></td><td class="n">2</td><td class="n">1</td></tr><tr><td><a href="#amines-nitrogen-compounds">Amines &amp; Nitrogen Compounds</a></td><td style="color:var(--dim);font-size:.85em">Organic Compounds with Oxygen and Nitrogen</td><td class="n">0.21</td><td><span class="bar " style="width:3px"></span></td><td class="n">1</td><td class="n">0</td></tr></tbody></table>
+<h2>What to learn, chapter by chapter</h2>
+<p class="lede">Chapters are in descending order of weight. Under each, the concepts to know; after them, real questions from the papers in <code>Papers/</code> so you can see what the chapter is actually asked to do.</p>
+<h3 id="atomic-structure-chemical-bonding">Atomic Structure &amp; Chemical Bonding <span class="tag core">high yield</span></h3>
+<p class="lede chlede">Atomic Structure &middot; about <b>4.9</b> questions per paper &middot; 23 in the base, 21 in the 2025&ndash;26 sample &middot; 9 concepts</p>
+<ol>
+<li><b>Quantum numbers and the filling rules</b> &mdash; n fixes the shell, l the shape, m the orientation, s the spin; fill in order of (n + l), lowest first.</li>
+<li><b>Bohr's model for hydrogen-like species</b> &mdash; Everything scales with Z: radius as n<sup>2</sup>/Z, energy as Z<sup>2</sup>/n<sup>2</sup>.</li>
+<li><b>Radial probability plots</b> &mdash; The number of radial nodes is n &minus; l &minus; 1; angular nodes number l; total nodes n &minus; 1.</li>
+<li><b>Hybridisation and VSEPR</b> &mdash; Count &sigma; bonds plus lone pairs on the central atom: 2 &rarr; sp, 3 &rarr; sp<sup>2</sup>, 4 &rarr; sp<sup>3</sup>, 5 &rarr; sp<sup>3</sup>d, 6 &rarr; sp<sup>3</sup>d<sup>2</sup>.</li>
+<li><b>Molecular orbital theory and bond order</b> &mdash; Bond order = (N<sub>b</sub> &minus; N<sub>a</sub>)/2; higher bond order means shorter, stronger bond.</li>
+<li><b>Polarity and dipole moment</b> &mdash; A molecule is polar only if the bond dipoles do not cancel by symmetry.</li>
+<li><b>Hydrogen bonding</b> &mdash; Only with F, O or N. It raises boiling point, and intramolecular H-bonding lowers it.</li>
+<li><b>Resonance and canonical forms</b> &mdash; More canonical structures means more delocalisation and more stability.</li>
+<li><b>Formal charge</b> &mdash; FC = valence electrons &minus; non-bonding &minus; &frac12;(bonding). The best Lewis structure minimises it.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>. molecular orbital config of N2 Ans. The molecular orbital configuration of N2 (nitrogen gas) can be determined by combining the atomic orbitals of two nitrogen atoms. Nitrogen has atomic n… <i>(2023)</i></li>
+<li>A stream of electrons from a heated filament was passed between two charged plates kept at a potential difference V volt. If 'e' and m are charge and mass of an electron, respectively, then … <i>(2024)</i></li>
+<li>The probability density plots of 1s and 2s orbitals are given in figure. The density of dots in a region represents the probability density of finding electrons in the region. On the basis o… <i>(2023)</i></li>
+</ul></div>
+<h3 id="p-d-and-f-block-elements">p-, d- and f-block Elements <span class="tag core">high yield</span></h3>
+<p class="lede chlede">p-, d- and f-block Elements &middot; about <b>4.0</b> questions per paper &middot; 19 in the base, 12 in the 2025&ndash;26 sample &middot; 8 concepts</p>
+<ol>
+<li><b>Coordination number and the formula of a complex</b> &mdash; Count the donor atoms, not the ligands: a bidentate ligand contributes two.</li>
+<li><b>Oxidation number of the central metal</b> &mdash; Charge on the complex = oxidation number + sum of ligand charges.</li>
+<li><b>Crystal field theory and colour</b> &mdash; &Delta;<sub>o</sub> decides high or low spin; the complement of the absorbed colour is the colour seen.</li>
+<li><b>Spin-only magnetic moment</b> &mdash; &mu; = &radic;(n(n+2)) BM, with n the number of unpaired electrons.</li>
+<li><b>Isomerism in complexes</b> &mdash; Ionisation, hydrate, linkage and coordination isomerism; plus geometrical and optical.</li>
+<li><b>Transition metal trends</b> &mdash; Variable oxidation states, coloured ions, catalytic behaviour, complex formation - all from the partly filled d subshell.</li>
+<li><b>The p-block, group by group</b> &mdash; The inert pair effect makes the lower oxidation state more stable down a group.</li>
+<li><b>Oxoacids and the P&ndash;OH count</b> &mdash; The number of ionisable hydrogens equals the number of P&ndash;OH groups, not the total H.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>Dinitrogen is a robust compound, but reacts at high altitude to form oxides. The oxide of nitrogen that can damage plant leaves and retard photosynthesis is : <i>(2024)</i></li>
+<li>Ques 15. ti(h20)6 absorbs wavelength of light, find which ligand can make it absorb light at certain wavelength and absorb light beyond a certain wavelength <i>(2024)</i></li>
+<li>For the reaction 2SO2 + O2 ⇌ 2SO3 , the rate of disappearance of O2 is 2 × 10−4 mol L−1 s−1 . The rate of appearance of SO3 is: <i>(2024)</i></li>
+</ul></div>
+<h3 id="equilibrium-ionic-equilibrium-solutions">Equilibrium, Ionic Equilibrium &amp; Solutions <span class="tag core">high yield</span> <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Physical and Chemical Equilibria &middot; about <b>3.2</b> questions per paper &middot; 15 in the base, 21 in the 2025&ndash;26 sample &middot; 8 concepts</p>
+<ol>
+<li><b>K<sub>c</sub>, K<sub>p</sub> and the direction of a reaction</b> &mdash; Compare Q with K: Q &lt; K goes forward, Q &gt; K goes back.</li>
+<li><b>Le Chatelier's principle</b> &mdash; The system shifts to undo the change - but only for a change it can feel.</li>
+<li><b>pH, pOH and the ion product of water</b> &mdash; pH + pOH = 14 at 25&deg;C, and pH = &minus;log[H<sup>+</sup>].</li>
+<li><b>Weak acid dissociation</b> &mdash; [H<sup>+</sup>] = &radic;(K<sub>a</sub>C), and the degree of dissociation rises on dilution.</li>
+<li><b>Buffers and the Henderson equation</b> &mdash; A buffer resists pH change; it is most effective when pH = pK<sub>a</sub>.</li>
+<li><b>Solubility product</b> &mdash; K<sub>sp</sub> fixes the solubility, and a common ion drives it down hard.</li>
+<li><b>Salt hydrolysis</b> &mdash; Strong acid + weak base &rarr; acidic salt; weak acid + strong base &rarr; basic; both strong &rarr; neutral.</li>
+<li><b>Colligative properties</b> &mdash; They count particles, not identity - so the van't Hoff factor i is what the question is really about.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>. is NaOH a standard titrant Ans. Yes, NaOH (sodium hydroxide) is commonly used as a standard titrant in acid-base titrations. In acid-base titrations, a solution of known concentration (the… <i>(2023)</i></li>
+<li>Calculate the molarity of a solution containing 5 g of NaOH dissolved in the product of H2 − O2 fuel cell operated at 1 A current for 595.1 hours. (Assume F = 96500C/mol of electron and mole… <i>(2024)</i></li>
+<li>Osmotic pressure of a solution is given by the formula π = CRT . For a solution containing 0.1 mol of solute in 1 L solution at 300 K, osmotic pressure (R = 0.0821 L atm K−1 mol−1 ) is <i>(2026)</i></li>
+</ul></div>
+<h3 id="biomolecules-polymers">Biomolecules &amp; Polymers <span class="tag core">high yield</span></h3>
+<p class="lede chlede">Organic Compounds with Oxygen and Nitrogen &middot; about <b>2.7</b> questions per paper &middot; 13 in the base, 3 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>Carbohydrates</b> &mdash; Glucose is an aldohexose, fructose a ketohexose; sucrose is a non-reducing disaccharide.</li>
+<li><b>Osazone formation</b> &mdash; Glucose uses three molecules of phenylhydrazine, not two.</li>
+<li><b>Amino acids and proteins</b> &mdash; Amino acids exist as zwitterions; the peptide bond is an amide.</li>
+<li><b>Vitamins and deficiency</b> &mdash; A, D, E, K are fat soluble; B and C are water soluble and must be supplied daily.</li>
+<li><b>Nucleic acids</b> &mdash; DNA has deoxyribose and thymine; RNA has ribose and uracil. A pairs with T (or U), G with C.</li>
+<li><b>Polymers</b> &mdash; Addition polymers come from alkenes; condensation polymers lose a small molecule.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>During the structural analysis of an unknown aldohexose, a chemist treats a sample with periodic acid (HIO4 ). If the carbohydrate is completely cleaved to yield five molecules of formic aci… <i>(2026)</i></li>
+<li>A tetrapeptide is made of naturally occurring alanine, serine, glycine, and valine. If the C-terminal amino acid is alanine and the N-terminal amino acid is chiral, the number of possible se… <i>(2024)</i></li>
+<li>58.5 g of NaCl and 180 g of glucose were separately dissolved in 1000 mL of water. Identify the correct statement regarding the elevation of boiling point of the resulting solution. <i>(2024)</i></li>
+</ul></div>
+<h3 id="goc-hydrocarbons-aromaticity">GOC, Hydrocarbons &amp; Aromaticity <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Principles of Organic Chemistry and Hydrocarbons &middot; about <b>1.7</b> questions per paper &middot; 8 in the base, 11 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>Inductive, resonance and hyperconjugation</b> &mdash; Inductive dies out over three bonds; resonance does not, and it is stronger.</li>
+<li><b>IUPAC nomenclature</b> &mdash; Longest chain containing the principal group, lowest locants, alphabetical prefixes.</li>
+<li><b>Markovnikov and the peroxide effect</b> &mdash; HX adds so the H goes to the carbon with more hydrogens - unless peroxides are present and the halogen is Br.</li>
+<li><b>Aromaticity - H&uuml;ckel's rule</b> &mdash; Cyclic, planar, fully conjugated and (4n + 2) &pi; electrons.</li>
+<li><b>Electrophilic aromatic substitution</b> &mdash; &ndash;OH, &ndash;NH<sub>2</sub>, &ndash;R activate and direct ortho/para; &ndash;NO<sub>2</sub>, &ndash;CN, &ndash;COOH deactivate and direct meta.</li>
+<li><b>Side-chain halogenation against ring halogenation</b> &mdash; Cl<sub>2</sub> with light or heat attacks the side chain; with a Lewis acid it attacks the ring.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>The combustion of benzene (L) gives CO2 (g) and H2 O (L). Given that heat of combustion of benzene at constant volume is -3263.9 kJ/mol at 25°C, heat of combustion (in kJ/mol) of benzene at … <i>(2024)</i></li>
+<li>X reacts with chlorine (Cl2 ) under boiling conditions to form Benzotrichloride, 14 which further reacts with H3 O+ to form Y. Identify X and Y. H O+ Cl2 ,Boiling 3 X −−−−−−→ Benzotrichlorid… <i>(2022)</i></li>
+<li>In a set of reactions, ethylbenzene yielded a product D. CH2CH 3 KMnO Br2 4 B ¾¾® ¾¾¾® FeCl3 KOH C H OH 2 5 C ¾¾¾® D H+ <i>(2022)</i></li>
+</ul></div>
+<h3 id="hydrogen-s-block-elements">Hydrogen &amp; s-block Elements <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Hydrogen and s-block Elements &middot; about <b>1.7</b> questions per paper &middot; 8 in the base, 9 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>Types of hydride</b> &mdash; Ionic with s-block, covalent with p-block, metallic (interstitial) with most d- and f-block metals.</li>
+<li><b>Ortho and para hydrogen</b> &mdash; Same chemistry, different nuclear spin alignment - and so different physical properties.</li>
+<li><b>Hydrogen peroxide</b> &mdash; An open-book structure, and both an oxidising and a reducing agent.</li>
+<li><b>Hardness of water</b> &mdash; Temporary hardness is bicarbonate and boils out; permanent hardness is sulphate and chloride.</li>
+<li><b>Thermal stability down a group</b> &mdash; Carbonates and nitrates of the heavier alkali/alkaline earth metals are more stable.</li>
+<li><b>Diagonal relationship</b> &mdash; Li resembles Mg, Be resembles Al, B resembles Si - similar charge density.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>Among the following, the correct statements are: I. LiH, BeH2 and MgH2 are saline hydrides with significant covalent character II. Saline hydrides are volatile III. Electron - precise hydrid… <i>(2024)</i></li>
+<li>In which of the following reactions of H2 O2 acts as an oxidizing agent (either in acidic, alkaline, or neutral medium)? (i) 2F e2+ + H2 O2 → (ii) 2M nO4− + 6H + + 5H2 O2 → (iii) I2 + H2 O2 … <i>(2024)</i></li>
+<li>Following are colours shown by some alkaline earth metals in flame test. Which of the following are not correctly matched? Metal Colour (i) Calcium Apple green (ii) Strontium Crimson (iii) B… <i>(2022)</i></li>
+</ul></div>
+<h3 id="states-of-matter-solid-state">States of Matter &amp; Solid State</h3>
+<p class="lede chlede">States of Matter &middot; about <b>1.7</b> questions per paper &middot; 8 in the base, 4 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>Ideal gas equation and the gas laws</b> &mdash; PV = nRT, with R = 0.0821 L atm/K/mol or 8.314 J/K/mol.</li>
+<li><b>Dalton's law of partial pressures</b> &mdash; Each gas exerts the pressure it would alone; partial pressure = mole fraction &times; total.</li>
+<li><b>Graham's law of diffusion</b> &mdash; Rate &prop; 1/&radic;M - the lightest gas diffuses fastest.</li>
+<li><b>Real gases and the compressibility factor</b> &mdash; Z = PV/nRT; Z &lt; 1 means attractions dominate, Z &gt; 1 means the molecules' own volume does.</li>
+<li><b>Unit cells and packing</b> &mdash; Count the atoms: simple cubic 1, bcc 2, fcc 4.</li>
+<li><b>Crystal defects</b> &mdash; Schottky loses a cation-anion pair and so lowers density; Frenkel just moves an ion and does not.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>. miller indices(solid state) Ans. Miller indices are a notation system used in solid-state physics and crystallography to describe the orientation and planes of crystal lattice structures. … <i>(2023)</i></li>
+<li>Which one of the following is the correct order of given isotopes? I. T2 &gt; D2 &gt; P2 (order of boiling point) II. T2 &gt; D2 &gt; P2 (order of bond energy) III. T2 = D2 = P2 (order of bond length) I… <i>(2022)</i></li>
+<li>A 1 L closed flask contains a mixture of 4 g of methane and 4.4 g of carbon dioxide. The pressure inside the flask at 27C is (Assume ideal behaviour of gases): <i>(2024)</i></li>
+</ul></div>
+<h3 id="chemical-thermodynamics">Chemical Thermodynamics</h3>
+<p class="lede chlede">Thermodynamics &middot; about <b>1.5</b> question per paper &middot; 7 in the base, 3 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>State functions and the first law</b> &mdash; U, H, S, G are state functions; q and w are not.</li>
+<li><b>Hess's law</b> &mdash; Enthalpy is a state function, so add the steps however you like.</li>
+<li><b>Bond enthalpy route</b> &mdash; &Delta;H = bonds broken &minus; bonds formed.</li>
+<li><b>Entropy</b> &mdash; &Delta;S is positive when disorder rises - solid &rarr; liquid &rarr; gas, or fewer moles of gas &rarr; more.</li>
+<li><b>Gibbs free energy and spontaneity</b> &mdash; &Delta;G = &Delta;H &minus; T&Delta;S. Negative &rArr; spontaneous; zero &rArr; equilibrium.</li>
+<li><b>Intensive and extensive properties</b> &mdash; Extensive scales with amount (mass, volume, enthalpy); intensive does not (temperature, density, molarity).</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>In an adiabatic process, no transfer of heat takes place between the system and surroundings. Choose the correct option for free expansion of an ideal gas under adiabatic conditions from the… <i>(2022)</i></li>
+<li>Standard entropy of X2 , Y2 , and XY2 are 60, 40, and 50 J K−1 mol−1 , respectively. For the reaction, 1 3 X2 + Y2 → XY3 , 2 2 with ∆H = −30 kJ, to be at equilibrium, the temperature will be… <i>(2022)</i></li>
+<li>If enthalpies of formation of C2 H4 (g), CO2 (g) and H2 O(l) at 25°C and 1 atm pressure are 52, 394 and -286 kJ/mol respectively, the change in enthalpy for combustion of C2 H4 is equal to: <i>(2023)</i></li>
+</ul></div>
+<h3 id="chemical-kinetics">Chemical Kinetics <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Chemical Kinetics &middot; about <b>1.3</b> question per paper &middot; 6 in the base, 12 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Order, molecularity and the rate law</b> &mdash; Order comes from experiment, molecularity from the mechanism; they need not agree.</li>
+<li><b>First-order kinetics</b> &mdash; The half-life is independent of the starting concentration - the giveaway of first order.</li>
+<li><b>Zero-order kinetics</b> &mdash; Concentration falls linearly and the half-life <i>does</i> depend on the start.</li>
+<li><b>Arrhenius equation</b> &mdash; Rate constants roughly double for a 10&deg;C rise - the temperature coefficient.</li>
+<li><b>Catalysis</b> &mdash; A catalyst lowers E<sub>a</sub> for both directions equally, so K is unchanged.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>The reaction A(g) → P(g) + Q(g) + R(g) follows first-order kinetics with a half-life of 69.3 s at 500◦ C. Starting with pure A in a container at 500◦ C and a pressure of 0.4 atm, what will b… <i>(2026)</i></li>
+<li>Half-life of zero order reaction A → product is 1 hour, when initial concentration of reactant is 2.0 mol L−1 . The time required to decrease concentration of A from 0.50 to 0.25 mol L−1 is: <i>(2026)</i></li>
+<li>In a first-order reaction, the concentration of the reactant decreases from 0.8 M to 0.4 M in 15 minutes. The time taken for the concentration to change from 0.1 M to 0.025 M is: <i>(2024)</i></li>
+</ul></div>
+<h3 id="electrochemistry">Electrochemistry</h3>
+<p class="lede chlede">Electrochemistry &middot; about <b>1.3</b> question per paper &middot; 6 in the base, 5 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Galvanic cell conventions</b> &mdash; Oxidation at the anode (negative in a galvanic cell), reduction at the cathode.</li>
+<li><b>Nernst equation</b> &mdash; Concentration shifts the cell potential; at 298 K the factor is 0.0591/n.</li>
+<li><b>Faraday's laws of electrolysis</b> &mdash; One faraday (96500 C) deposits one gram-equivalent.</li>
+<li><b>Conductivity and molar conductance</b> &mdash; &Lambda;<sub>m</sub> rises on dilution; for a weak electrolyte it rises steeply and never reaches &Lambda;&deg; directly.</li>
+<li><b>Products of electrolysis</b> &mdash; What is discharged is decided by the electrode potentials, not by what looks obvious.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>A current of 2.0 A is passed for 5 hours through an electrolytic cell containing an aqueous solution of a metal salt, depositing 12.0 g of the metal at the cathode. If the atomic mass of the… <i>(2026)</i></li>
+<li>Electrode potential data are given below: Fe3+ (aq) + e− → Fe2+ (aq); E ◦ = +0.77 V Al3+ (aq) + 3e− → Al(s); E ◦ = −1.66 V Br2 (aq) + 2e− → 2Br− (aq); E ◦ = +1.08 V Based on the data, the re… <i>(2023)</i></li>
+<li>When the same quantity of electricity is passed through the aqueous solutions of the given electrolytes for the same amount of time, which metal will be deposited in maximum amount on the ca… <i>(2024)</i></li>
+</ul></div>
+<h3 id="everyday-industrial-environmental-chemistry">Everyday, Industrial &amp; Environmental Chemistry</h3>
+<p class="lede chlede">Biological, Industrial and Environmental Chemistry &middot; about <b>1.3</b> question per paper &middot; 6 in the base, 0 in the 2025&ndash;26 sample &middot; 4 concepts</p>
+<ol>
+<li><b>Drugs by what they do</b> &mdash; Analgesic kills pain, antipyretic drops fever, antiseptic is applied to living tissue, disinfectant is not.</li>
+<li><b>Extraction of metals</b> &mdash; Concentration, then roasting or calcination, then reduction, then refining.</li>
+<li><b>Pollution</b> &mdash; Photochemical smog is oxidising and contains ozone, PAN and NO<sub>2</sub> - but not SO<sub>2</sub>.</li>
+<li><b>Detergents and soaps</b> &mdash; Soap is the sodium salt of a fatty acid; detergents work in hard water because their calcium salts are soluble.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>The reaction that does NOT take place in a blast furnace between 900K to 1500K temperature range during extraction of iron is : <i>(2023)</i></li>
+<li>The chemical composition of ’slag’ formed during the smelting process in the extraction of copper is: <i>(2024)</i></li>
+<li>Calamine, malachite, magnetite, and cryolite, respectively, are: <i>(2024)</i></li>
+</ul></div>
+<h3 id="alcohols-phenols-ethers">Alcohols, Phenols &amp; Ethers</h3>
+<p class="lede chlede">Organic Compounds with Oxygen and Nitrogen &middot; about <b>0.8</b> question per paper &middot; 4 in the base, 3 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Acidity: phenol beats alcohol beats water? No - phenol beats water beats alcohol</b> &mdash; The phenoxide ion is resonance stabilised; an alkoxide is not.</li>
+<li><b>Preparation of ethers</b> &mdash; Williamson synthesis: alkoxide + primary alkyl halide. With a 3&deg; halide it eliminates instead.</li>
+<li><b>Reactions of phenol</b> &mdash; Bromine water gives the 2,4,6-tribromo compound immediately, and a white precipitate.</li>
+<li><b>Distinguishing 1&deg;, 2&deg; and 3&deg; alcohols</b> &mdash; Lucas reagent (conc. HCl + ZnCl<sub>2</sub>): 3&deg; turbid at once, 2&deg; in minutes, 1&deg; only on heating.</li>
+<li><b>Industrial methanol</b> &mdash; CO + 2H<sub>2</sub> over a ZnO&ndash;Cr<sub>2</sub>O<sub>3</sub> catalyst at high pressure.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>An unknown alochol is treated with the "Lucas reagent" to determine whether the alcohol is primary, secondary or tertiary. Which alcohol reacts fastest and by what mechanism : <i>(2024)</i></li>
+<li>In the Victor-Meyer's test, the colour given by 1∘.2∘ and 3∘ alcohols are respectively: <i>(2024)</i></li>
+<li>The major product of the reaction between CH3 CH2 ONa and (CH3 )3 CCl in ethanol is: <i>(2024)</i></li>
+</ul></div>
+<h3 id="surface-chemistry-colloids">Surface Chemistry &amp; Colloids</h3>
+<p class="lede chlede">Surface Chemistry &middot; about <b>0.8</b> question per paper &middot; 4 in the base, 1 in the 2025&ndash;26 sample &middot; 4 concepts</p>
+<ol>
+<li><b>Physisorption against chemisorption</b> &mdash; Physisorption is weak, reversible and falls with temperature; chemisorption is strong and first rises with it.</li>
+<li><b>Colloids and the Tyndall effect</b> &mdash; A colloid scatters a light beam; a true solution does not.</li>
+<li><b>Coagulation and the Hardy&ndash;Schulze rule</b> &mdash; The higher the charge on the <i>opposite</i> ion, the better it coagulates.</li>
+<li><b>Catalysis and micelles</b> &mdash; Soaps form micelles above the critical micelle concentration, with the tails inward.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>The sol formed in the following unbalanced equation is: As2 O3 + H2 S → ? <i>(2024)</i></li>
+<li>Which of the following method is used for coagulation of the sol? <i>(2023)</i></li>
+<li>. Which catalyst is used in hydrogenation of oils and fats? <i>(2023)</i></li>
+</ul></div>
+<h3 id="aldehydes-ketones-carboxylic-acids">Aldehydes, Ketones &amp; Carboxylic Acids <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Organic Compounds with Oxygen and Nitrogen &middot; about <b>0.6</b> question per paper &middot; 3 in the base, 4 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Nucleophilic addition to the carbonyl</b> &mdash; Aldehydes are more reactive than ketones - less steric hindrance and less electron donation.</li>
+<li><b>Distinguishing tests</b> &mdash; Tollens and Fehling pick out aldehydes; iodoform picks out the CH<sub>3</sub>CO&ndash; group.</li>
+<li><b>Aldol and Cannizzaro</b> &mdash; Aldol needs an &alpha;-hydrogen; Cannizzaro happens precisely when there is none.</li>
+<li><b>Acidity of carboxylic acids</b> &mdash; Carboxylate resonance is why they are far more acidic than alcohols or phenols.</li>
+<li><b>Oxidation of a side chain</b> &mdash; CrO<sub>3</sub> in acetic anhydride stops at the aldehyde; KMnO<sub>4</sub> goes all the way to the acid.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>. pH order of 0. 1M OF sodium acetate, nh4cl and nacl Ans. To determine the pH order of three solutions: 0.1 M sodium acetate, NH4Cl, and NaCl, we need to consider the nature of the dissolve… <i>(2023)</i></li>
+<li>. which has least basic conjugate base options hcl,hbr,oxalic acid and acetic acid Ans. To determine which compound has the least basic conjugate base among HCl, HBr, oxalic acid, and acetic… <i>(2023)</i></li>
+<li>. when calcium is titrated with EDTA what is the ph of buffer Ans. The pH of the buffer used in the titration of calcium with EDTA (ethylenediaminetetraacetic acid) depends on the specific c… <i>(2023)</i></li>
+</ul></div>
+<h3 id="stereochemistry-isomerism">Stereochemistry &amp; Isomerism</h3>
+<p class="lede chlede">Stereochemistry &middot; about <b>0.6</b> question per paper &middot; 3 in the base, 2 in the 2025&ndash;26 sample &middot; 4 concepts</p>
+<ol>
+<li><b>Structural against stereo isomerism</b> &mdash; Structural isomers differ in connectivity; stereoisomers only in arrangement in space.</li>
+<li><b>Geometrical isomerism</b> &mdash; Needs restricted rotation <i>and</i> two different groups on each doubly bonded carbon.</li>
+<li><b>Optical activity and chirality</b> &mdash; A carbon with four different groups is a stereocentre; an equimolar pair of enantiomers is a racemate and is inactive.</li>
+<li><b>R/S and the absolute configuration</b> &mdash; Rank the four groups by atomic number, point the lowest away, and read the other three.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>The number of geometrical isomers possible for the compound, CH3 CH = CH - CH = CH2 is: <i>(2024)</i></li>
+<li>The type of isomerism present in nitropentammine chromium (III) chloride is: <i>(2024)</i></li>
+<li>Which of the following will have a meso-isomer also? <i>(2022)</i></li>
+</ul></div>
+<h3 id="mole-concept-stoichiometry">Mole Concept &amp; Stoichiometry <span class="tag hot">rising</span></h3>
+<p class="lede chlede">States of Matter &middot; about <b>0.4</b> questions per paper &middot; 2 in the base, 10 in the 2025&ndash;26 sample &middot; 4 concepts</p>
+<ol>
+<li><b>The mole</b> &mdash; One mole is 6.022 &times; 10<sup>23</sup> particles and weighs the molar mass in grams.</li>
+<li><b>Limiting reagent</b> &mdash; Divide the moles of each reactant by its coefficient; the smallest quotient limits everything.</li>
+<li><b>Empirical and molecular formula</b> &mdash; Divide each percentage by the atomic mass, then by the smallest result.</li>
+<li><b>Concentration terms</b> &mdash; Molarity uses volume of solution and changes with temperature; molality uses mass of solvent and does not.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>A certain metal sulphide, M2 S2 , is used extensively as a high temperature lubricant. If M2 S2 is 40.06 % by mass sulphur, the atomic mass of metal M is: <i>(2022)</i></li>
+<li>What is the stoichiometric coefficient of SO2 in the following balanced reaction? − 2+ MnO− 4 (aq) + SO2 (g) → Mn (aq) + HSO4 (aq) (in acidic solution) <i>(2024)</i></li>
+<li>In the reaction 2SO2 + O2 → 2SO3 , if 64 g of SO2 reacts completely, how many grams of SO3 are produced? (Molar mass of SO2 = 64 g/mol, SO3 = 80 g/mol) <i>(2025)</i></li>
+</ul></div>
+<h3 id="periodic-table-periodicity">Periodic Table &amp; Periodicity <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Periodicity &middot; about <b>0.4</b> questions per paper &middot; 2 in the base, 7 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Atomic and ionic radius</b> &mdash; Falls across a period, rises down a group; a cation is smaller than its atom, an anion larger.</li>
+<li><b>Isoelectronic species</b> &mdash; Same electron count, so size is decided by nuclear charge alone.</li>
+<li><b>Ionisation enthalpy</b> &mdash; Rises across a period, falls down a group - with the two famous dips.</li>
+<li><b>Electronegativity and electron affinity</b> &mdash; Fluorine is the most electronegative; chlorine has the most negative electron affinity.</li>
+<li><b>Acidic and basic character of oxides</b> &mdash; Metal oxides are basic, non-metal oxides acidic, and acidity rises with the oxidation state.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>An element X occurs in short period having configuration ns2 np1. The formula and nature of its oxide is <i>(2022)</i></li>
+<li>Which of the following elements has the highest electronegativity? <i>(2025)</i></li>
+<li>The ionic radii in (Å) of N3− , O2− and F− are respectively. <i>(2024/2026)</i></li>
+</ul></div>
+<h3 id="practical-analytical-chemistry">Practical &amp; Analytical Chemistry</h3>
+<p class="lede chlede">Theoretical Principles of Experimental Chemistry &middot; about <b>0.4</b> questions per paper &middot; 2 in the base, 2 in the 2025&ndash;26 sample &middot; 3 concepts</p>
+<ol>
+<li><b>Estimation of halogen - Carius method</b> &mdash; The halogen is precipitated as AgX and weighed.</li>
+<li><b>Separation techniques</b> &mdash; Match the method to the difference you can exploit.</li>
+<li><b>Volumetric analysis</b> &mdash; At the end point, gram-equivalents are equal: N<sub>1</sub>V<sub>1</sub> = N<sub>2</sub>V<sub>2</sub>.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>In an analytical laboratory, a 20.0 mL sample of an aqueous solution containing oxalic acid (H2 C2 O4 ) requires exactly 16.0 mL of a 0.05 M potassium permanganate (KMnO4 ) solution for comp… <i>(2026)</i></li>
+<li>Titration of 0.1467 g of primary standard Na2 C2 O4 required 28.85 mL of KMnO4 solution. Calculate the molar concentration of KMnO4 solution. <i>(2026)</i></li>
+<li>0.20 g of an organic compound gave 0.12 g of AgBr. By using Carius method, the % of bromine in the compound will be: 18 <i>(2022)</i></li>
+</ul></div>
+<h3 id="haloalkanes-haloarenes">Haloalkanes &amp; Haloarenes</h3>
+<p class="lede chlede">Principles of Organic Chemistry and Hydrocarbons &middot; about <b>0.4</b> questions per paper &middot; 2 in the base, 1 in the 2025&ndash;26 sample &middot; 4 concepts</p>
+<ol>
+<li><b>S<sub>N</sub>1 against S<sub>N</sub>2</b> &mdash; S<sub>N</sub>1 goes through a carbocation and racemises; S<sub>N</sub>2 is one step and inverts.</li>
+<li><b>Why haloarenes are unreactive</b> &mdash; The C&ndash;X bond has partial double-bond character from resonance with the ring, and the carbon is sp<sup>2</sup>.</li>
+<li><b>Elimination and Saytzeff's rule</b> &mdash; The more substituted alkene is the major product.</li>
+<li><b>Named reactions to recognise</b> &mdash; Wurtz doubles the chain, Grignard builds it, Sandmeyer swaps a diazonium for a halogen.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>In an SN 2 substitution reaction of the type: R − Br + Cl− −→ R − Cl + Br− Which one of the following has the highest relative rate? <i>(2024)</i></li>
+<li>Among the given halides, which one will give the same product in both SN 1 and SN 2 reactions? 16 <i>(2023)</i></li>
+<li>What is the major product when 1-bromopropane undergoes nucleophilic substitution with OH − ? <i>(2025)</i></li>
+</ul></div>
+<h3 id="amines-nitrogen-compounds">Amines &amp; Nitrogen Compounds</h3>
+<p class="lede chlede">Organic Compounds with Oxygen and Nitrogen &middot; about <b>0.2</b> questions per paper &middot; 1 in the base, 0 in the 2025&ndash;26 sample &middot; 4 concepts</p>
+<ol>
+<li><b>Basicity of amines</b> &mdash; In the gas phase 3&deg; &gt; 2&deg; &gt; 1&deg;; in water the order is scrambled by solvation.</li>
+<li><b>Aniline is a weak base</b> &mdash; The lone pair is delocalised into the ring, so it is far less available than in an alkylamine.</li>
+<li><b>Diazonium salts</b> &mdash; The single most useful handle in aromatic synthesis - almost any group can be put in its place.</li>
+<li><b>Distinguishing amines</b> &mdash; Carbylamine test (foul smell) is positive only for 1&deg;; Hinsberg's reagent separates all three.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>Which of the following factors affect the basic strength of amine? (i) Inductive effect (ii) Steric hinderance (iii) Solvation effect (iv) Solubility in organic solvents. <i>(2023)</i></li>
+</ul></div>
+<p class="foot">Built from src/weightage.py and the concept modules in src/. Rebuild with <code>python3 build_docs.py</code>.</p>
+</div></body></html>

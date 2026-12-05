@@ -1,0 +1,411 @@
+[
+ {
+  "name": "BITSAT-2022-Full-Paper-Solutions",
+  "year": 2022,
+  "date": null,
+  "shift": null,
+  "questions": 122,
+  "complete": true,
+  "also_in": [
+   "BITSAT-2022-Full-Paper-Questions",
+   "BITSAT-2022-Full-Paper-Solutions-v2"
+  ]
+ },
+ {
+  "name": "BITSAT-2023-Full-Paper-Solutions-v2",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "questions": 130,
+  "complete": true,
+  "also_in": [
+   "BITSAT-2023-Full-Paper-Solutions",
+   "BITSAT-2023-Shift-1-Full-Paper-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2023-May-21-Shift-1-Questions",
+  "year": 2023,
+  "date": "2023-05-21",
+  "shift": 1,
+  "questions": 12,
+  "complete": false,
+  "also_in": []
+ },
+ {
+  "name": "BITSAT-2023-May-22-Shift-1-Solutions",
+  "year": 2023,
+  "date": "2023-05-22",
+  "shift": 1,
+  "questions": 22,
+  "complete": false,
+  "also_in": []
+ },
+ {
+  "name": "BITSAT-2024-Full-Paper-Questions",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "questions": 288,
+  "complete": true,
+  "also_in": [
+   "BITSAT-2024-Full-Paper-Solutions",
+   "BITSAT-2024-Full-Paper-Solutions-v2"
+  ]
+ },
+ {
+  "name": "BITSAT-2024-May-22-Questions",
+  "year": 2024,
+  "date": "2024-05-22",
+  "shift": null,
+  "questions": 24,
+  "complete": false,
+  "also_in": []
+ },
+ {
+  "name": "BITSAT-2024-May-23-Questions",
+  "year": 2024,
+  "date": "2024-05-23",
+  "shift": null,
+  "questions": 2,
+  "complete": false,
+  "also_in": []
+ },
+ {
+  "name": "BITSAT-2025-May-26-Shift-1-Questions",
+  "year": 2025,
+  "date": "2025-05-26",
+  "shift": 1,
+  "questions": 15,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2025-May-26-Shift-1-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2025-May-26-Shift-2-Questions",
+  "year": 2025,
+  "date": "2025-05-26",
+  "shift": 2,
+  "questions": 12,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2025-May-26-Shift-2-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2025-May-27-Shift-2-Questions",
+  "year": 2025,
+  "date": "2025-05-27",
+  "shift": 2,
+  "questions": 15,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2025-May-27-Shift-2-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2025-May-28-Shift-1-Questions",
+  "year": 2025,
+  "date": "2025-05-28",
+  "shift": 1,
+  "questions": 19,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2025-May-28-Shift-1-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2025-May-28-Shift-2-Questions",
+  "year": 2025,
+  "date": "2025-05-28",
+  "shift": 2,
+  "questions": 23,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2025-May-28-Shift-2-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2025-May-29-Shift-1-Questions",
+  "year": 2025,
+  "date": "2025-05-29",
+  "shift": 1,
+  "questions": 22,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2025-May-29-Shift-1-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2025-May-29-Shift-2-Questions",
+  "year": 2025,
+  "date": "2025-05-29",
+  "shift": 2,
+  "questions": 15,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2025-May-29-Shift-2-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2025-May-30-Shift-1-Questions",
+  "year": 2025,
+  "date": "2025-05-30",
+  "shift": 1,
+  "questions": 14,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2025-May-30-Shift-1-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2025-May-30-Shift-2-Questions",
+  "year": 2025,
+  "date": "2025-05-30",
+  "shift": 2,
+  "questions": 16,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2025-May-30-Shift-2-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2025-Jun-22-Shift-1-Solutions",
+  "year": 2025,
+  "date": "2025-06-22",
+  "shift": 1,
+  "questions": 4,
+  "complete": false,
+  "also_in": []
+ },
+ {
+  "name": "BITSAT-2025-Jun-22-Shift-2-Questions",
+  "year": 2025,
+  "date": "2025-06-22",
+  "shift": 2,
+  "questions": 10,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2025-Jun-22-Shift-2-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2025-Jun-23-Shift-1-Questions",
+  "year": 2025,
+  "date": "2025-06-23",
+  "shift": 1,
+  "questions": 10,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2025-Jun-23-Shift-1-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2025-Jun-23-Shift-2-Questions",
+  "year": 2025,
+  "date": "2025-06-23",
+  "shift": 2,
+  "questions": 11,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2025-Jun-23-Shift-2-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2025-Jun-24-Shift-1-Questions",
+  "year": 2025,
+  "date": "2025-06-24",
+  "shift": 1,
+  "questions": 9,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2025-Jun-24-Shift-1-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2025-Jun-24-Shift-2-Questions",
+  "year": 2025,
+  "date": "2025-06-24",
+  "shift": 2,
+  "questions": 10,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2025-Jun-24-Shift-2-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2025-Jun-25-Shift-1-Questions",
+  "year": 2025,
+  "date": "2025-06-25",
+  "shift": 1,
+  "questions": 8,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2025-Jun-25-Shift-1-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2025-Jun-25-Shift-2-Questions",
+  "year": 2025,
+  "date": "2025-06-25",
+  "shift": 2,
+  "questions": 10,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2025-Jun-25-Shift-2-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2025-Jun-26-Shift-1-Solutions",
+  "year": 2025,
+  "date": "2025-06-26",
+  "shift": 1,
+  "questions": 12,
+  "complete": false,
+  "also_in": []
+ },
+ {
+  "name": "BITSAT-2025-Jun-26-Shift-2-Questions",
+  "year": 2025,
+  "date": "2025-06-26",
+  "shift": 2,
+  "questions": 14,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2025-Jun-26-Shift-2-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2026-Apr-15-Shift-1-Questions",
+  "year": 2026,
+  "date": "2026-04-15",
+  "shift": 1,
+  "questions": 22,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2026-Apr-15-Shift-1-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2026-Apr-15-Shift-2-Questions",
+  "year": 2026,
+  "date": "2026-04-15",
+  "shift": 2,
+  "questions": 14,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2026-Apr-15-Shift-2-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2026-Apr-16-Shift-1-Questions",
+  "year": 2026,
+  "date": "2026-04-16",
+  "shift": 1,
+  "questions": 19,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2026-Apr-16-Shift-1-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2026-Apr-16-Shift-2-Questions",
+  "year": 2026,
+  "date": "2026-04-16",
+  "shift": 2,
+  "questions": 14,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2026-Apr-16-Shift-2-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2026-Apr-19-Shift-1-Questions",
+  "year": 2026,
+  "date": "2026-04-19",
+  "shift": 1,
+  "questions": 10,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2026-Apr-19-Shift-1-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2026-Apr-19-Shift-2-Questions",
+  "year": 2026,
+  "date": "2026-04-19",
+  "shift": 2,
+  "questions": 9,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2026-Apr-19-Shift-2-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2026-May-25-Shift-1-Solutions",
+  "year": 2026,
+  "date": "2026-05-25",
+  "shift": 1,
+  "questions": 11,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2026-May-25-Shift-1-Questions"
+  ]
+ },
+ {
+  "name": "BITSAT-2026-May-25-Shift-2-Questions",
+  "year": 2026,
+  "date": "2026-05-25",
+  "shift": 2,
+  "questions": 11,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2026-May-25-Shift-2-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2026-May-26-Shift-1-Questions",
+  "year": 2026,
+  "date": "2026-05-26",
+  "shift": 1,
+  "questions": 10,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2026-May-26-Shift-1-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2026-May-26-Shift-2-Questions",
+  "year": 2026,
+  "date": "2026-05-26",
+  "shift": 2,
+  "questions": 12,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2026-May-26-Shift-2-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2026-May-27-Shift-1-Questions",
+  "year": 2026,
+  "date": "2026-05-27",
+  "shift": 1,
+  "questions": 11,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2026-May-27-Shift-1-Solutions"
+  ]
+ },
+ {
+  "name": "BITSAT-2026-May-27-Shift-2-Questions",
+  "year": 2026,
+  "date": "2026-05-27",
+  "shift": 2,
+  "questions": 16,
+  "complete": false,
+  "also_in": [
+   "BITSAT-2026-May-27-Shift-2-Solutions"
+  ]
+ }
+]

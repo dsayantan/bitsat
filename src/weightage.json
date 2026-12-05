@@ -1,0 +1,1671 @@
+{
+ "Physics": {
+  "rows": [
+   {
+    "unit": "Electromagnetic Induction",
+    "chapter": "EMI, AC & EM Waves",
+    "base": 14,
+    "share": 0.09271523178807947,
+    "expected": 2.781456953642384,
+    "recent": 2
+   },
+   {
+    "unit": "Heat and Thermodynamics",
+    "chapter": "Thermodynamics & Kinetic Theory",
+    "base": 13,
+    "share": 0.08609271523178808,
+    "expected": 2.5827814569536423,
+    "recent": 13
+   },
+   {
+    "unit": "Electrostatics",
+    "chapter": "Electrostatics & Capacitors",
+    "base": 11,
+    "share": 0.0728476821192053,
+    "expected": 2.185430463576159,
+    "recent": 13
+   },
+   {
+    "unit": "Magnetic Effect of Current",
+    "chapter": "Magnetic Effect of Current & Magnetism",
+    "base": 10,
+    "share": 0.06622516556291391,
+    "expected": 1.9867549668874174,
+    "recent": 6
+   },
+   {
+    "unit": "Modern Physics",
+    "chapter": "Atoms & Nuclei",
+    "base": 10,
+    "share": 0.06622516556291391,
+    "expected": 1.9867549668874174,
+    "recent": 5
+   },
+   {
+    "unit": "Mechanics of Solids and Fluids",
+    "chapter": "Mechanical Properties of Solids & Fluids",
+    "base": 9,
+    "share": 0.059602649006622516,
+    "expected": 1.7880794701986755,
+    "recent": 8
+   },
+   {
+    "unit": "Electronic Devices",
+    "chapter": "Semiconductors & Logic Gates",
+    "base": 9,
+    "share": 0.059602649006622516,
+    "expected": 1.7880794701986755,
+    "recent": 1
+   },
+   {
+    "unit": "Optics",
+    "chapter": "Wave Optics",
+    "base": 8,
+    "share": 0.052980132450331126,
+    "expected": 1.5894039735099337,
+    "recent": 1
+   },
+   {
+    "unit": "Kinematics",
+    "chapter": "Kinematics",
+    "base": 7,
+    "share": 0.046357615894039736,
+    "expected": 1.390728476821192,
+    "recent": 14
+   },
+   {
+    "unit": "Current Electricity",
+    "chapter": "Current Electricity",
+    "base": 7,
+    "share": 0.046357615894039736,
+    "expected": 1.390728476821192,
+    "recent": 11
+   },
+   {
+    "unit": "Optics",
+    "chapter": "Ray Optics & Optical Instruments",
+    "base": 7,
+    "share": 0.046357615894039736,
+    "expected": 1.390728476821192,
+    "recent": 9
+   },
+   {
+    "unit": "Rotational Motion",
+    "chapter": "Rotational Motion",
+    "base": 7,
+    "share": 0.046357615894039736,
+    "expected": 1.390728476821192,
+    "recent": 3
+   },
+   {
+    "unit": "Waves",
+    "chapter": "Waves & Sound",
+    "base": 7,
+    "share": 0.046357615894039736,
+    "expected": 1.390728476821192,
+    "recent": 1
+   },
+   {
+    "unit": "Modern Physics",
+    "chapter": "Dual Nature & Photoelectric Effect",
+    "base": 6,
+    "share": 0.039735099337748346,
+    "expected": 1.1920529801324504,
+    "recent": 9
+   },
+   {
+    "unit": "Gravitation",
+    "chapter": "Gravitation",
+    "base": 6,
+    "share": 0.039735099337748346,
+    "expected": 1.1920529801324504,
+    "recent": 8
+   },
+   {
+    "unit": "Oscillations",
+    "chapter": "Oscillations & SHM",
+    "base": 6,
+    "share": 0.039735099337748346,
+    "expected": 1.1920529801324504,
+    "recent": 5
+   },
+   {
+    "unit": "Impulse and Momentum",
+    "chapter": "Impulse, Momentum & Collisions",
+    "base": 5,
+    "share": 0.033112582781456956,
+    "expected": 0.9933774834437087,
+    "recent": 3
+   },
+   {
+    "unit": "Work and Energy",
+    "chapter": "Work, Energy and Power",
+    "base": 4,
+    "share": 0.026490066225165563,
+    "expected": 0.7947019867549668,
+    "recent": 7
+   },
+   {
+    "unit": "Newton's Laws of Motion",
+    "chapter": "Laws of Motion & Friction",
+    "base": 3,
+    "share": 0.019867549668874173,
+    "expected": 0.5960264900662252,
+    "recent": 11
+   },
+   {
+    "unit": "Units & Measurement",
+    "chapter": "Units, Dimensions & Errors",
+    "base": 2,
+    "share": 0.013245033112582781,
+    "expected": 0.3973509933774834,
+    "recent": 2
+   }
+  ],
+  "base_total": 151,
+  "recent_total": 132,
+  "size": 30,
+  "units": [
+   {
+    "unit": "Modern Physics",
+    "base": 16,
+    "expected": 3.178807947019868,
+    "recent": 14,
+    "chapters": [
+     {
+      "unit": "Modern Physics",
+      "chapter": "Atoms & Nuclei",
+      "base": 10,
+      "share": 0.06622516556291391,
+      "expected": 1.9867549668874174,
+      "recent": 5
+     },
+     {
+      "unit": "Modern Physics",
+      "chapter": "Dual Nature & Photoelectric Effect",
+      "base": 6,
+      "share": 0.039735099337748346,
+      "expected": 1.1920529801324504,
+      "recent": 9
+     }
+    ]
+   },
+   {
+    "unit": "Optics",
+    "base": 15,
+    "expected": 2.9801324503311255,
+    "recent": 10,
+    "chapters": [
+     {
+      "unit": "Optics",
+      "chapter": "Wave Optics",
+      "base": 8,
+      "share": 0.052980132450331126,
+      "expected": 1.5894039735099337,
+      "recent": 1
+     },
+     {
+      "unit": "Optics",
+      "chapter": "Ray Optics & Optical Instruments",
+      "base": 7,
+      "share": 0.046357615894039736,
+      "expected": 1.390728476821192,
+      "recent": 9
+     }
+    ]
+   },
+   {
+    "unit": "Electromagnetic Induction",
+    "base": 14,
+    "expected": 2.781456953642384,
+    "recent": 2,
+    "chapters": [
+     {
+      "unit": "Electromagnetic Induction",
+      "chapter": "EMI, AC & EM Waves",
+      "base": 14,
+      "share": 0.09271523178807947,
+      "expected": 2.781456953642384,
+      "recent": 2
+     }
+    ]
+   },
+   {
+    "unit": "Heat and Thermodynamics",
+    "base": 13,
+    "expected": 2.5827814569536423,
+    "recent": 13,
+    "chapters": [
+     {
+      "unit": "Heat and Thermodynamics",
+      "chapter": "Thermodynamics & Kinetic Theory",
+      "base": 13,
+      "share": 0.08609271523178808,
+      "expected": 2.5827814569536423,
+      "recent": 13
+     }
+    ]
+   },
+   {
+    "unit": "Electrostatics",
+    "base": 11,
+    "expected": 2.185430463576159,
+    "recent": 13,
+    "chapters": [
+     {
+      "unit": "Electrostatics",
+      "chapter": "Electrostatics & Capacitors",
+      "base": 11,
+      "share": 0.0728476821192053,
+      "expected": 2.185430463576159,
+      "recent": 13
+     }
+    ]
+   },
+   {
+    "unit": "Magnetic Effect of Current",
+    "base": 10,
+    "expected": 1.9867549668874174,
+    "recent": 6,
+    "chapters": [
+     {
+      "unit": "Magnetic Effect of Current",
+      "chapter": "Magnetic Effect of Current & Magnetism",
+      "base": 10,
+      "share": 0.06622516556291391,
+      "expected": 1.9867549668874174,
+      "recent": 6
+     }
+    ]
+   },
+   {
+    "unit": "Mechanics of Solids and Fluids",
+    "base": 9,
+    "expected": 1.7880794701986755,
+    "recent": 8,
+    "chapters": [
+     {
+      "unit": "Mechanics of Solids and Fluids",
+      "chapter": "Mechanical Properties of Solids & Fluids",
+      "base": 9,
+      "share": 0.059602649006622516,
+      "expected": 1.7880794701986755,
+      "recent": 8
+     }
+    ]
+   },
+   {
+    "unit": "Electronic Devices",
+    "base": 9,
+    "expected": 1.7880794701986755,
+    "recent": 1,
+    "chapters": [
+     {
+      "unit": "Electronic Devices",
+      "chapter": "Semiconductors & Logic Gates",
+      "base": 9,
+      "share": 0.059602649006622516,
+      "expected": 1.7880794701986755,
+      "recent": 1
+     }
+    ]
+   },
+   {
+    "unit": "Kinematics",
+    "base": 7,
+    "expected": 1.390728476821192,
+    "recent": 14,
+    "chapters": [
+     {
+      "unit": "Kinematics",
+      "chapter": "Kinematics",
+      "base": 7,
+      "share": 0.046357615894039736,
+      "expected": 1.390728476821192,
+      "recent": 14
+     }
+    ]
+   },
+   {
+    "unit": "Current Electricity",
+    "base": 7,
+    "expected": 1.390728476821192,
+    "recent": 11,
+    "chapters": [
+     {
+      "unit": "Current Electricity",
+      "chapter": "Current Electricity",
+      "base": 7,
+      "share": 0.046357615894039736,
+      "expected": 1.390728476821192,
+      "recent": 11
+     }
+    ]
+   },
+   {
+    "unit": "Rotational Motion",
+    "base": 7,
+    "expected": 1.390728476821192,
+    "recent": 3,
+    "chapters": [
+     {
+      "unit": "Rotational Motion",
+      "chapter": "Rotational Motion",
+      "base": 7,
+      "share": 0.046357615894039736,
+      "expected": 1.390728476821192,
+      "recent": 3
+     }
+    ]
+   },
+   {
+    "unit": "Waves",
+    "base": 7,
+    "expected": 1.390728476821192,
+    "recent": 1,
+    "chapters": [
+     {
+      "unit": "Waves",
+      "chapter": "Waves & Sound",
+      "base": 7,
+      "share": 0.046357615894039736,
+      "expected": 1.390728476821192,
+      "recent": 1
+     }
+    ]
+   },
+   {
+    "unit": "Gravitation",
+    "base": 6,
+    "expected": 1.1920529801324504,
+    "recent": 8,
+    "chapters": [
+     {
+      "unit": "Gravitation",
+      "chapter": "Gravitation",
+      "base": 6,
+      "share": 0.039735099337748346,
+      "expected": 1.1920529801324504,
+      "recent": 8
+     }
+    ]
+   },
+   {
+    "unit": "Oscillations",
+    "base": 6,
+    "expected": 1.1920529801324504,
+    "recent": 5,
+    "chapters": [
+     {
+      "unit": "Oscillations",
+      "chapter": "Oscillations & SHM",
+      "base": 6,
+      "share": 0.039735099337748346,
+      "expected": 1.1920529801324504,
+      "recent": 5
+     }
+    ]
+   },
+   {
+    "unit": "Impulse and Momentum",
+    "base": 5,
+    "expected": 0.9933774834437087,
+    "recent": 3,
+    "chapters": [
+     {
+      "unit": "Impulse and Momentum",
+      "chapter": "Impulse, Momentum & Collisions",
+      "base": 5,
+      "share": 0.033112582781456956,
+      "expected": 0.9933774834437087,
+      "recent": 3
+     }
+    ]
+   },
+   {
+    "unit": "Work and Energy",
+    "base": 4,
+    "expected": 0.7947019867549668,
+    "recent": 7,
+    "chapters": [
+     {
+      "unit": "Work and Energy",
+      "chapter": "Work, Energy and Power",
+      "base": 4,
+      "share": 0.026490066225165563,
+      "expected": 0.7947019867549668,
+      "recent": 7
+     }
+    ]
+   },
+   {
+    "unit": "Newton's Laws of Motion",
+    "base": 3,
+    "expected": 0.5960264900662252,
+    "recent": 11,
+    "chapters": [
+     {
+      "unit": "Newton's Laws of Motion",
+      "chapter": "Laws of Motion & Friction",
+      "base": 3,
+      "share": 0.019867549668874173,
+      "expected": 0.5960264900662252,
+      "recent": 11
+     }
+    ]
+   },
+   {
+    "unit": "Units & Measurement",
+    "base": 2,
+    "expected": 0.3973509933774834,
+    "recent": 2,
+    "chapters": [
+     {
+      "unit": "Units & Measurement",
+      "chapter": "Units, Dimensions & Errors",
+      "base": 2,
+      "share": 0.013245033112582781,
+      "expected": 0.3973509933774834,
+      "recent": 2
+     }
+    ]
+   }
+  ]
+ },
+ "Chemistry": {
+  "rows": [
+   {
+    "unit": "Atomic Structure",
+    "chapter": "Atomic Structure & Chemical Bonding",
+    "base": 23,
+    "share": 0.1619718309859155,
+    "expected": 4.859154929577465,
+    "recent": 21
+   },
+   {
+    "unit": "p-, d- and f-block Elements",
+    "chapter": "p-, d- and f-block Elements",
+    "base": 19,
+    "share": 0.13380281690140844,
+    "expected": 4.014084507042253,
+    "recent": 12
+   },
+   {
+    "unit": "Physical and Chemical Equilibria",
+    "chapter": "Equilibrium, Ionic Equilibrium & Solutions",
+    "base": 15,
+    "share": 0.1056338028169014,
+    "expected": 3.169014084507042,
+    "recent": 21
+   },
+   {
+    "unit": "Organic Compounds with Oxygen and Nitrogen",
+    "chapter": "Biomolecules & Polymers",
+    "base": 13,
+    "share": 0.09154929577464789,
+    "expected": 2.7464788732394365,
+    "recent": 3
+   },
+   {
+    "unit": "Principles of Organic Chemistry and Hydrocarbons",
+    "chapter": "GOC, Hydrocarbons & Aromaticity",
+    "base": 8,
+    "share": 0.056338028169014086,
+    "expected": 1.6901408450704225,
+    "recent": 11
+   },
+   {
+    "unit": "Hydrogen and s-block Elements",
+    "chapter": "Hydrogen & s-block Elements",
+    "base": 8,
+    "share": 0.056338028169014086,
+    "expected": 1.6901408450704225,
+    "recent": 9
+   },
+   {
+    "unit": "States of Matter",
+    "chapter": "States of Matter & Solid State",
+    "base": 8,
+    "share": 0.056338028169014086,
+    "expected": 1.6901408450704225,
+    "recent": 4
+   },
+   {
+    "unit": "Thermodynamics",
+    "chapter": "Chemical Thermodynamics",
+    "base": 7,
+    "share": 0.04929577464788732,
+    "expected": 1.4788732394366195,
+    "recent": 3
+   },
+   {
+    "unit": "Chemical Kinetics",
+    "chapter": "Chemical Kinetics",
+    "base": 6,
+    "share": 0.04225352112676056,
+    "expected": 1.267605633802817,
+    "recent": 12
+   },
+   {
+    "unit": "Electrochemistry",
+    "chapter": "Electrochemistry",
+    "base": 6,
+    "share": 0.04225352112676056,
+    "expected": 1.267605633802817,
+    "recent": 5
+   },
+   {
+    "unit": "Biological, Industrial and Environmental Chemistry",
+    "chapter": "Everyday, Industrial & Environmental Chemistry",
+    "base": 6,
+    "share": 0.04225352112676056,
+    "expected": 1.267605633802817,
+    "recent": 0
+   },
+   {
+    "unit": "Organic Compounds with Oxygen and Nitrogen",
+    "chapter": "Alcohols, Phenols & Ethers",
+    "base": 4,
+    "share": 0.028169014084507043,
+    "expected": 0.8450704225352113,
+    "recent": 3
+   },
+   {
+    "unit": "Surface Chemistry",
+    "chapter": "Surface Chemistry & Colloids",
+    "base": 4,
+    "share": 0.028169014084507043,
+    "expected": 0.8450704225352113,
+    "recent": 1
+   },
+   {
+    "unit": "Organic Compounds with Oxygen and Nitrogen",
+    "chapter": "Aldehydes, Ketones & Carboxylic Acids",
+    "base": 3,
+    "share": 0.02112676056338028,
+    "expected": 0.6338028169014085,
+    "recent": 4
+   },
+   {
+    "unit": "Stereochemistry",
+    "chapter": "Stereochemistry & Isomerism",
+    "base": 3,
+    "share": 0.02112676056338028,
+    "expected": 0.6338028169014085,
+    "recent": 2
+   },
+   {
+    "unit": "States of Matter",
+    "chapter": "Mole Concept & Stoichiometry",
+    "base": 2,
+    "share": 0.014084507042253521,
+    "expected": 0.4225352112676056,
+    "recent": 10
+   },
+   {
+    "unit": "Periodicity",
+    "chapter": "Periodic Table & Periodicity",
+    "base": 2,
+    "share": 0.014084507042253521,
+    "expected": 0.4225352112676056,
+    "recent": 7
+   },
+   {
+    "unit": "Theoretical Principles of Experimental Chemistry",
+    "chapter": "Practical & Analytical Chemistry",
+    "base": 2,
+    "share": 0.014084507042253521,
+    "expected": 0.4225352112676056,
+    "recent": 2
+   },
+   {
+    "unit": "Principles of Organic Chemistry and Hydrocarbons",
+    "chapter": "Haloalkanes & Haloarenes",
+    "base": 2,
+    "share": 0.014084507042253521,
+    "expected": 0.4225352112676056,
+    "recent": 1
+   },
+   {
+    "unit": "Organic Compounds with Oxygen and Nitrogen",
+    "chapter": "Amines & Nitrogen Compounds",
+    "base": 1,
+    "share": 0.007042253521126761,
+    "expected": 0.2112676056338028,
+    "recent": 0
+   }
+  ],
+  "base_total": 142,
+  "recent_total": 131,
+  "size": 30,
+  "units": [
+   {
+    "unit": "Atomic Structure",
+    "base": 23,
+    "expected": 4.859154929577465,
+    "recent": 21,
+    "chapters": [
+     {
+      "unit": "Atomic Structure",
+      "chapter": "Atomic Structure & Chemical Bonding",
+      "base": 23,
+      "share": 0.1619718309859155,
+      "expected": 4.859154929577465,
+      "recent": 21
+     }
+    ]
+   },
+   {
+    "unit": "Organic Compounds with Oxygen and Nitrogen",
+    "base": 21,
+    "expected": 4.436619718309859,
+    "recent": 10,
+    "chapters": [
+     {
+      "unit": "Organic Compounds with Oxygen and Nitrogen",
+      "chapter": "Biomolecules & Polymers",
+      "base": 13,
+      "share": 0.09154929577464789,
+      "expected": 2.7464788732394365,
+      "recent": 3
+     },
+     {
+      "unit": "Organic Compounds with Oxygen and Nitrogen",
+      "chapter": "Alcohols, Phenols & Ethers",
+      "base": 4,
+      "share": 0.028169014084507043,
+      "expected": 0.8450704225352113,
+      "recent": 3
+     },
+     {
+      "unit": "Organic Compounds with Oxygen and Nitrogen",
+      "chapter": "Aldehydes, Ketones & Carboxylic Acids",
+      "base": 3,
+      "share": 0.02112676056338028,
+      "expected": 0.6338028169014085,
+      "recent": 4
+     },
+     {
+      "unit": "Organic Compounds with Oxygen and Nitrogen",
+      "chapter": "Amines & Nitrogen Compounds",
+      "base": 1,
+      "share": 0.007042253521126761,
+      "expected": 0.2112676056338028,
+      "recent": 0
+     }
+    ]
+   },
+   {
+    "unit": "p-, d- and f-block Elements",
+    "base": 19,
+    "expected": 4.014084507042253,
+    "recent": 12,
+    "chapters": [
+     {
+      "unit": "p-, d- and f-block Elements",
+      "chapter": "p-, d- and f-block Elements",
+      "base": 19,
+      "share": 0.13380281690140844,
+      "expected": 4.014084507042253,
+      "recent": 12
+     }
+    ]
+   },
+   {
+    "unit": "Physical and Chemical Equilibria",
+    "base": 15,
+    "expected": 3.169014084507042,
+    "recent": 21,
+    "chapters": [
+     {
+      "unit": "Physical and Chemical Equilibria",
+      "chapter": "Equilibrium, Ionic Equilibrium & Solutions",
+      "base": 15,
+      "share": 0.1056338028169014,
+      "expected": 3.169014084507042,
+      "recent": 21
+     }
+    ]
+   },
+   {
+    "unit": "Principles of Organic Chemistry and Hydrocarbons",
+    "base": 10,
+    "expected": 2.112676056338028,
+    "recent": 12,
+    "chapters": [
+     {
+      "unit": "Principles of Organic Chemistry and Hydrocarbons",
+      "chapter": "GOC, Hydrocarbons & Aromaticity",
+      "base": 8,
+      "share": 0.056338028169014086,
+      "expected": 1.6901408450704225,
+      "recent": 11
+     },
+     {
+      "unit": "Principles of Organic Chemistry and Hydrocarbons",
+      "chapter": "Haloalkanes & Haloarenes",
+      "base": 2,
+      "share": 0.014084507042253521,
+      "expected": 0.4225352112676056,
+      "recent": 1
+     }
+    ]
+   },
+   {
+    "unit": "States of Matter",
+    "base": 10,
+    "expected": 2.112676056338028,
+    "recent": 14,
+    "chapters": [
+     {
+      "unit": "States of Matter",
+      "chapter": "States of Matter & Solid State",
+      "base": 8,
+      "share": 0.056338028169014086,
+      "expected": 1.6901408450704225,
+      "recent": 4
+     },
+     {
+      "unit": "States of Matter",
+      "chapter": "Mole Concept & Stoichiometry",
+      "base": 2,
+      "share": 0.014084507042253521,
+      "expected": 0.4225352112676056,
+      "recent": 10
+     }
+    ]
+   },
+   {
+    "unit": "Hydrogen and s-block Elements",
+    "base": 8,
+    "expected": 1.6901408450704225,
+    "recent": 9,
+    "chapters": [
+     {
+      "unit": "Hydrogen and s-block Elements",
+      "chapter": "Hydrogen & s-block Elements",
+      "base": 8,
+      "share": 0.056338028169014086,
+      "expected": 1.6901408450704225,
+      "recent": 9
+     }
+    ]
+   },
+   {
+    "unit": "Thermodynamics",
+    "base": 7,
+    "expected": 1.4788732394366195,
+    "recent": 3,
+    "chapters": [
+     {
+      "unit": "Thermodynamics",
+      "chapter": "Chemical Thermodynamics",
+      "base": 7,
+      "share": 0.04929577464788732,
+      "expected": 1.4788732394366195,
+      "recent": 3
+     }
+    ]
+   },
+   {
+    "unit": "Chemical Kinetics",
+    "base": 6,
+    "expected": 1.267605633802817,
+    "recent": 12,
+    "chapters": [
+     {
+      "unit": "Chemical Kinetics",
+      "chapter": "Chemical Kinetics",
+      "base": 6,
+      "share": 0.04225352112676056,
+      "expected": 1.267605633802817,
+      "recent": 12
+     }
+    ]
+   },
+   {
+    "unit": "Electrochemistry",
+    "base": 6,
+    "expected": 1.267605633802817,
+    "recent": 5,
+    "chapters": [
+     {
+      "unit": "Electrochemistry",
+      "chapter": "Electrochemistry",
+      "base": 6,
+      "share": 0.04225352112676056,
+      "expected": 1.267605633802817,
+      "recent": 5
+     }
+    ]
+   },
+   {
+    "unit": "Biological, Industrial and Environmental Chemistry",
+    "base": 6,
+    "expected": 1.267605633802817,
+    "recent": 0,
+    "chapters": [
+     {
+      "unit": "Biological, Industrial and Environmental Chemistry",
+      "chapter": "Everyday, Industrial & Environmental Chemistry",
+      "base": 6,
+      "share": 0.04225352112676056,
+      "expected": 1.267605633802817,
+      "recent": 0
+     }
+    ]
+   },
+   {
+    "unit": "Surface Chemistry",
+    "base": 4,
+    "expected": 0.8450704225352113,
+    "recent": 1,
+    "chapters": [
+     {
+      "unit": "Surface Chemistry",
+      "chapter": "Surface Chemistry & Colloids",
+      "base": 4,
+      "share": 0.028169014084507043,
+      "expected": 0.8450704225352113,
+      "recent": 1
+     }
+    ]
+   },
+   {
+    "unit": "Stereochemistry",
+    "base": 3,
+    "expected": 0.6338028169014085,
+    "recent": 2,
+    "chapters": [
+     {
+      "unit": "Stereochemistry",
+      "chapter": "Stereochemistry & Isomerism",
+      "base": 3,
+      "share": 0.02112676056338028,
+      "expected": 0.6338028169014085,
+      "recent": 2
+     }
+    ]
+   },
+   {
+    "unit": "Periodicity",
+    "base": 2,
+    "expected": 0.4225352112676056,
+    "recent": 7,
+    "chapters": [
+     {
+      "unit": "Periodicity",
+      "chapter": "Periodic Table & Periodicity",
+      "base": 2,
+      "share": 0.014084507042253521,
+      "expected": 0.4225352112676056,
+      "recent": 7
+     }
+    ]
+   },
+   {
+    "unit": "Theoretical Principles of Experimental Chemistry",
+    "base": 2,
+    "expected": 0.4225352112676056,
+    "recent": 2,
+    "chapters": [
+     {
+      "unit": "Theoretical Principles of Experimental Chemistry",
+      "chapter": "Practical & Analytical Chemistry",
+      "base": 2,
+      "share": 0.014084507042253521,
+      "expected": 0.4225352112676056,
+      "recent": 2
+     }
+    ]
+   }
+  ]
+ },
+ "Mathematics": {
+  "rows": [
+   {
+    "unit": "Trigonometry",
+    "chapter": "Trigonometric Functions, Identities & Equations",
+    "base": 17,
+    "share": 0.09090909090909091,
+    "expected": 3.6363636363636367,
+    "recent": 19
+   },
+   {
+    "unit": "Algebra",
+    "chapter": "Permutations, Combinations & Binomial Theorem",
+    "base": 16,
+    "share": 0.0855614973262032,
+    "expected": 3.4224598930481283,
+    "recent": 14
+   },
+   {
+    "unit": "Algebra",
+    "chapter": "Sets, Relations & Functions",
+    "base": 15,
+    "share": 0.08021390374331551,
+    "expected": 3.2085561497326203,
+    "recent": 8
+   },
+   {
+    "unit": "Probability",
+    "chapter": "Probability",
+    "base": 11,
+    "share": 0.058823529411764705,
+    "expected": 2.3529411764705883,
+    "recent": 14
+   },
+   {
+    "unit": "Algebra",
+    "chapter": "Matrices & Determinants",
+    "base": 11,
+    "share": 0.058823529411764705,
+    "expected": 2.3529411764705883,
+    "recent": 13
+   },
+   {
+    "unit": "Algebra",
+    "chapter": "Complex Numbers",
+    "base": 10,
+    "share": 0.053475935828877004,
+    "expected": 2.1390374331550803,
+    "recent": 5
+   },
+   {
+    "unit": "Differential Calculus",
+    "chapter": "Applications of Derivatives",
+    "base": 9,
+    "share": 0.0481283422459893,
+    "expected": 1.9251336898395721,
+    "recent": 2
+   },
+   {
+    "unit": "Integral Calculus",
+    "chapter": "Indefinite Integration",
+    "base": 8,
+    "share": 0.0427807486631016,
+    "expected": 1.7112299465240641,
+    "recent": 10
+   },
+   {
+    "unit": "Algebra",
+    "chapter": "Sequences & Series",
+    "base": 7,
+    "share": 0.0374331550802139,
+    "expected": 1.497326203208556,
+    "recent": 16
+   },
+   {
+    "unit": "Two-dimensional Coordinate Geometry",
+    "chapter": "Straight Lines & Coordinate Basics",
+    "base": 7,
+    "share": 0.0374331550802139,
+    "expected": 1.497326203208556,
+    "recent": 9
+   },
+   {
+    "unit": "Two-dimensional Coordinate Geometry",
+    "chapter": "Conic Sections",
+    "base": 7,
+    "share": 0.0374331550802139,
+    "expected": 1.497326203208556,
+    "recent": 6
+   },
+   {
+    "unit": "Differential Calculus",
+    "chapter": "Limits, Continuity & Differentiability",
+    "base": 7,
+    "share": 0.0374331550802139,
+    "expected": 1.497326203208556,
+    "recent": 2
+   },
+   {
+    "unit": "Ordinary Differential Equations",
+    "chapter": "Differential Equations",
+    "base": 6,
+    "share": 0.03208556149732621,
+    "expected": 1.2834224598930484,
+    "recent": 7
+   },
+   {
+    "unit": "Three-dimensional Coordinate Geometry",
+    "chapter": "3-D Geometry",
+    "base": 6,
+    "share": 0.03208556149732621,
+    "expected": 1.2834224598930484,
+    "recent": 4
+   },
+   {
+    "unit": "Two-dimensional Coordinate Geometry",
+    "chapter": "Circles",
+    "base": 6,
+    "share": 0.03208556149732621,
+    "expected": 1.2834224598930484,
+    "recent": 4
+   },
+   {
+    "unit": "Trigonometry",
+    "chapter": "Inverse Trigonometric Functions",
+    "base": 6,
+    "share": 0.03208556149732621,
+    "expected": 1.2834224598930484,
+    "recent": 4
+   },
+   {
+    "unit": "Integral Calculus",
+    "chapter": "Area under Curves",
+    "base": 6,
+    "share": 0.03208556149732621,
+    "expected": 1.2834224598930484,
+    "recent": 1
+   },
+   {
+    "unit": "Mathematical Modelling",
+    "chapter": "Mathematical Logic & Modelling",
+    "base": 6,
+    "share": 0.03208556149732621,
+    "expected": 1.2834224598930484,
+    "recent": 0
+   },
+   {
+    "unit": "Algebra",
+    "chapter": "Quadratic Equations & Theory of Equations",
+    "base": 5,
+    "share": 0.026737967914438502,
+    "expected": 1.0695187165775402,
+    "recent": 9
+   },
+   {
+    "unit": "Statistics",
+    "chapter": "Statistics",
+    "base": 5,
+    "share": 0.026737967914438502,
+    "expected": 1.0695187165775402,
+    "recent": 2
+   },
+   {
+    "unit": "Vectors",
+    "chapter": "Vectors",
+    "base": 4,
+    "share": 0.0213903743315508,
+    "expected": 0.8556149732620321,
+    "recent": 12
+   },
+   {
+    "unit": "Differential Calculus",
+    "chapter": "Differentiation",
+    "base": 4,
+    "share": 0.0213903743315508,
+    "expected": 0.8556149732620321,
+    "recent": 5
+   },
+   {
+    "unit": "Integral Calculus",
+    "chapter": "Definite Integrals & Properties",
+    "base": 3,
+    "share": 0.016042780748663103,
+    "expected": 0.6417112299465242,
+    "recent": 12
+   },
+   {
+    "unit": "Algebra",
+    "chapter": "Logarithms, Inequalities & Number Theory",
+    "base": 3,
+    "share": 0.016042780748663103,
+    "expected": 0.6417112299465242,
+    "recent": 4
+   },
+   {
+    "unit": "Linear Programming",
+    "chapter": "Linear Programming",
+    "base": 2,
+    "share": 0.0106951871657754,
+    "expected": 0.42780748663101603,
+    "recent": 4
+   }
+  ],
+  "base_total": 187,
+  "recent_total": 186,
+  "size": 40,
+  "units": [
+   {
+    "unit": "Algebra",
+    "base": 67,
+    "expected": 14.33155080213904,
+    "recent": 69,
+    "chapters": [
+     {
+      "unit": "Algebra",
+      "chapter": "Permutations, Combinations & Binomial Theorem",
+      "base": 16,
+      "share": 0.0855614973262032,
+      "expected": 3.4224598930481283,
+      "recent": 14
+     },
+     {
+      "unit": "Algebra",
+      "chapter": "Sets, Relations & Functions",
+      "base": 15,
+      "share": 0.08021390374331551,
+      "expected": 3.2085561497326203,
+      "recent": 8
+     },
+     {
+      "unit": "Algebra",
+      "chapter": "Matrices & Determinants",
+      "base": 11,
+      "share": 0.058823529411764705,
+      "expected": 2.3529411764705883,
+      "recent": 13
+     },
+     {
+      "unit": "Algebra",
+      "chapter": "Complex Numbers",
+      "base": 10,
+      "share": 0.053475935828877004,
+      "expected": 2.1390374331550803,
+      "recent": 5
+     },
+     {
+      "unit": "Algebra",
+      "chapter": "Sequences & Series",
+      "base": 7,
+      "share": 0.0374331550802139,
+      "expected": 1.497326203208556,
+      "recent": 16
+     },
+     {
+      "unit": "Algebra",
+      "chapter": "Quadratic Equations & Theory of Equations",
+      "base": 5,
+      "share": 0.026737967914438502,
+      "expected": 1.0695187165775402,
+      "recent": 9
+     },
+     {
+      "unit": "Algebra",
+      "chapter": "Logarithms, Inequalities & Number Theory",
+      "base": 3,
+      "share": 0.016042780748663103,
+      "expected": 0.6417112299465242,
+      "recent": 4
+     }
+    ]
+   },
+   {
+    "unit": "Trigonometry",
+    "base": 23,
+    "expected": 4.919786096256685,
+    "recent": 23,
+    "chapters": [
+     {
+      "unit": "Trigonometry",
+      "chapter": "Trigonometric Functions, Identities & Equations",
+      "base": 17,
+      "share": 0.09090909090909091,
+      "expected": 3.6363636363636367,
+      "recent": 19
+     },
+     {
+      "unit": "Trigonometry",
+      "chapter": "Inverse Trigonometric Functions",
+      "base": 6,
+      "share": 0.03208556149732621,
+      "expected": 1.2834224598930484,
+      "recent": 4
+     }
+    ]
+   },
+   {
+    "unit": "Differential Calculus",
+    "base": 20,
+    "expected": 4.27807486631016,
+    "recent": 9,
+    "chapters": [
+     {
+      "unit": "Differential Calculus",
+      "chapter": "Applications of Derivatives",
+      "base": 9,
+      "share": 0.0481283422459893,
+      "expected": 1.9251336898395721,
+      "recent": 2
+     },
+     {
+      "unit": "Differential Calculus",
+      "chapter": "Limits, Continuity & Differentiability",
+      "base": 7,
+      "share": 0.0374331550802139,
+      "expected": 1.497326203208556,
+      "recent": 2
+     },
+     {
+      "unit": "Differential Calculus",
+      "chapter": "Differentiation",
+      "base": 4,
+      "share": 0.0213903743315508,
+      "expected": 0.8556149732620321,
+      "recent": 5
+     }
+    ]
+   },
+   {
+    "unit": "Two-dimensional Coordinate Geometry",
+    "base": 20,
+    "expected": 4.27807486631016,
+    "recent": 19,
+    "chapters": [
+     {
+      "unit": "Two-dimensional Coordinate Geometry",
+      "chapter": "Straight Lines & Coordinate Basics",
+      "base": 7,
+      "share": 0.0374331550802139,
+      "expected": 1.497326203208556,
+      "recent": 9
+     },
+     {
+      "unit": "Two-dimensional Coordinate Geometry",
+      "chapter": "Conic Sections",
+      "base": 7,
+      "share": 0.0374331550802139,
+      "expected": 1.497326203208556,
+      "recent": 6
+     },
+     {
+      "unit": "Two-dimensional Coordinate Geometry",
+      "chapter": "Circles",
+      "base": 6,
+      "share": 0.03208556149732621,
+      "expected": 1.2834224598930484,
+      "recent": 4
+     }
+    ]
+   },
+   {
+    "unit": "Integral Calculus",
+    "base": 17,
+    "expected": 3.6363636363636367,
+    "recent": 23,
+    "chapters": [
+     {
+      "unit": "Integral Calculus",
+      "chapter": "Indefinite Integration",
+      "base": 8,
+      "share": 0.0427807486631016,
+      "expected": 1.7112299465240641,
+      "recent": 10
+     },
+     {
+      "unit": "Integral Calculus",
+      "chapter": "Area under Curves",
+      "base": 6,
+      "share": 0.03208556149732621,
+      "expected": 1.2834224598930484,
+      "recent": 1
+     },
+     {
+      "unit": "Integral Calculus",
+      "chapter": "Definite Integrals & Properties",
+      "base": 3,
+      "share": 0.016042780748663103,
+      "expected": 0.6417112299465242,
+      "recent": 12
+     }
+    ]
+   },
+   {
+    "unit": "Probability",
+    "base": 11,
+    "expected": 2.3529411764705883,
+    "recent": 14,
+    "chapters": [
+     {
+      "unit": "Probability",
+      "chapter": "Probability",
+      "base": 11,
+      "share": 0.058823529411764705,
+      "expected": 2.3529411764705883,
+      "recent": 14
+     }
+    ]
+   },
+   {
+    "unit": "Ordinary Differential Equations",
+    "base": 6,
+    "expected": 1.2834224598930484,
+    "recent": 7,
+    "chapters": [
+     {
+      "unit": "Ordinary Differential Equations",
+      "chapter": "Differential Equations",
+      "base": 6,
+      "share": 0.03208556149732621,
+      "expected": 1.2834224598930484,
+      "recent": 7
+     }
+    ]
+   },
+   {
+    "unit": "Three-dimensional Coordinate Geometry",
+    "base": 6,
+    "expected": 1.2834224598930484,
+    "recent": 4,
+    "chapters": [
+     {
+      "unit": "Three-dimensional Coordinate Geometry",
+      "chapter": "3-D Geometry",
+      "base": 6,
+      "share": 0.03208556149732621,
+      "expected": 1.2834224598930484,
+      "recent": 4
+     }
+    ]
+   },
+   {
+    "unit": "Mathematical Modelling",
+    "base": 6,
+    "expected": 1.2834224598930484,
+    "recent": 0,
+    "chapters": [
+     {
+      "unit": "Mathematical Modelling",
+      "chapter": "Mathematical Logic & Modelling",
+      "base": 6,
+      "share": 0.03208556149732621,
+      "expected": 1.2834224598930484,
+      "recent": 0
+     }
+    ]
+   },
+   {
+    "unit": "Statistics",
+    "base": 5,
+    "expected": 1.0695187165775402,
+    "recent": 2,
+    "chapters": [
+     {
+      "unit": "Statistics",
+      "chapter": "Statistics",
+      "base": 5,
+      "share": 0.026737967914438502,
+      "expected": 1.0695187165775402,
+      "recent": 2
+     }
+    ]
+   },
+   {
+    "unit": "Vectors",
+    "base": 4,
+    "expected": 0.8556149732620321,
+    "recent": 12,
+    "chapters": [
+     {
+      "unit": "Vectors",
+      "chapter": "Vectors",
+      "base": 4,
+      "share": 0.0213903743315508,
+      "expected": 0.8556149732620321,
+      "recent": 12
+     }
+    ]
+   },
+   {
+    "unit": "Linear Programming",
+    "base": 2,
+    "expected": 0.42780748663101603,
+    "recent": 4,
+    "chapters": [
+     {
+      "unit": "Linear Programming",
+      "chapter": "Linear Programming",
+      "base": 2,
+      "share": 0.0106951871657754,
+      "expected": 0.42780748663101603,
+      "recent": 4
+     }
+    ]
+   }
+  ]
+ },
+ "English-Proficiency": {
+  "rows": [
+   {
+    "unit": "Vocabulary",
+    "chapter": "Synonyms, Antonyms & One-word Substitution",
+    "base": 13,
+    "share": 0.5909090909090909,
+    "expected": 5.909090909090909,
+    "recent": 11
+   },
+   {
+    "unit": "Grammar",
+    "chapter": "Grammar & Sentence Correction",
+    "base": 3,
+    "share": 0.13636363636363635,
+    "expected": 1.3636363636363635,
+    "recent": 7
+   },
+   {
+    "unit": "Reading Comprehension",
+    "chapter": "Reading Comprehension",
+    "base": 3,
+    "share": 0.13636363636363635,
+    "expected": 1.3636363636363635,
+    "recent": 6
+   },
+   {
+    "unit": "Composition",
+    "chapter": "Rearrangement & Sentence Improvement",
+    "base": 3,
+    "share": 0.13636363636363635,
+    "expected": 1.3636363636363635,
+    "recent": 3
+   },
+   {
+    "unit": "Vocabulary",
+    "chapter": "Idioms & Phrasal Verbs",
+    "base": 0,
+    "share": 0.0,
+    "expected": 0.0,
+    "recent": 2
+   }
+  ],
+  "base_total": 22,
+  "recent_total": 29,
+  "size": 10,
+  "units": [
+   {
+    "unit": "Vocabulary",
+    "base": 13,
+    "expected": 5.909090909090909,
+    "recent": 13,
+    "chapters": [
+     {
+      "unit": "Vocabulary",
+      "chapter": "Synonyms, Antonyms & One-word Substitution",
+      "base": 13,
+      "share": 0.5909090909090909,
+      "expected": 5.909090909090909,
+      "recent": 11
+     },
+     {
+      "unit": "Vocabulary",
+      "chapter": "Idioms & Phrasal Verbs",
+      "base": 0,
+      "share": 0.0,
+      "expected": 0.0,
+      "recent": 2
+     }
+    ]
+   },
+   {
+    "unit": "Grammar",
+    "base": 3,
+    "expected": 1.3636363636363635,
+    "recent": 7,
+    "chapters": [
+     {
+      "unit": "Grammar",
+      "chapter": "Grammar & Sentence Correction",
+      "base": 3,
+      "share": 0.13636363636363635,
+      "expected": 1.3636363636363635,
+      "recent": 7
+     }
+    ]
+   },
+   {
+    "unit": "Reading Comprehension",
+    "base": 3,
+    "expected": 1.3636363636363635,
+    "recent": 6,
+    "chapters": [
+     {
+      "unit": "Reading Comprehension",
+      "chapter": "Reading Comprehension",
+      "base": 3,
+      "share": 0.13636363636363635,
+      "expected": 1.3636363636363635,
+      "recent": 6
+     }
+    ]
+   },
+   {
+    "unit": "Composition",
+    "base": 3,
+    "expected": 1.3636363636363635,
+    "recent": 3,
+    "chapters": [
+     {
+      "unit": "Composition",
+      "chapter": "Rearrangement & Sentence Improvement",
+      "base": 3,
+      "share": 0.13636363636363635,
+      "expected": 1.3636363636363635,
+      "recent": 3
+     }
+    ]
+   }
+  ]
+ },
+ "Logical-Reasoning": {
+  "rows": [
+   {
+    "unit": "Nonverbal Reasoning",
+    "chapter": "Figure Series, Matrices & Pattern Perception",
+    "base": 10,
+    "share": 0.2857142857142857,
+    "expected": 5.7142857142857135,
+    "recent": 1
+   },
+   {
+    "unit": "Verbal Reasoning",
+    "chapter": "Series Completion & Alphabet Tests",
+    "base": 8,
+    "share": 0.22857142857142856,
+    "expected": 4.571428571428571,
+    "recent": 3
+   },
+   {
+    "unit": "Verbal Reasoning",
+    "chapter": "Analogy, Classification & Chart Logic",
+    "base": 8,
+    "share": 0.22857142857142856,
+    "expected": 4.571428571428571,
+    "recent": 2
+   },
+   {
+    "unit": "Verbal Reasoning",
+    "chapter": "Logical Deduction & Syllogism",
+    "base": 4,
+    "share": 0.11428571428571428,
+    "expected": 2.2857142857142856,
+    "recent": 2
+   },
+   {
+    "unit": "Verbal Reasoning",
+    "chapter": "Coding-Decoding & Blood Relations",
+    "base": 3,
+    "share": 0.08571428571428572,
+    "expected": 1.7142857142857144,
+    "recent": 5
+   },
+   {
+    "unit": "Verbal Reasoning",
+    "chapter": "Arrangements & Puzzles",
+    "base": 2,
+    "share": 0.05714285714285714,
+    "expected": 1.1428571428571428,
+    "recent": 0
+   }
+  ],
+  "base_total": 35,
+  "recent_total": 13,
+  "size": 20,
+  "units": [
+   {
+    "unit": "Verbal Reasoning",
+    "base": 25,
+    "expected": 14.285714285714285,
+    "recent": 12,
+    "chapters": [
+     {
+      "unit": "Verbal Reasoning",
+      "chapter": "Series Completion & Alphabet Tests",
+      "base": 8,
+      "share": 0.22857142857142856,
+      "expected": 4.571428571428571,
+      "recent": 3
+     },
+     {
+      "unit": "Verbal Reasoning",
+      "chapter": "Analogy, Classification & Chart Logic",
+      "base": 8,
+      "share": 0.22857142857142856,
+      "expected": 4.571428571428571,
+      "recent": 2
+     },
+     {
+      "unit": "Verbal Reasoning",
+      "chapter": "Logical Deduction & Syllogism",
+      "base": 4,
+      "share": 0.11428571428571428,
+      "expected": 2.2857142857142856,
+      "recent": 2
+     },
+     {
+      "unit": "Verbal Reasoning",
+      "chapter": "Coding-Decoding & Blood Relations",
+      "base": 3,
+      "share": 0.08571428571428572,
+      "expected": 1.7142857142857144,
+      "recent": 5
+     },
+     {
+      "unit": "Verbal Reasoning",
+      "chapter": "Arrangements & Puzzles",
+      "base": 2,
+      "share": 0.05714285714285714,
+      "expected": 1.1428571428571428,
+      "recent": 0
+     }
+    ]
+   },
+   {
+    "unit": "Nonverbal Reasoning",
+    "base": 10,
+    "expected": 5.7142857142857135,
+    "recent": 1,
+    "chapters": [
+     {
+      "unit": "Nonverbal Reasoning",
+      "chapter": "Figure Series, Matrices & Pattern Perception",
+      "base": 10,
+      "share": 0.2857142857142857,
+      "expected": 5.7142857142857135,
+      "recent": 1
+     }
+    ]
+   }
+  ]
+ }
+}

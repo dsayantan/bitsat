@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BITSAT Mathematics — Revision Booklet</title>
+<style>
+:root{
+  --ink:#1a1a1a; --dim:#5b6470; --rule:#d8dde4; --bg:#ffffff; --panel:#f6f8fa;
+  --accent:#1f5d8c; --accent2:#0e7c6b; --warn:#9a3a1e; --soft:#eef3f8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+.wrap{max-width:52rem;margin:0 auto;padding:2.4rem 1.2rem 5rem;}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 .3rem;letter-spacing:-.01em}
+h1 .sub{display:block;font-size:.95rem;font-weight:400;color:var(--dim);margin-top:.45rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0}
+h2{font-size:1.28rem;margin:2.6rem 0 .6rem;padding-bottom:.3rem;border-bottom:2px solid var(--accent);}
+h3{font-size:1.06rem;margin:1.8rem 0 .4rem;color:var(--accent);}
+h4{font-size:.98rem;margin:1.2rem 0 .3rem;}
+p{margin:.55rem 0}
+a{color:var(--accent)}
+.lede{color:var(--dim);font-size:.96rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.note{background:var(--panel);border-left:3px solid var(--accent);padding:.7rem .9rem;
+  margin:1rem 0;font-size:.92rem;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.note b{color:var(--accent)}
+.warnbox{background:#fdf4f0;border-left:3px solid var(--warn);}
+.warnbox b{color:var(--warn)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+th,td{border-bottom:1px solid var(--rule);padding:.42rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;font-size:.82rem;text-transform:uppercase;
+  letter-spacing:.03em;color:var(--dim);border-bottom:2px solid var(--rule)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.unit td{background:#fbfcfd;font-weight:600}
+tbody tr:hover{background:#fcfdff}
+.bar{display:inline-block;height:.62rem;background:var(--accent);border-radius:1px;
+  vertical-align:middle;min-width:1px}
+.bar.r{background:var(--accent2);opacity:.65}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;
+  font-family:system-ui,sans-serif;background:var(--soft);color:var(--dim);
+  border-radius:3px;padding:.1rem .4rem;margin-right:.35rem}
+.tag.hot{background:#fdecea;color:#9a3a1e}
+.tag.core{background:#e7f2f8;color:var(--accent)}
+ul,ol{margin:.5rem 0 .5rem 1.15rem;padding:0}
+li{margin:.24rem 0}
+.concept{border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;margin:1rem 0;}
+.concept > .name{font-weight:700;font-size:1.02rem}
+.concept .idea{margin:.35rem 0 .1rem}
+.dm{text-align:center;margin:.7rem 0;font-size:1.02rem}
+.fr{display:inline-block;vertical-align:-0.52em;text-align:center;margin:0 .18em;line-height:1.12}
+.fr .nu{display:block;padding:0 .25em;border-bottom:1.3px solid currentColor}
+.fr .de{display:block;padding:0 .25em}
+.rad{white-space:nowrap}
+.rad .rx{border-top:1.3px solid currentColor;padding:0 .12em .02em}
+.vec{position:relative;white-space:nowrap}
+.vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.72em;font-size:.72em;text-align:center}
+.unit{font-style:normal;color:var(--dim)}
+.ex{background:var(--panel);border-radius:5px;padding:.7rem .9rem;margin:.7rem 0 .2rem;
+  font-size:.94rem}
+.ex .q{font-weight:600}
+.ex .s{margin-top:.4rem}
+.ex .a{margin-top:.4rem;font-weight:700;color:var(--accent2)}
+.trap{font-size:.89rem;color:var(--warn);margin-top:.45rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.asked{font-size:.86rem;color:var(--dim);margin:.5rem 0 0;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.asked li{margin:.18rem 0}
+.toc{columns:2;column-gap:2rem;font-size:.92rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.toc a{text-decoration:none}
+.toc div{break-inside:avoid;margin:.18rem 0}
+hr{border:0;border-top:1px solid var(--rule);margin:2.4rem 0}
+.foot{color:var(--dim);font-size:.85rem;margin-top:3rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--soft);
+  padding:.06em .3em;border-radius:3px}
+@media (max-width:640px){ .toc{columns:1} .wrap{padding:1.5rem .9rem 3rem} }
+@media print{
+  /* Paper, not a screen dump. The page box is set by the PDF builder (A4 with
+     real margins and a page number in the footer), so nothing here fights it. */
+  @page{ size:A4 }
+  body{font-size:10.2pt;line-height:1.5}
+  .wrap{max-width:none;padding:0}
+  h1{font-size:19pt} h2{font-size:13pt;margin-top:1.5em} h3{font-size:11pt}
+  /* a heading must not be the last thing on a sheet */
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  /* a chapter heading and its weightage line must travel with the first block
+     under them, or the heading is stranded alone at the foot of a sheet */
+  .chlede{break-after:avoid;page-break-after:avoid;break-inside:avoid}
+  .concept,.ex,.note,table,.dm{break-inside:avoid;page-break-inside:avoid}
+  p,li{orphans:3;widows:3}
+  /* the tints are what separate an example from the prose - keep them */
+  .concept,.ex,.note,th,tr.unit td,.bar{
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit;text-decoration:none}
+  .toc{columns:2}
+  .foot{border-top:1px solid var(--rule);padding-top:.5em}
+  /* opt-in: start every chapter on a fresh sheet (build_pdfs.py --chapter-breaks) */
+  body.chbreaks h2.ch{break-before:page;page-break-before:always}
+  body.chbreaks h2.ch:first-of-type{break-before:auto;page-break-before:auto}
+}
+</style>
+</head><body><div class="wrap">
+<h1>BITSAT Mathematics — Revision Booklet<span class="sub">Concept, explanation, worked example. Ordered by how much of the paper each chapter has been worth. Generated by src/build_docs.py.</span></h1>
+<p class="lede">Every concept the BITSAT Mathematics paper actually tests, explained and then shown working on an example. <b>25 chapters, 133 concepts, 103 worked examples.</b> Chapters are ordered by weightage, heaviest first, so reading top to bottom is reading in order of return.</p>
+<div class="note">The companion sheet <b>BITSAT-Mathematics-Concepts-and-Weightage.html</b> has the same chapters with the numbers behind that ordering, and real past questions for each.</div>
+<h2>Contents</h2><div class='toc'>
+<div><a href="#b-trigonometric-functions-identities-equations">Trigonometric Functions, Identities &amp; Equations</a> <span style="color:var(--dim)">3.6</span></div>
+<div><a href="#b-permutations-combinations-binomial-theorem">Permutations, Combinations &amp; Binomial Theorem</a> <span style="color:var(--dim)">3.4</span></div>
+<div><a href="#b-sets-relations-functions">Sets, Relations &amp; Functions</a> <span style="color:var(--dim)">3.2</span></div>
+<div><a href="#b-probability">Probability</a> <span style="color:var(--dim)">2.4</span></div>
+<div><a href="#b-matrices-determinants">Matrices &amp; Determinants</a> <span style="color:var(--dim)">2.4</span></div>
+<div><a href="#b-complex-numbers">Complex Numbers</a> <span style="color:var(--dim)">2.1</span></div>
+<div><a href="#b-applications-of-derivatives">Applications of Derivatives</a> <span style="color:var(--dim)">1.9</span></div>
+<div><a href="#b-indefinite-integration">Indefinite Integration</a> <span style="color:var(--dim)">1.7</span></div>
+<div><a href="#b-sequences-series">Sequences &amp; Series</a> <span style="color:var(--dim)">1.5</span></div>
+<div><a href="#b-straight-lines-coordinate-basics">Straight Lines &amp; Coordinate Basics</a> <span style="color:var(--dim)">1.5</span></div>
+<div><a href="#b-conic-sections">Conic Sections</a> <span style="color:var(--dim)">1.5</span></div>
+<div><a href="#b-limits-continuity-differentiability">Limits, Continuity &amp; Differentiability</a> <span style="color:var(--dim)">1.5</span></div>
+<div><a href="#b-differential-equations">Differential Equations</a> <span style="color:var(--dim)">1.3</span></div>
+<div><a href="#b-3-d-geometry">3-D Geometry</a> <span style="color:var(--dim)">1.3</span></div>
+<div><a href="#b-circles">Circles</a> <span style="color:var(--dim)">1.3</span></div>
+<div><a href="#b-inverse-trigonometric-functions">Inverse Trigonometric Functions</a> <span style="color:var(--dim)">1.3</span></div>
+<div><a href="#b-area-under-curves">Area under Curves</a> <span style="color:var(--dim)">1.3</span></div>
+<div><a href="#b-mathematical-logic-modelling">Mathematical Logic &amp; Modelling</a> <span style="color:var(--dim)">1.3</span></div>
+<div><a href="#b-quadratic-equations-theory-of-equations">Quadratic Equations &amp; Theory of Equations</a> <span style="color:var(--dim)">1.1</span></div>
+<div><a href="#b-statistics">Statistics</a> <span style="color:var(--dim)">1.1</span></div>
+<div><a href="#b-vectors">Vectors</a> <span style="color:var(--dim)">0.9</span></div>
+<div><a href="#b-differentiation">Differentiation</a> <span style="color:var(--dim)">0.9</span></div>
+<div><a href="#b-definite-integrals-properties">Definite Integrals &amp; Properties</a> <span style="color:var(--dim)">0.6</span></div>
+<div><a href="#b-logarithms-inequalities-number-theory">Logarithms, Inequalities &amp; Number Theory</a> <span style="color:var(--dim)">0.6</span></div>
+<div><a href="#b-linear-programming">Linear Programming</a> <span style="color:var(--dim)">0.4</span></div>
+</div>
+<h2 class="ch" id="b-trigonometric-functions-identities-equations">Trigonometric Functions, Identities &amp; Equations</h2>
+<p class="lede chlede">Trigonometry &middot; about <b>3.6</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">The identities worth memorising</div>
+<p class="idea">Everything else is built from these.</p>
+<div class="dm">sin<sup>2</sup>&theta; + cos<sup>2</sup>&theta; = 1 &nbsp;&nbsp; sin(A&plusmn;B) = sinA cosB &plusmn; cosA sinB<br>sin2&theta; = 2sin&theta;cos&theta; &nbsp;&nbsp; cos2&theta; = 1 &minus; 2sin<sup>2</sup>&theta; = 2cos<sup>2</sup>&theta; &minus; 1</div>
+<div class="ex"><div class="q">Example. Find sin75&deg;cos15&deg; + cos75&deg;sin15&deg;.</div><div class="s">This is sin(75&deg; + 15&deg;).</div><div class="a">Answer: sin90&deg; = 1</div></div>
+</div>
+<div class="concept">
+<div class="name">Symmetric expressions in tan and cot</div>
+<p class="idea">If t + 1/t = k then t<sup>2</sup> + 1/t<sup>2</sup> = k<sup>2</sup> &minus; 2 and t<sup>3</sup> + 1/t<sup>3</sup> = k<sup>3</sup> &minus; 3k.</p>
+<div class="ex"><div class="q">Example. tan&theta; + cot&theta; = 4. Find tan<sup>3</sup>&theta; + cot<sup>3</sup>&theta;.</div><div class="s">k<sup>3</sup> &minus; 3k = 64 &minus; 12.</div><div class="a">Answer: 52</div></div>
+</div>
+<div class="concept">
+<div class="name">General solution of a trigonometric equation</div>
+<p class="idea">Three forms, and you must give all solutions, not the principal one.</p>
+<div class="dm">sin&theta; = sin&alpha; &rArr; &theta; = n&pi; + (&minus;1)<sup>n</sup>&alpha;<br>cos&theta; = cos&alpha; &rArr; &theta; = 2n&pi; &plusmn; &alpha;<br>tan&theta; = tan&alpha; &rArr; &theta; = n&pi; + &alpha;</div>
+<div class="ex"><div class="q">Example. Solve tan5&theta; = cot2&theta;.</div><div class="s">cot2&theta; = tan(&pi;/2 &minus; 2&theta;), so 5&theta; = n&pi; + &pi;/2 &minus; 2&theta;.</div><div class="a">Answer: &theta; = (2n+1)&pi;/14</div></div>
+</div>
+<div class="concept">
+<div class="name">Sine and cosine rule</div>
+<p class="idea">Use the sine rule when you have an angle opposite a known side; the cosine rule when you have three sides or two sides and the included angle.</p>
+<div class="dm"><span class="fr"><span class="nu">a</span><span class="de">sinA</span></span> = <span class="fr"><span class="nu">b</span><span class="de">sinB</span></span> = <span class="fr"><span class="nu">c</span><span class="de">sinC</span></span> = 2R &nbsp;&nbsp; a<sup>2</sup> = b<sup>2</sup> + c<sup>2</sup> &minus; 2bc cosA</div>
+<div class="ex"><div class="q">Example. In &#9651;ABC, 2b<sup>2</sup> = a<sup>2</sup> + c<sup>2</sup>. Find sin3B / sinB.</div><div class="s">sin3B/sinB = 3 &minus; 4sin<sup>2</sup>B; use the cosine rule to get cosB and hence sin<sup>2</sup>B.</div><div class="a">Answer: 3 &minus; 4sin<sup>2</sup>B, evaluated from the given relation</div></div>
+</div>
+<div class="concept">
+<div class="name">Heights and distances</div>
+<p class="idea">Draw the figure, mark the angle of elevation from the horizontal, and use tan.</p>
+<div class="ex"><div class="q">Example. From a 60 m building the angles of depression to two points on the same side are 30&deg; and 45&deg;. Find the distance between them.</div><div class="s">d<sub>1</sub> = 60/tan45&deg; = 60, d<sub>2</sub> = 60/tan30&deg; = 60&radic;3.</div><div class="a">Answer: 60(&radic;3 &minus; 1) &asymp; 43.9 m</div></div>
+<p class="trap"><b>Trap.</b> An angle of depression is measured from the horizontal at the top, and equals the angle of elevation from the ground.</p>
+</div>
+<div class="concept">
+<div class="name">Range of a sin&theta; + b cos&theta;</div>
+<p class="idea">It lies between &minus;&radic;(a<sup>2</sup>+b<sup>2</sup>) and +&radic;(a<sup>2</sup>+b<sup>2</sup>).</p>
+<div class="ex"><div class="q">Example. sin&theta; + cos&theta; = &radic;2. Find sin&theta;cos&theta;.</div><div class="s">Square: 1 + 2sin&theta;cos&theta; = 2.</div><div class="a">Answer: 1/2</div></div>
+</div>
+<h2 class="ch" id="b-permutations-combinations-binomial-theorem">Permutations, Combinations &amp; Binomial Theorem</h2>
+<p class="lede chlede">Algebra &middot; about <b>3.4</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Arrangements with repetition</div>
+<p class="idea">n objects of which p, q, r are alike arrange in n!/(p! q! r!) ways.</p>
+<div class="dm"><span class="fr"><span class="nu">n!</span><span class="de">p! q! r!</span></span></div>
+<div class="ex"><div class="q">Example. How many distinct nine-digit numbers can be made from 223355888?</div><div class="s">Nine digits: 2 twice, 3 twice, 5 twice, 8 three times.</div><div class="a">Answer: 9!/(2!2!2!3!) = 15120</div></div>
+</div>
+<div class="concept">
+<div class="name">Arrangements with a restriction</div>
+<p class="idea">Count the total, then subtract the arrangements that break the rule.</p>
+<div class="ex"><div class="q">Example. In how many arrangements of HAVANA do V and N <i>not</i> come together?</div><div class="s">Total = 6!/3! = 120. Treating VN as one block: 5!/3! &times; 2 = 40.</div><div class="a">Answer: 120 &minus; 40 = 80</div></div>
+<p class="trap"><b>Trap.</b> Trying to count the good cases directly. Counting the bad ones and subtracting is almost always easier.</p>
+</div>
+<div class="concept">
+<div class="name">Circular permutations</div>
+<p class="idea">Fix one object: n distinct objects round a table in (n &minus; 1)! ways.</p>
+<div class="ex"><div class="q">Example. In how many ways can 10 friends be seated, 4 at one round table and 6 at another?</div><div class="s">Choose the 4: <sup>10</sup>C<sub>4</sub>; then 3! and 5! for the two tables.</div><div class="a">Answer: <sup>10</sup>C<sub>4</sub> &times; 3! &times; 5! = 210 &times; 6 &times; 120 = 151200</div></div>
+</div>
+<div class="concept">
+<div class="name">Binomial theorem and the general term</div>
+<p class="idea">T<sub>r+1</sub> = <sup>n</sup>C<sub>r</sub> x<sup>n&minus;r</sup>a<sup>r</sup> - set the power of x to what you want and solve for r.</p>
+<div class="dm">(x + a)<sup>n</sup> = &Sigma; <sup>n</sup>C<sub>r</sub> x<sup>n&minus;r</sup>a<sup>r</sup></div>
+<div class="ex"><div class="q">Example. Find the term independent of x in (1 + x)<sup>n</sup>(1 + 1/x)<sup>n</sup>.</div><div class="s">The product is (1+x)<sup>2n</sup>/x<sup>n</sup>, so we want the coefficient of x<sup>n</sup> in (1+x)<sup>2n</sup>.</div><div class="a">Answer: <sup>2n</sup>C<sub>n</sub></div></div>
+</div>
+<div class="concept">
+<div class="name">Sum of the coefficients, and the middle term</div>
+<p class="idea">Put every variable equal to 1 to get the sum of the coefficients.</p>
+<div class="dm">sum of coefficients of (x+y)<sup>n</sup> = 2<sup>n</sup>; middle term is T<sub>(n/2)+1</sub> for even n</div>
+<div class="ex"><div class="q">Example. If the sum of the coefficients in (x + y)<sup>n</sup> is 1024, find n.</div><div class="s">2<sup>n</sup> = 1024.</div><div class="a">Answer: n = 10</div></div>
+</div>
+<div class="concept">
+<div class="name">Terms surviving in a sum or difference of expansions</div>
+<p class="idea">(1+x)<sup>n</sup> + (1&minus;x)<sup>n</sup> keeps only the even-power terms; the difference keeps only the odd.</p>
+<div class="ex"><div class="q">Example. How many terms are there in (1 + 2x)<sup>9</sup> + (1 &minus; 2x)<sup>9</sup>?</div><div class="s">Only r = 0, 2, 4, 6, 8 survive.</div><div class="a">Answer: 5</div></div>
+</div>
+<h2 class="ch" id="b-sets-relations-functions">Sets, Relations &amp; Functions</h2>
+<p class="lede chlede">Algebra &middot; about <b>3.2</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Counting with sets</div>
+<p class="idea">n(A&cup;B) = n(A) + n(B) &minus; n(A&cap;B); for three sets add back the triple intersection.</p>
+<div class="ex"><div class="q">Example. 62% failed English, 42% failed Maths, 20% failed both. What percentage passed both?</div><div class="s">Failed at least one = 62 + 42 &minus; 20 = 84.</div><div class="a">Answer: 16%</div></div>
+</div>
+<div class="concept">
+<div class="name">Multiples and intersections</div>
+<p class="idea">The set of common multiples of a and b is the set of multiples of their LCM.</p>
+<div class="ex"><div class="q">Example. A = multiples of 4, B = multiples of 6. What is A &cap; B?</div><div class="s">LCM(4, 6) = 12.</div><div class="a">Answer: Multiples of 12</div></div>
+</div>
+<div class="concept">
+<div class="name">Number of relations and functions</div>
+<p class="idea">From a set of m to a set of n: n<sup>m</sup> functions, 2<sup>mn</sup> relations.</p>
+<div class="ex"><div class="q">Example. A has 3 elements, B has 6. How many one-one functions A &rarr; B are there?</div><div class="s">6 &times; 5 &times; 4.</div><div class="a">Answer: 120</div></div>
+</div>
+<div class="concept">
+<div class="name">One-one, onto, and the inverse</div>
+<p class="idea">A function has an inverse exactly when it is both injective and surjective.</p>
+<p>Check injectivity by f(x<sub>1</sub>) = f(x<sub>2</sub>) &rArr; x<sub>1</sub> = x<sub>2</sub>, or by showing f&prime; never changes sign. Check surjectivity by solving y = f(x) for x over the codomain.</p>
+</div>
+<div class="concept">
+<div class="name">Composition of functions</div>
+<p class="idea">(g&thinsp;&omicron;&thinsp;f)(x) = g(f(x)) - work from the inside out.</p>
+<div class="ex"><div class="q">Example. g(x) = x<sup>2</sup> + x &minus; 2 and (g&thinsp;&omicron;&thinsp;f)(x) = 2x<sup>2</sup> &minus; 5x + 2. Find f(x).</div><div class="s">g(f) = f<sup>2</sup> + f &minus; 2 = 2x<sup>2</sup> &minus; 5x + 2 &rArr; f<sup>2</sup> + f = 2x<sup>2</sup> &minus; 5x + 4, and f = 2x &minus; 3 fits.</div><div class="a">Answer: f(x) = 2x &minus; 3</div></div>
+</div>
+<div class="concept">
+<div class="name">Domain and range</div>
+<p class="idea">Denominators must not vanish, the argument of a square root must be &ge; 0, the argument of a log must be &gt; 0.</p>
+<div class="ex"><div class="q">Example. Find the domain of f(x) = &radic;(log<sub>e</sub>(1 &minus; x<sup>2</sup>)).</div><div class="s">Need 1 &minus; x<sup>2</sup> &gt; 0 for the log, and log &ge; 0 needs 1 &minus; x<sup>2</sup> &ge; 1, i.e. x = 0.</div><div class="a">Answer: {0}</div></div>
+</div>
+<h2 class="ch" id="b-probability">Probability</h2>
+<p class="lede chlede">Probability &middot; about <b>2.4</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Classical probability</div>
+<p class="idea">P(E) = favourable / total, once you have counted both correctly.</p>
+<div class="ex"><div class="q">Example. Two dice are thrown. Find P(sum &ge; 10).</div><div class="s">Favourable: (4,6),(5,5),(6,4),(5,6),(6,5),(6,6) = 6 out of 36.</div><div class="a">Answer: 1/6</div></div>
+</div>
+<div class="concept">
+<div class="name">Addition and multiplication rules</div>
+<p class="idea">P(A&cup;B) = P(A) + P(B) &minus; P(A&cap;B); independent means P(A&cap;B) = P(A)P(B).</p>
+<div class="dm">P(A|B) = <span class="fr"><span class="nu">P(A&cap;B)</span><span class="de">P(B)</span></span></div>
+<div class="ex"><div class="q">Example. P(B) = 3/5, P(A|B) = 1/2, P(A&cup;B) = 4/5. Find P(A).</div><div class="s">P(A&cap;B) = &frac12; &times; 3/5 = 3/10. P(A) = 4/5 &minus; 3/5 + 3/10.</div><div class="a">Answer: 1/2</div></div>
+</div>
+<div class="concept">
+<div class="name">Drawing without replacement</div>
+<p class="idea">The second probability depends on the first - use combinations, or multiply conditionals.</p>
+<div class="ex"><div class="q">Example. A bag has 5 red and 3 blue balls; two are drawn without replacement. Find P(both red).</div><div class="s">(5/8)(4/7), or <sup>5</sup>C<sub>2</sub>/<sup>8</sup>C<sub>2</sub> = 10/28.</div><div class="a">Answer: 5/14</div></div>
+</div>
+<div class="concept">
+<div class="name">Binomial distribution</div>
+<p class="idea">n independent trials, constant p: P(r) = <sup>n</sup>C<sub>r</sub> p<sup>r</sup>q<sup>n&minus;r</sup>.</p>
+<div class="dm">mean = np &nbsp;&nbsp; variance = npq &nbsp;&nbsp; so variance &lt; mean always</div>
+<div class="ex"><div class="q">Example. A fair coin is tossed 5 times. Find P(exactly 3 heads).</div><div class="s"><sup>5</sup>C<sub>3</sub>(&frac12;)<sup>5</sup> = 10/32.</div><div class="a">Answer: 5/16</div></div>
+</div>
+<div class="concept">
+<div class="name">At least / at most</div>
+<p class="idea">'At least one' is almost always 1 &minus; P(none).</p>
+<div class="ex"><div class="q">Example. Ten coins are tossed. Find P(at most one head).</div><div class="s">P(0) + P(1) = (1 + 10)/2<sup>10</sup>.</div><div class="a">Answer: 11/1024</div></div>
+</div>
+<div class="concept">
+<div class="name">Bayes' theorem</div>
+<p class="idea">Reverse the conditioning: the answer is one branch over the sum of all branches.</p>
+<div class="dm">P(A<sub>i</sub>|E) = <span class="fr"><span class="nu">P(A<sub>i</sub>)P(E|A<sub>i</sub>)</span><span class="de">&Sigma;P(A<sub>j</sub>)P(E|A<sub>j</sub>)</span></span></div>
+</div>
+<h2 class="ch" id="b-matrices-determinants">Matrices &amp; Determinants</h2>
+<p class="lede chlede">Algebra &middot; about <b>2.4</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Determinant of a product and of a scalar multiple</div>
+<p class="idea">|AB| = |A||B| and |kA| = k<sup>n</sup>|A| for an n&times;n matrix - the n is where marks are lost.</p>
+<div class="dm">|A<sup>n</sup>| = |A|<sup>n</sup> &nbsp;&nbsp; |kA| = k<sup>n</sup>|A| &nbsp;&nbsp; |A<sup>&minus;1</sup>| = 1/|A|</div>
+<div class="ex"><div class="q">Example. A is 2&times;2 with |A| = 2. Find |adj(A<sup>2</sup>)|.</div><div class="s">|A<sup>2</sup>| = 4; for n = 2, |adj M| = |M|<sup>n&minus;1</sup> = |M|.</div><div class="a">Answer: 4</div></div>
+</div>
+<div class="concept">
+<div class="name">Adjoint and inverse</div>
+<p class="idea">A<sup>&minus;1</sup> = adj(A)/|A|, and |adj A| = |A|<sup>n&minus;1</sup>.</p>
+<div class="dm">A &middot; adj(A) = |A| I<sub>n</sub></div>
+</div>
+<div class="concept">
+<div class="name">Consistency of a linear system</div>
+<p class="idea">|A| &ne; 0 gives a unique solution; |A| = 0 gives either none or infinitely many.</p>
+<p>When |A| = 0, look at the rank: if rank(A) = rank([A|B]) there are infinitely many solutions, otherwise none.</p>
+<div class="ex"><div class="q">Example. When does 2x &minus; y + 2z = 2, x &minus; 2y + z = &minus;4, x + y + &lambda;z = 4 fail to have a unique solution?</div><div class="s">Set the determinant of the coefficient matrix to zero and solve for &lambda;.</div><div class="a">Answer: At the value of &lambda; making |A| = 0</div></div>
+</div>
+<div class="concept">
+<div class="name">Symmetric and skew-symmetric</div>
+<p class="idea">A<sup>T</sup> = A is symmetric; A<sup>T</sup> = &minus;A is skew, and a skew matrix of odd order has determinant 0.</p>
+<p>Every square matrix splits uniquely as &frac12;(A + A<sup>T</sup>) + &frac12;(A &minus; A<sup>T</sup>).</p>
+</div>
+<div class="concept">
+<div class="name">Eigenvalue shortcuts</div>
+<p class="idea">If A<sup>2</sup> = I the eigenvalues can only be &plusmn;1; if A<sup>2</sup> = A they can only be 0 or 1.</p>
+<div class="ex"><div class="q">Example. A real matrix satisfies A<sup>T</sup> = A and A<sup>2</sup> = I. What are its eigenvalues?</div><div class="s">&lambda;<sup>2</sup> = 1, and symmetry forces them to be real.</div><div class="a">Answer: &plusmn;1 only</div></div>
+</div>
+<div class="concept">
+<div class="name">Determinant with rows in progression</div>
+<p class="idea">A determinant whose rows share a Vandermonde pattern factorises into differences.</p>
+<div class="ex"><div class="q">Example. Evaluate |1 a a<sup>2</sup>; 1 b b<sup>2</sup>; 1 c c<sup>2</sup>|.</div><div class="s">The standard Vandermonde determinant.</div><div class="a">Answer: (a&minus;b)(b&minus;c)(c&minus;a)</div></div>
+</div>
+<h2 class="ch" id="b-complex-numbers">Complex Numbers</h2>
+<p class="lede chlede">Algebra &middot; about <b>2.1</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Modulus, argument and the polar form</div>
+<p class="idea">|z| = &radic;(x<sup>2</sup>+y<sup>2</sup>); z = r(cos&theta; + i sin&theta;) = re<sup>i&theta;</sup>.</p>
+<div class="dm">|z<sub>1</sub>z<sub>2</sub>| = |z<sub>1</sub>||z<sub>2</sub>| &nbsp;&nbsp; arg(z<sub>1</sub>z<sub>2</sub>) = arg z<sub>1</sub> + arg z<sub>2</sub></div>
+</div>
+<div class="concept">
+<div class="name">Powers of i</div>
+<p class="idea">i cycles with period 4, so reduce the exponent mod 4.</p>
+<div class="ex"><div class="q">Example. Simplify i<sup>57</sup> + i<sup>25</sup>.</div><div class="s">57 mod 4 = 1, 25 mod 4 = 1, so both are i.</div><div class="a">Answer: 2i</div></div>
+</div>
+<div class="concept">
+<div class="name">Locus from a modulus condition</div>
+<p class="idea">|z &minus; a| = |z &minus; b| is the perpendicular bisector; |z &minus; a| = r is a circle.</p>
+<div class="ex"><div class="q">Example. z = x + iy satisfies |z &minus; 1| = |z + 1|. Find the locus.</div><div class="s">Equidistant from (1,0) and (&minus;1,0).</div><div class="a">Answer: The imaginary axis, x = 0</div></div>
+</div>
+<div class="concept">
+<div class="name">De Moivre's theorem</div>
+<p class="idea">(cos&theta; + i sin&theta;)<sup>n</sup> = cos n&theta; + i sin n&theta; - the fastest route to n<sup>th</sup> roots.</p>
+<div class="ex"><div class="q">Example. Find the smallest positive integer n with (cos(&pi;/8) + i sin(&pi;/8))<sup>n</sup> = 1.</div><div class="s">n&pi;/8 must be a multiple of 2&pi;.</div><div class="a">Answer: n = 16</div></div>
+</div>
+<div class="concept">
+<div class="name">Cube roots of unity</div>
+<p class="idea">1 + &omega; + &omega;<sup>2</sup> = 0 and &omega;<sup>3</sup> = 1 - most identities collapse with these two lines.</p>
+<div class="ex"><div class="q">Example. Find &omega;<sup>2007</sup> + &omega;<sup>&minus;2007</sup> where &omega; is a non-real cube root of unity.</div><div class="s">2007 is divisible by 3, so both terms are 1.</div><div class="a">Answer: 2</div></div>
+</div>
+<div class="concept">
+<div class="name">Triangle inequality and geometry in the Argand plane</div>
+<p class="idea">|z<sub>1</sub> + z<sub>2</sub>| &le; |z<sub>1</sub>| + |z<sub>2</sub>|, with equality when the arguments agree.</p>
+<p>A rectangle formed by z, z&#772;, &minus;z, &minus;z&#772; has sides 2|x| and 2|y|, so its area is 4|xy|.</p>
+</div>
+<h2 class="ch" id="b-applications-of-derivatives">Applications of Derivatives</h2>
+<p class="lede chlede">Differential Calculus &middot; about <b>1.9</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Tangent and normal</div>
+<p class="idea">The slope of the tangent is dy/dx at the point; the normal's slope is its negative reciprocal.</p>
+<div class="ex"><div class="q">Example. Find the tangent to y = x<sup>3</sup> &minus; 3x + 1 at x = 2.</div><div class="s">y(2) = 3, y&prime; = 3x<sup>2</sup> &minus; 3 = 9. y &minus; 3 = 9(x &minus; 2).</div><div class="a">Answer: y = 9x &minus; 15</div></div>
+</div>
+<div class="concept">
+<div class="name">A tangent parallel to an axis</div>
+<p class="idea">Parallel to the x-axis means dy/dx = 0; parallel to the y-axis means dx/dy = 0.</p>
+<div class="ex"><div class="q">Example. x + y = e<sup>xy</sup> has a tangent parallel to the Y-axis at which point?</div><div class="s">Differentiate implicitly and set dx/dy = 0, which needs the coefficient of dx to vanish.</div><div class="a">Answer: At (1, 0) and (0, 1) by symmetry</div></div>
+<p class="trap"><b>Trap.</b> Setting dy/dx = 0 for a vertical tangent. Vertical means dy/dx is infinite, i.e. dx/dy = 0.</p>
+</div>
+<div class="concept">
+<div class="name">Increasing and decreasing</div>
+<p class="idea">f&prime; &gt; 0 on an interval means increasing there; a single point where f&prime; = 0 does not break it.</p>
+<div class="ex"><div class="q">Example. Show f(x) = tan<sup>&minus;1</sup>(sin x + cos x) is increasing on (&minus;&pi;/4, &pi;/4).</div><div class="s">f&prime; = (cos x &minus; sin x)/(1 + (sin x + cos x)<sup>2</sup>), and cos x &gt; sin x on that interval.</div><div class="a">Answer: Increasing on (&minus;&pi;/4, &pi;/4)</div></div>
+</div>
+<div class="concept">
+<div class="name">Maxima and minima</div>
+<p class="idea">f&prime; = 0 gives the candidates; f&prime;&prime; &lt; 0 is a maximum, f&prime;&prime; &gt; 0 a minimum. Check the endpoints too.</p>
+<div class="ex"><div class="q">Example. Find the largest cylinder that fits inside a sphere of radius 12.</div><div class="s">V = &pi;r<sup>2</sup>h with r<sup>2</sup> = 144 &minus; h<sup>2</sup>/4. Maximise: h = 8&radic;3.</div><div class="a">Answer: V<sub>max</sub> = 2304&radic;3 &pi; cubic units</div></div>
+</div>
+<div class="concept">
+<div class="name">Rate of change</div>
+<p class="idea">Differentiate the relation with respect to t and substitute.</p>
+<div class="ex"><div class="q">Example. A balloon of volume 4500&pi; m<sup>3</sup> leaks at 72&pi; m<sup>3</sup>/min. Find the rate at which the radius falls.</div><div class="s">V = (4/3)&pi;r<sup>3</sup> &rArr; r = 15. dV/dt = 4&pi;r<sup>2</sup>dr/dt &rArr; &minus;72&pi; = 4&pi;(225)dr/dt.</div><div class="a">Answer: &minus;2/25 m/min</div></div>
+</div>
+<div class="concept">
+<div class="name">Approximation and small errors</div>
+<p class="idea">&Delta;y &asymp; (dy/dx)&Delta;x - the quickest way to a 'small increase' question.</p>
+<div class="ex"><div class="q">Example. Find the approximate value of &radic;26.</div><div class="s">Take y = &radic;x at x = 25, &Delta;x = 1. dy = &Delta;x/(2&radic;x) = 1/10.</div><div class="a">Answer: &radic;26 &asymp; 5.1</div></div>
+</div>
+<div class="concept">
+<div class="name">Point of inflexion</div>
+<p class="idea">f&prime;&prime; changes sign there; for y = (x&minus;a)<sup>n</sup> with n odd and n &ge; 3 it is at x = a.</p>
+<div class="ex"><div class="q">Example. Find the point of inflexion of y = (x &minus; a)<sup>n</sup>, n odd, n &ge; 3.</div><div class="s">y&prime;&prime; = n(n&minus;1)(x&minus;a)<sup>n&minus;2</sup>, and n&minus;2 is odd, so it changes sign at x = a.</div><div class="a">Answer: (a, 0)</div></div>
+</div>
+<h2 class="ch" id="b-indefinite-integration">Indefinite Integration</h2>
+<p class="lede chlede">Integral Calculus &middot; about <b>1.7</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">The standard integrals</div>
+<p class="idea">Learn the list; almost every BITSAT integral is one of these after a substitution.</p>
+<div class="dm">&int;<span class="fr"><span class="nu">dx</span><span class="de">x<sup>2</sup>+a<sup>2</sup></span></span> = <span class="fr"><span class="nu">1</span><span class="de">a</span></span>tan<sup>&minus;1</sup><span class="fr"><span class="nu">x</span><span class="de">a</span></span> &nbsp;&nbsp; &int;<span class="fr"><span class="nu">dx</span><span class="de"><span class="rad">&radic;<span class="rx">a<sup>2</sup>&minus;x<sup>2</sup></span></span></span></span> = sin<sup>&minus;1</sup><span class="fr"><span class="nu">x</span><span class="de">a</span></span></div>
+</div>
+<div class="concept">
+<div class="name">Integration by parts</div>
+<p class="idea">Choose u by ILATE: Inverse, Log, Algebraic, Trig, Exponential.</p>
+<div class="dm">&int;u dv = uv &minus; &int;v du</div>
+<div class="ex"><div class="q">Example. Evaluate &int;x e<sup>x</sup> dx.</div><div class="s">u = x, dv = e<sup>x</sup>dx: xe<sup>x</sup> &minus; &int;e<sup>x</sup>dx.</div><div class="a">Answer: e<sup>x</sup>(x &minus; 1) + C</div></div>
+</div>
+<div class="concept">
+<div class="name">The e<sup>x</sup>(f + f&prime;) pattern</div>
+<p class="idea">&int;e<sup>x</sup>[f(x) + f&prime;(x)]dx = e<sup>x</sup>f(x) + C - spot it and the work is over.</p>
+<div class="ex"><div class="q">Example. Evaluate &int;<span class="fr"><span class="nu">(x+3)e<sup>x</sup></span><span class="de">(x+4)<sup>2</sup></span></span>dx.</div><div class="s">Write (x+3)/(x+4)<sup>2</sup> = 1/(x+4) &minus; 1/(x+4)<sup>2</sup>, which is f + f&prime; with f = 1/(x+4).</div><div class="a">Answer: <span class="fr"><span class="nu">e<sup>x</sup></span><span class="de">x+4</span></span> + C</div></div>
+</div>
+<div class="concept">
+<div class="name">Partial fractions</div>
+<p class="idea">A proper rational function splits over its linear and quadratic factors.</p>
+<p>If the degree of the numerator is at least that of the denominator, divide first.</p>
+</div>
+<div class="concept">
+<div class="name">Substitution</div>
+<p class="idea">Look for a function and its derivative sitting together.</p>
+<div class="ex"><div class="q">Example. Evaluate &int;<span class="fr"><span class="nu">x</span><span class="de">x<sup>2</sup>+1</span></span>dx.</div><div class="s">Put t = x<sup>2</sup>+1, dt = 2x dx.</div><div class="a">Answer: <span class="fr"><span class="nu">1</span><span class="de">2</span></span>ln|x<sup>2</sup>+1| + C</div></div>
+</div>
+<div class="concept">
+<div class="name">Trigonometric integrals</div>
+<p class="idea">Odd power of sine or cosine: substitute the other. Both even: use the double-angle formulae.</p>
+<p>&int;dx/(a + b cos x) yields to the t = tan(x/2) substitution.</p>
+</div>
+<h2 class="ch" id="b-sequences-series">Sequences &amp; Series</h2>
+<p class="lede chlede">Algebra &middot; about <b>1.5</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">AP: the two formulae</div>
+<p class="idea">a<sub>n</sub> = a + (n&minus;1)d and S<sub>n</sub> = (n/2)[2a + (n&minus;1)d].</p>
+<div class="dm">S<sub>n</sub> = <span class="fr"><span class="nu">n</span><span class="de">2</span></span>[2a + (n&minus;1)d] = <span class="fr"><span class="nu">n</span><span class="de">2</span></span>(first + last)</div>
+<p>If S<sub>n</sub> is given as a quadratic in n, then a<sub>n</sub> = S<sub>n</sub> &minus; S<sub>n&minus;1</sub>.</p>
+<div class="ex"><div class="q">Example. S<sub>n</sub> = 3n<sup>2</sup> + 5n. Find the first term and the common difference.</div><div class="s">a<sub>1</sub> = S<sub>1</sub> = 8; a<sub>2</sub> = S<sub>2</sub> &minus; S<sub>1</sub> = 22 &minus; 8 = 14.</div><div class="a">Answer: a = 8, d = 6</div></div>
+</div>
+<div class="concept">
+<div class="name">GP and the infinite sum</div>
+<p class="idea">S<sub>&infin;</sub> = a/(1&minus;r) exists only for |r| &lt; 1.</p>
+<div class="dm">S<sub>n</sub> = a<span class="fr"><span class="nu">1 &minus; r<sup>n</sup></span><span class="de">1 &minus; r</span></span> &nbsp;&nbsp; S<sub>&infin;</sub> = <span class="fr"><span class="nu">a</span><span class="de">1 &minus; r</span></span></div>
+<div class="ex"><div class="q">Example. Find 8 + 4 + 2 + &hellip;</div><div class="s">a = 8, r = 1/2.</div><div class="a">Answer: 16</div></div>
+</div>
+<div class="concept">
+<div class="name">AM &ge; GM</div>
+<p class="idea">For positive numbers the arithmetic mean is at least the geometric mean, equal only when they are equal.</p>
+<div class="ex"><div class="q">Example. a, b &gt; 0 are distinct and the AM is twice the GM. Find a : b.</div><div class="s">(a+b)/2 = 2&radic;(ab). Put a/b = t: t + 1 = 4&radic;t, so &radic;t = 2 &plusmn; &radic;3.</div><div class="a">Answer: a : b = (2+&radic;3)<sup>2</sup> : 1 = 7 + 4&radic;3</div></div>
+</div>
+<div class="concept">
+<div class="name">Standard summations</div>
+<p class="idea">&Sigma;n = n(n+1)/2, &Sigma;n<sup>2</sup> = n(n+1)(2n+1)/6, &Sigma;n<sup>3</sup> = [n(n+1)/2]<sup>2</sup>.</p>
+<div class="ex"><div class="q">Example. Find &Sigma;<sub>k=1</sub><sup>n</sup> k(k+1)(k&minus;1).</div><div class="s">k<sup>3</sup> &minus; k, so &Sigma; = [n(n+1)/2]<sup>2</sup> &minus; n(n+1)/2.</div><div class="a">Answer: n(n+1)(n&minus;1)(n+2)/4</div></div>
+</div>
+<div class="concept">
+<div class="name">Recurrence relations</div>
+<p class="idea">Write out the first few terms; BITSAT's recurrences are short enough to unroll.</p>
+<div class="ex"><div class="q">Example. a<sub>1</sub> = 1, a<sub>2</sub> = 2, a<sub>n</sub> = a<sub>n&minus;1</sub> + a<sub>n&minus;2</sub>. Find a<sub>6</sub>.</div><div class="s">1, 2, 3, 5, 8, 13.</div><div class="a">Answer: 13</div></div>
+</div>
+<h2 class="ch" id="b-straight-lines-coordinate-basics">Straight Lines &amp; Coordinate Basics</h2>
+<p class="lede chlede">Two-dimensional Coordinate Geometry &middot; about <b>1.5</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Slope and the forms of a line</div>
+<p class="idea">Two points, point-slope, slope-intercept, intercept form - pick whichever matches the data.</p>
+<div class="dm">m = <span class="fr"><span class="nu">y<sub>2</sub> &minus; y<sub>1</sub></span><span class="de">x<sub>2</sub> &minus; x<sub>1</sub></span></span> &nbsp;&nbsp; <span class="fr"><span class="nu">x</span><span class="de">a</span></span> + <span class="fr"><span class="nu">y</span><span class="de">b</span></span> = 1</div>
+<div class="ex"><div class="q">Example. Find the line through (2, 3) with equal intercepts.</div><div class="s">x/a + y/a = 1 &rArr; x + y = a, and (2,3) gives a = 5.</div><div class="a">Answer: x + y = 5</div></div>
+</div>
+<div class="concept">
+<div class="name">Distance from a point to a line</div>
+<p class="idea">|ax<sub>1</sub> + by<sub>1</sub> + c| / &radic;(a<sup>2</sup>+b<sup>2</sup>).</p>
+<div class="dm">d = <span class="fr"><span class="nu">|ax<sub>1</sub> + by<sub>1</sub> + c|</span><span class="de"><span class="rad">&radic;<span class="rx">a<sup>2</sup> + b<sup>2</sup></span></span></span></span></div>
+</div>
+<div class="concept">
+<div class="name">Angle between two lines</div>
+<p class="idea">tan&theta; = |(m<sub>1</sub> &minus; m<sub>2</sub>)/(1 + m<sub>1</sub>m<sub>2</sub>)|; perpendicular when m<sub>1</sub>m<sub>2</sub> = &minus;1.</p>
+<div class="ex"><div class="q">Example. Find the angle between y = (2 &minus; &radic;3)x + 5 and y = (2 + &radic;3)x &minus; 7.</div><div class="s">m<sub>1</sub>m<sub>2</sub> = 4 &minus; 3 = 1; m<sub>1</sub>&minus;m<sub>2</sub> = &minus;2&radic;3. tan&theta; = 2&radic;3/2 = &radic;3.</div><div class="a">Answer: 60&deg;</div></div>
+</div>
+<div class="concept">
+<div class="name">Image of a point in a line</div>
+<p class="idea">The line is the perpendicular bisector of the segment joining a point to its image.</p>
+<div class="ex"><div class="q">Example. Find the distance from the origin to the image of (1, 1) in x + y + 5 = 0.</div><div class="s">Image is (&minus;6, &minus;6); distance = &radic;(36+36).</div><div class="a">Answer: 6&radic;2</div></div>
+</div>
+<div class="concept">
+<div class="name">Area of a triangle from its vertices</div>
+<p class="idea">&frac12;|x<sub>1</sub>(y<sub>2</sub>&minus;y<sub>3</sub>) + x<sub>2</sub>(y<sub>3</sub>&minus;y<sub>1</sub>) + x<sub>3</sub>(y<sub>1</sub>&minus;y<sub>2</sub>)|; zero means collinear.</p>
+<div class="ex"><div class="q">Example. A(1,2), B(4,6), C(k,8) has area 5. Find k.</div><div class="s">&frac12;|1(6&minus;8) + 4(8&minus;2) + k(2&minus;6)| = 5 &rArr; |&minus;2 + 24 &minus; 4k| = 10.</div><div class="a">Answer: k = 3 or k = 8</div></div>
+</div>
+<h2 class="ch" id="b-conic-sections">Conic Sections</h2>
+<p class="lede chlede">Two-dimensional Coordinate Geometry &middot; about <b>1.5</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Parabola</div>
+<p class="idea">y<sup>2</sup> = 4ax: focus (a,0), directrix x = &minus;a, latus rectum 4a.</p>
+<div class="dm">parametric: (at<sup>2</sup>, 2at) &nbsp;&nbsp; tangency of y = mx + c: c = a/m</div>
+</div>
+<div class="concept">
+<div class="name">Ellipse</div>
+<p class="idea">b<sup>2</sup> = a<sup>2</sup>(1 &minus; e<sup>2</sup>), latus rectum 2b<sup>2</sup>/a, foci (&plusmn;ae, 0).</p>
+<div class="ex"><div class="q">Example. The major axis of an ellipse is three times the minor axis. Find the eccentricity.</div><div class="s">a = 3b, so b<sup>2</sup> = a<sup>2</sup>(1&minus;e<sup>2</sup>) gives a<sup>2</sup>/9 = a<sup>2</sup>(1&minus;e<sup>2</sup>).</div><div class="a">Answer: e = 2&radic;2/3</div></div>
+</div>
+<div class="concept">
+<div class="name">Hyperbola</div>
+<p class="idea">b<sup>2</sup> = a<sup>2</sup>(e<sup>2</sup> &minus; 1); the asymptotes are y = &plusmn;(b/a)x.</p>
+<div class="ex"><div class="q">Example. A hyperbola has e = &radic;13/3 and latus rectum 10/3. Find a and b.</div><div class="s">2b<sup>2</sup>/a = 10/3 and b<sup>2</sup> = a<sup>2</sup>(13/9 &minus; 1) = 4a<sup>2</sup>/9. So 8a/9 = 10/3.</div><div class="a">Answer: a = 15/4, b<sup>2</sup> = 25/4</div></div>
+</div>
+<div class="concept">
+<div class="name">Normal to a parabola</div>
+<p class="idea">At (at<sup>2</sup>, 2at) the normal is y + tx = 2at + at<sup>3</sup>, slope &minus;t.</p>
+<p>A normal of a given slope m has t = &minus;m, which is how a 'normal perpendicular to a given line' question is solved in one step.</p>
+</div>
+<div class="concept">
+<div class="name">Common tangent to two conics</div>
+<p class="idea">Write the tangent to one in slope form and impose the tangency condition on the other.</p>
+<div class="ex"><div class="q">Example. Find a common tangent to y = x<sup>2</sup> and y = &minus;(x&minus;2)<sup>2</sup>.</div><div class="s">y = mx + c tangent to the first needs m<sup>2</sup> + 4c = 0; impose the same on the second and solve.</div><div class="a">Answer: y = 4x &minus; 4 (and y = 0)</div></div>
+</div>
+<h2 class="ch" id="b-limits-continuity-differentiability">Limits, Continuity &amp; Differentiability</h2>
+<p class="lede chlede">Differential Calculus &middot; about <b>1.5</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">The standard limits</div>
+<p class="idea">Four of them cover most questions.</p>
+<div class="dm">lim<sub>x&rarr;0</sub><span class="fr"><span class="nu">sin x</span><span class="de">x</span></span> = 1 &nbsp;&nbsp; lim<sub>x&rarr;0</sub><span class="fr"><span class="nu">e<sup>x</sup>&minus;1</span><span class="de">x</span></span> = 1 &nbsp;&nbsp; lim<sub>x&rarr;0</sub><span class="fr"><span class="nu">log(1+x)</span><span class="de">x</span></span> = 1 &nbsp;&nbsp; lim<sub>x&rarr;0</sub>(1+x)<sup>1/x</sup> = e</div>
+</div>
+<div class="concept">
+<div class="name">L'H&ocirc;pital's rule</div>
+<p class="idea">Only for 0/0 or &infin;/&infin;; differentiate numerator and denominator separately.</p>
+<div class="ex"><div class="q">Example. Evaluate lim<sub>x&rarr;0</sub>(&radic;(1+x) &minus; &radic;(1&minus;x))/x.</div><div class="s">Rationalise instead: numerator becomes 2x/(&radic;(1+x)+&radic;(1&minus;x)).</div><div class="a">Answer: 1</div></div>
+</div>
+<div class="concept">
+<div class="name">One-sided limits and the modulus</div>
+<p class="idea">|sin x|/x has different left and right limits, so the limit does not exist.</p>
+<div class="ex"><div class="q">Example. Evaluate lim<sub>x&rarr;0</sub>|sin x|/x.</div><div class="s">From the right it is +1, from the left &minus;1.</div><div class="a">Answer: Does not exist</div></div>
+</div>
+<div class="concept">
+<div class="name">Continuity</div>
+<p class="idea">f is continuous at a if the left limit, the right limit and f(a) all agree.</p>
+<p>A piecewise definition asks you to match the three at the joining point, which usually pins down the unknown constant.</p>
+</div>
+<div class="concept">
+<div class="name">Differentiability implies continuity, not the reverse</div>
+<p class="idea">|x| is continuous everywhere but not differentiable at 0.</p>
+<p>A sharp corner, a vertical tangent or a discontinuity all kill differentiability.</p>
+</div>
+<div class="concept">
+<div class="name">Expansion-based limits</div>
+<p class="idea">For a nasty 0/0, substitute the Maclaurin series: e<sup>x</sup> = 1 + x + x<sup>2</sup>/2 + &hellip;, cos x = 1 &minus; x<sup>2</sup>/2 + &hellip;</p>
+<div class="ex"><div class="q">Example. Evaluate lim<sub>x&rarr;0</sub>(1 &minus; cos(1 &minus; cos x))/x<sup>4</sup>.</div><div class="s">1 &minus; cos x &asymp; x<sup>2</sup>/2, so 1 &minus; cos(x<sup>2</sup>/2) &asymp; (x<sup>2</sup>/2)<sup>2</sup>/2 = x<sup>4</sup>/8.</div><div class="a">Answer: 1/8</div></div>
+</div>
+<h2 class="ch" id="b-differential-equations">Differential Equations</h2>
+<p class="lede chlede">Ordinary Differential Equations &middot; about <b>1.3</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Order and degree</div>
+<p class="idea">Order is the highest derivative; degree is its power once the equation is free of radicals and fractions in the derivatives.</p>
+<p>If a derivative appears inside a sine or a logarithm, the degree is not defined.</p>
+</div>
+<div class="concept">
+<div class="name">Variables separable</div>
+<p class="idea">Get all the y with dy and all the x with dx, then integrate.</p>
+<div class="ex"><div class="q">Example. Solve dy/dx = (y+1)/(x&minus;1).</div><div class="s">dy/(y+1) = dx/(x&minus;1) &rArr; ln|y+1| = ln|x&minus;1| + c.</div><div class="a">Answer: y + 1 = k(x &minus; 1)</div></div>
+</div>
+<div class="concept">
+<div class="name">Linear first-order equation</div>
+<p class="idea">dy/dx + Py = Q is solved by the integrating factor e<sup>&int;P dx</sup>.</p>
+<div class="dm">y &middot; e<sup>&int;P dx</sup> = &int;Q e<sup>&int;P dx</sup> dx + C</div>
+<div class="ex"><div class="q">Example. Solve (x+1)dy/dx &minus; y = e<sup>3x</sup>(x+1)<sup>2</sup>.</div><div class="s">Divide by (x+1): P = &minus;1/(x+1), IF = 1/(x+1). Then y/(x+1) = &int;e<sup>3x</sup>dx.</div><div class="a">Answer: y = (x+1)(e<sup>3x</sup>/3 + C)</div></div>
+</div>
+<div class="concept">
+<div class="name">Homogeneous equations</div>
+<p class="idea">If every term has the same total degree, put y = vx.</p>
+<p>The substitution turns it into a separable equation in v and x.</p>
+</div>
+<div class="concept">
+<div class="name">Forming a differential equation</div>
+<p class="idea">Differentiate as many times as there are arbitrary constants, then eliminate them.</p>
+<div class="ex"><div class="q">Example. A population satisfies dp/dt = 0.5p &minus; 450. Find the time to reach a given size.</div><div class="s">Separable: dp/(0.5p &minus; 450) = dt; integrate and apply the initial condition.</div><div class="a">Answer: 2 ln|p &minus; 900| = t + C</div></div>
+</div>
+<h2 class="ch" id="b-3-d-geometry">3-D Geometry</h2>
+<p class="lede chlede">Three-dimensional Coordinate Geometry &middot; about <b>1.3</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Direction cosines and ratios</div>
+<p class="idea">l<sup>2</sup> + m<sup>2</sup> + n<sup>2</sup> = 1; direction ratios are any proportional triple.</p>
+<div class="dm">cos&theta; = |l<sub>1</sub>l<sub>2</sub> + m<sub>1</sub>m<sub>2</sub> + n<sub>1</sub>n<sub>2</sub>|</div>
+</div>
+<div class="concept">
+<div class="name">Equation of a line and the angle between two lines</div>
+<p class="idea">Symmetric form (x&minus;x<sub>1</sub>)/a = (y&minus;y<sub>1</sub>)/b = (z&minus;z<sub>1</sub>)/c; the angle comes from the dot product of the direction vectors.</p>
+<div class="ex"><div class="q">Example. Find the angle between two lines given by their direction ratios.</div><div class="s">cos&theta; = |a<sub>1</sub>a<sub>2</sub>+b<sub>1</sub>b<sub>2</sub>+c<sub>1</sub>c<sub>2</sub>|/(|d<sub>1</sub>||d<sub>2</sub>|).</div><div class="a">Answer: Dot product of the direction vectors, normalised</div></div>
+</div>
+<div class="concept">
+<div class="name">Plane, and a line parallel to it</div>
+<p class="idea">A line is parallel to a plane when its direction vector is perpendicular to the normal.</p>
+<div class="ex"><div class="q">Example. For what a, b is 3x + y + 2z + 6 = 0 parallel to (3x&minus;1)/2b = (3&minus;y)/1 = (z&minus;1)/a?</div><div class="s">Direction ratios (2b/3, &minus;1, a); dot with (3,1,2) = 0 gives 2b &minus; 1 + 2a = 0.</div><div class="a">Answer: 2a + 2b = 1</div></div>
+</div>
+<div class="concept">
+<div class="name">Coplanarity of two lines</div>
+<p class="idea">The scalar triple product of the two direction vectors and the joining vector is zero.</p>
+<div class="ex"><div class="q">Example. Find k so that (x&minus;1)/2 = (y&minus;2)/3 = (z&minus;3)/k and (x&minus;2)/1 = (y&minus;3)/2 = (z&minus;4)/3 are coplanar.</div><div class="s">Set the 3&times;3 determinant of (joining vector; d<sub>1</sub>; d<sub>2</sub>) to zero.</div><div class="a">Answer: k = 0 (from the determinant)</div></div>
+</div>
+<div class="concept">
+<div class="name">Shortest distance between skew lines</div>
+<p class="idea">|(a<sub>2</sub> &minus; a<sub>1</sub>) &middot; (d<sub>1</sub> &times; d<sub>2</sub>)| / |d<sub>1</sub> &times; d<sub>2</sub>|.</p>
+<p>If it comes out zero the lines are coplanar - either intersecting or parallel.</p>
+</div>
+<div class="concept">
+<div class="name">Section formula and the coordinate planes</div>
+<p class="idea">The YZ-plane is x = 0, so it divides a segment in the ratio &minus;x<sub>1</sub> : x<sub>2</sub>.</p>
+<div class="ex"><div class="q">Example. In what ratio does the YZ-plane divide the join of (&minus;2,4,7) and (3,&minus;5,8)?</div><div class="s">Set the x-coordinate of the dividing point to zero: (3&lambda; &minus; 2)/(&lambda;+1) = 0.</div><div class="a">Answer: 2 : 3 internally</div></div>
+</div>
+<h2 class="ch" id="b-circles">Circles</h2>
+<p class="lede chlede">Two-dimensional Coordinate Geometry &middot; about <b>1.3</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Equation and centre</div>
+<p class="idea">x<sup>2</sup> + y<sup>2</sup> + 2gx + 2fy + c = 0 has centre (&minus;g, &minus;f) and radius &radic;(g<sup>2</sup>+f<sup>2</sup>&minus;c).</p>
+<div class="ex"><div class="q">Example. Find the circle through (1,2), (4,3) and (2,&minus;1), and its centre.</div><div class="s">Substituting gives 2g+4f+c = &minus;5, 8g+6f+c = &minus;25, 4g&minus;2f+c = &minus;5. Subtracting in pairs: 3g+f = &minus;10 and g = 3f, so f = &minus;1, g = &minus;3, c = 5.</div><div class="a">Answer: x<sup>2</sup>+y<sup>2</sup>&minus;6x&minus;2y+5 = 0, centre (3, 1), radius &radic;5</div></div>
+</div>
+<div class="concept">
+<div class="name">Tangent and the condition for tangency</div>
+<p class="idea">A line is tangent when the distance from the centre equals the radius.</p>
+<div class="dm">tangent at (x<sub>1</sub>,y<sub>1</sub>): xx<sub>1</sub> + yy<sub>1</sub> + g(x+x<sub>1</sub>) + f(y+y<sub>1</sub>) + c = 0</div>
+</div>
+<div class="concept">
+<div class="name">Longest and shortest distance to a circle</div>
+<p class="idea">From an external point P: d + r and d &minus; r, where d is the distance to the centre.</p>
+<div class="ex"><div class="q">Example. Find the product of the longest and shortest distances from (&minus;7, 2) to a circle of centre (0,0), radius 3.</div><div class="s">d = &radic;53. Product = (d+3)(d&minus;3) = d<sup>2</sup> &minus; 9 = 53 &minus; 9.</div><div class="a">Answer: 44 - which is the power of the point</div></div>
+</div>
+<div class="concept">
+<div class="name">Common chord of two circles</div>
+<p class="idea">Subtract the two equations; the result is the line of the common chord (the radical axis).</p>
+<div class="ex"><div class="q">Example. Find the common chord of x<sup>2</sup>+y<sup>2</sup> = 9 and y<sup>2</sup> = 8x.</div><div class="s">Substitute y<sup>2</sup> = 8x into the circle: x<sup>2</sup> + 8x &minus; 9 = 0, so x = 1 (x = &minus;9 is outside). Then y<sup>2</sup> = 8, giving the endpoints (1, &plusmn;2&radic;2).</div><div class="a">Answer: x = 1, and the chord is 4&radic;2 long</div></div>
+</div>
+<div class="concept">
+<div class="name">Concyclic points</div>
+<p class="idea">Four points are concyclic if they satisfy one circle equation; three non-collinear points always determine one.</p>
+<p>A right angle subtended at a point means that point lies on the circle with the opposite side as diameter - the converse of the angle-in-a-semicircle theorem.</p>
+</div>
+<h2 class="ch" id="b-inverse-trigonometric-functions">Inverse Trigonometric Functions</h2>
+<p class="lede chlede">Trigonometry &middot; about <b>1.3</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Principal value ranges</div>
+<p class="idea">sin<sup>&minus;1</sup> and tan<sup>&minus;1</sup> land in [&minus;&pi;/2, &pi;/2]; cos<sup>&minus;1</sup> and cot<sup>&minus;1</sup> in [0, &pi;].</p>
+<p>These ranges are why the standard identities carry conditions - get them wrong and the sign of the answer flips.</p>
+</div>
+<div class="concept">
+<div class="name">The addition formula and its conditions</div>
+<p class="idea">tan<sup>&minus;1</sup>x + tan<sup>&minus;1</sup>y = tan<sup>&minus;1</sup>((x+y)/(1&minus;xy)) only when xy &lt; 1.</p>
+<div class="dm">xy &gt; 1, x,y &gt; 0: add &pi;. &nbsp; xy &gt; 1, x,y &lt; 0: subtract &pi;</div>
+<div class="ex"><div class="q">Example. Find tan<sup>&minus;1</sup>(1/2) + tan<sup>&minus;1</sup>(1/3).</div><div class="s">xy = 1/6 &lt; 1, so it is tan<sup>&minus;1</sup>((1/2+1/3)/(1&minus;1/6)) = tan<sup>&minus;1</sup>1.</div><div class="a">Answer: &pi;/4</div></div>
+</div>
+<div class="concept">
+<div class="name">Complementary identities</div>
+<p class="idea">sin<sup>&minus;1</sup>x + cos<sup>&minus;1</sup>x = &pi;/2, and the same for tan/cot and sec/cosec.</p>
+<div class="ex"><div class="q">Example. Simplify sin<sup>&minus;1</sup>x + cos<sup>&minus;1</sup>x + tan<sup>&minus;1</sup>x + cot<sup>&minus;1</sup>x.</div><div class="s">Each complementary pair is &pi;/2.</div><div class="a">Answer: &pi;</div></div>
+</div>
+<div class="concept">
+<div class="name">Differentiating an inverse trig function of a compound argument</div>
+<p class="idea">Substitute x = tan&theta; or x = sin&theta; first - the expression usually collapses to 2&theta;.</p>
+<div class="ex"><div class="q">Example. Find d/dx of sin<sup>&minus;1</sup>(2x&radic;(1&minus;x<sup>2</sup>)).</div><div class="s">Put x = sin&theta;: the argument is sin2&theta;, so the function is 2&theta; = 2sin<sup>&minus;1</sup>x on the principal range.</div><div class="a">Answer: 2/&radic;(1&minus;x<sup>2</sup>)</div></div>
+<p class="trap"><b>Trap.</b> The simplification 2 sin<sup>&minus;1</sup>x only holds for |x| &le; 1/&radic;2; outside that the answer changes sign.</p>
+</div>
+<div class="concept">
+<div class="name">The 2x/(1&minus;x<sup>2</sup>) family</div>
+<p class="idea">tan<sup>&minus;1</sup>(2x/(1&minus;x<sup>2</sup>)) = 2tan<sup>&minus;1</sup>x for |x| &lt; 1.</p>
+<div class="ex"><div class="q">Example. Find dy/dx for y = tan<sup>&minus;1</sup>(2x/(1&minus;x<sup>2</sup>)).</div><div class="s">y = 2tan<sup>&minus;1</sup>x.</div><div class="a">Answer: 2/(1+x<sup>2</sup>)</div></div>
+</div>
+<h2 class="ch" id="b-area-under-curves">Area under Curves</h2>
+<p class="lede chlede">Integral Calculus &middot; about <b>1.3</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Area between a curve and an axis</div>
+<p class="idea">&int;y dx, taking |y| where the curve dips below the axis.</p>
+<div class="dm">A = &int;<sub>a</sub><sup>b</sup>|f(x)| dx</div>
+</div>
+<div class="concept">
+<div class="name">Area between two curves</div>
+<p class="idea">&int;(upper &minus; lower) dx, with the limits at the intersections.</p>
+<div class="ex"><div class="q">Example. Find the area bounded by y = x<sup>2</sup> and y = 4.</div><div class="s">Intersect at x = &plusmn;2. A = &int;<sub>&minus;2</sub><sup>2</sup>(4 &minus; x<sup>2</sup>)dx = 16 &minus; 16/3.</div><div class="a">Answer: 32/3</div></div>
+</div>
+<div class="concept">
+<div class="name">Integrating with respect to y</div>
+<p class="idea">When the region is easier to slice horizontally, swap the variable.</p>
+<div class="ex"><div class="q">Example. Find the area between x = y<sup>2</sup> &minus; 2 and x = y.</div><div class="s">Intersections y<sup>2</sup> &minus; y &minus; 2 = 0 &rArr; y = &minus;1, 2. A = &int;<sub>&minus;1</sub><sup>2</sup>(y &minus; y<sup>2</sup> + 2)dy.</div><div class="a">Answer: 9/2</div></div>
+</div>
+<div class="concept">
+<div class="name">Symmetry</div>
+<p class="idea">Exploit it: compute a quarter or a half and multiply.</p>
+<div class="ex"><div class="q">Example. Find the area enclosed by y = log<sub>e</sub>(x + e) and the coordinate axes.</div><div class="s">Meets the x-axis at x = 1 &minus; e and the y-axis at y = 1. Integrate with respect to y: &int;<sub>0</sub><sup>1</sup>(e<sup>y</sup> &minus; e)dy &hellip; take the modulus.</div><div class="a">Answer: 1 (square unit)</div></div>
+</div>
+<h2 class="ch" id="b-mathematical-logic-modelling">Mathematical Logic &amp; Modelling</h2>
+<p class="lede chlede">Mathematical Modelling &middot; about <b>1.3</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Connectives and truth tables</div>
+<p class="idea">p &rarr; q is false only when p is true and q is false.</p>
+<div class="dm">p &rarr; q &equiv; ~p &or; q &nbsp;&nbsp; ~(p &rarr; q) &equiv; p &and; ~q</div>
+</div>
+<div class="concept">
+<div class="name">Converse, inverse and contrapositive</div>
+<p class="idea">A statement is equivalent to its contrapositive, and to nothing else.</p>
+<div class="dm">p &rarr; q &nbsp; converse q &rarr; p &nbsp; inverse ~p &rarr; ~q &nbsp; contrapositive ~q &rarr; ~p</div>
+<p>The converse and the inverse are contrapositives of each other, so those two are equivalent as well - which is why they can never both be offered as separate answers.</p>
+</div>
+<div class="concept">
+<div class="name">De Morgan's laws</div>
+<p class="idea">~(p &and; q) &equiv; ~p &or; ~q and ~(p &or; q) &equiv; ~p &and; ~q.</p>
+<div class="ex"><div class="q">Example. Find the negation of p &hArr; (q &rarr; p).</div><div class="s">p &hArr; r is (p &and; r) &or; (~p &and; ~r); negate and simplify with r = ~q &or; p.</div><div class="a">Answer: p &and; ~q</div></div>
+</div>
+<div class="concept">
+<div class="name">Tautology and contradiction</div>
+<p class="idea">A tautology is true in every row of the truth table; a contradiction in none.</p>
+<div class="ex"><div class="q">Example. Is (p &and; ~q) &and; ((~p) &or; q) a contradiction?</div><div class="s">The second bracket is ~(p &and; ~q), so the whole is A &and; ~A.</div><div class="a">Answer: Yes, a contradiction</div></div>
+</div>
+<h2 class="ch" id="b-quadratic-equations-theory-of-equations">Quadratic Equations &amp; Theory of Equations</h2>
+<p class="lede chlede">Algebra &middot; about <b>1.1</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Sum and product of the roots</div>
+<p class="idea">&alpha; + &beta; = &minus;b/a and &alpha;&beta; = c/a - most questions need nothing else.</p>
+<div class="dm">&alpha;<sup>3</sup> + &beta;<sup>3</sup> = (&alpha;+&beta;)<sup>3</sup> &minus; 3&alpha;&beta;(&alpha;+&beta;)</div>
+<div class="ex"><div class="q">Example. &alpha;, &beta; are roots of x<sup>2</sup> &minus; 5x + 6 = 0. Find &alpha;<sup>3</sup> + &beta;<sup>3</sup>.</div><div class="s">125 &minus; 3(6)(5).</div><div class="a">Answer: 35</div></div>
+</div>
+<div class="concept">
+<div class="name">Discriminant</div>
+<p class="idea">D &gt; 0 real and distinct, D = 0 real and equal, D &lt; 0 complex conjugates.</p>
+<div class="ex"><div class="q">Example. x<sup>2</sup> + 4x + k = 0 has equal roots. Find k.</div><div class="s">16 &minus; 4k = 0.</div><div class="a">Answer: k = 4</div></div>
+</div>
+<div class="concept">
+<div class="name">One root given in terms of the other</div>
+<p class="idea">Write both roots with one unknown and use the two relations.</p>
+<div class="ex"><div class="q">Example. One root of ax<sup>2</sup> + bx + c = 0 is double the other. Relate a, b, c.</div><div class="s">Roots &alpha;, 2&alpha;: 3&alpha; = &minus;b/a and 2&alpha;<sup>2</sup> = c/a. Eliminate &alpha;.</div><div class="a">Answer: 2b<sup>2</sup> = 9ac</div></div>
+</div>
+<div class="concept">
+<div class="name">Equations whose coefficients sum to zero</div>
+<p class="idea">If a + b + c = 0 then x = 1 is a root of ax<sup>2</sup> + bx + c = 0.</p>
+<div class="ex"><div class="q">Example. Find the roots of (p&minus;q)x<sup>2</sup> + (q&minus;r)x + (r&minus;p) = 0.</div><div class="s">The coefficients sum to zero, so x = 1; the product of the roots gives the other.</div><div class="a">Answer: 1 and (r&minus;p)/(p&minus;q)</div></div>
+</div>
+<div class="concept">
+<div class="name">Symmetric functions and reciprocal expressions</div>
+<p class="idea">x + 1/x = k generates the whole family by squaring.</p>
+<div class="ex"><div class="q">Example. x + 1/x = 4. Find x<sup>4</sup> + 1/x<sup>4</sup>.</div><div class="s">x<sup>2</sup> + 1/x<sup>2</sup> = 16 &minus; 2 = 14; square again: 196 &minus; 2.</div><div class="a">Answer: 194</div></div>
+</div>
+<h2 class="ch" id="b-statistics">Statistics</h2>
+<p class="lede chlede">Statistics &middot; about <b>1.1</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Mean, median and mode</div>
+<p class="idea">Mean is pulled by outliers; median is not.</p>
+<div class="dm">mode &asymp; 3 median &minus; 2 mean</div>
+</div>
+<div class="concept">
+<div class="name">Correcting a wrong observation</div>
+<p class="idea">New sum = old sum &minus; wrong + right, then divide again.</p>
+<div class="ex"><div class="q">Example. The mean of 50 students is 64. Two marks were entered as 38 and 42 instead of 83 and 24. Find the correct mean.</div><div class="s">Sum = 3200; correction = (83+24) &minus; (38+42) = +27. New sum 3227.</div><div class="a">Answer: 64.54</div></div>
+</div>
+<div class="concept">
+<div class="name">Variance and standard deviation</div>
+<p class="idea">&sigma;<sup>2</sup> = &Sigma;x<sup>2</sup>/n &minus; (&Sigma;x/n)<sup>2</sup>.</p>
+<p>Adding a constant to every observation leaves the variance unchanged; multiplying by k multiplies the variance by k<sup>2</sup>.</p>
+<div class="ex"><div class="q">Example. The variance of 20 observations is 5. Each is multiplied by 2. Find the new variance.</div><div class="s">&sigma;<sup>2</sup> &rarr; k<sup>2</sup>&sigma;<sup>2</sup> = 4 &times; 5.</div><div class="a">Answer: 20</div></div>
+</div>
+<div class="concept">
+<div class="name">Mean deviation</div>
+<p class="idea">The average of |x<sub>i</sub> &minus; mean|; for a symmetric data set it has a neat closed form.</p>
+<div class="ex"><div class="q">Example. Find the mean deviation about the mean for 1, 3, 5, &hellip;, 101.</div><div class="s">51 terms, mean 51. The deviations are 50, 48, &hellip;, 0, &hellip;, 50. Sum = 2(2+4+&hellip;+50) = 2 &times; 650.</div><div class="a">Answer: 1300/51 &asymp; 25.5</div></div>
+</div>
+<div class="concept">
+<div class="name">Effect of a shift on the mean</div>
+<p class="idea">If the i-th observation is increased by i, the mean rises by (n+1)/2.</p>
+<div class="ex"><div class="q">Example. The mean of n items is X&#772;. The first is increased by 1, the second by 2, and so on. Find the new mean.</div><div class="s">Total added = n(n+1)/2, divided by n.</div><div class="a">Answer: X&#772; + (n+1)/2</div></div>
+</div>
+<h2 class="ch" id="b-vectors">Vectors</h2>
+<p class="lede chlede">Vectors &middot; about <b>0.9</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Dot product</div>
+<p class="idea"><b>a</b>&middot;<b>b</b> = |a||b|cos&theta;; zero means perpendicular.</p>
+<div class="ex"><div class="q">Example. Find <b>a</b>&middot;<b>b</b> for <b>a</b> = (2,3,1), <b>b</b> = (1,&minus;1,4).</div><div class="s">2 &minus; 3 + 4.</div><div class="a">Answer: 3</div></div>
+</div>
+<div class="concept">
+<div class="name">Angle between two vectors</div>
+<p class="idea">cos&theta; = (<b>a</b>&middot;<b>b</b>)/(|a||b|).</p>
+<div class="ex"><div class="q">Example. Find the angle between (1,2,1) and (2,&minus;1,2).</div><div class="s">Dot = 2 &minus; 2 + 2 = 2; |a| = &radic;6, |b| = 3. cos&theta; = 2/(3&radic;6).</div><div class="a">Answer: &theta; = cos<sup>&minus;1</sup>(2/3&radic;6)</div></div>
+</div>
+<div class="concept">
+<div class="name">Cross product and area</div>
+<p class="idea">|<b>a</b> &times; <b>b</b>| is the area of the parallelogram; half of it is the triangle.</p>
+<div class="dm">|<b>a</b> &times; <b>b</b>| = |a||b| sin&theta;</div>
+</div>
+<div class="concept">
+<div class="name">Scalar triple product</div>
+<p class="idea">[<b>a</b> <b>b</b> <b>c</b>] is the volume of the parallelepiped; zero means coplanar.</p>
+<div class="ex"><div class="q">Example. Find <b>a</b>&middot;(<b>b</b>&times;<b>c</b>) for <b>a</b> = (1,2,&minus;1), <b>b</b> = (2,&minus;1,3), <b>c</b> = (&minus;1,3,2).</div><div class="s"><b>b</b>&times;<b>c</b> = (&minus;2&minus;9, &minus;(4+3), 6&minus;1) = (&minus;11, &minus;7, 5). Then 1(&minus;11) + 2(&minus;7) + (&minus;1)(5).</div><div class="a">Answer: &minus;30</div></div>
+</div>
+<div class="concept">
+<div class="name">Projection</div>
+<p class="idea">The projection of <b>a</b> on <b>b</b> is (<b>a</b>&middot;<b>b</b>)/|b|.</p>
+<div class="ex"><div class="q">Example. Find the projection of (2,3,4) on (1,1,1).</div><div class="s">(2+3+4)/&radic;3.</div><div class="a">Answer: 9/&radic;3 = 3&radic;3</div></div>
+</div>
+<div class="concept">
+<div class="name">The identity &Sigma;|<b>i</b> &times; (<b>a</b> &times; <b>i</b>)|<sup>2</sup></div>
+<p class="idea">Summed over the three unit vectors it equals 2|<b>a</b>|<sup>2</sup>.</p>
+<div class="ex"><div class="q">Example. <b>a</b> = 2<b>i</b> + <b>j</b> + 2<b>k</b>. Find |<b>i</b>&times;(<b>a</b>&times;<b>i</b>)|<sup>2</sup> + |<b>j</b>&times;(<b>a</b>&times;<b>j</b>)|<sup>2</sup> + |<b>k</b>&times;(<b>a</b>&times;<b>k</b>)|<sup>2</sup>.</div><div class="s">Each term is |a|<sup>2</sup> minus the square of that component; summing gives 3|a|<sup>2</sup> &minus; |a|<sup>2</sup>.</div><div class="a">Answer: 2|a|<sup>2</sup> = 18</div></div>
+</div>
+<h2 class="ch" id="b-differentiation">Differentiation</h2>
+<p class="lede chlede">Differential Calculus &middot; about <b>0.9</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Product, quotient and chain rules</div>
+<p class="idea">The chain rule is where marks go: differentiate the outside, then multiply by the inside's derivative.</p>
+<div class="ex"><div class="q">Example. Find dy/dx for y = sin(x<sup>2</sup>).</div><div class="s">cos(x<sup>2</sup>) &times; 2x.</div><div class="a">Answer: 2x cos(x<sup>2</sup>)</div></div>
+</div>
+<div class="concept">
+<div class="name">Logarithmic differentiation</div>
+<p class="idea">For y = f(x)<sup>g(x)</sup>, take logs first.</p>
+<div class="ex"><div class="q">Example. Find dy/dx for y = ln(x<sup>2</sup> + 1) at x = 1.</div><div class="s">y&prime; = 2x/(x<sup>2</sup>+1) = 2/2.</div><div class="a">Answer: 1</div></div>
+</div>
+<div class="concept">
+<div class="name">Parametric differentiation</div>
+<p class="idea">dy/dx = (dy/dt)/(dx/dt).</p>
+<div class="ex"><div class="q">Example. x = &radic;2<sup>cosec<sup>&minus;1</sup>t</sup>, y = &radic;2<sup>sec<sup>&minus;1</sup>t</sup>, |t| &ge; 1. Find dy/dx.</div><div class="s">Since sec<sup>&minus;1</sup>t + cosec<sup>&minus;1</sup>t = &pi;/2, ln y + ln x is constant, so xy is constant.</div><div class="a">Answer: dy/dx = &minus;y/x</div></div>
+</div>
+<div class="concept">
+<div class="name">Derivative of one function with respect to another</div>
+<p class="idea">d(f)/d(g) = f&prime;/g&prime;.</p>
+<div class="ex"><div class="q">Example. Find the derivative of e<sup>x</sup> with respect to log x.</div><div class="s">(de<sup>x</sup>/dx)/(d log x/dx) = e<sup>x</sup>/(1/x).</div><div class="a">Answer: x e<sup>x</sup></div></div>
+</div>
+<div class="concept">
+<div class="name">Successive differentiation</div>
+<p class="idea">Leibniz's rule gives the n<sup>th</sup> derivative of a product.</p>
+<div class="dm">(uv)<sup>(n)</sup> = &Sigma; <sup>n</sup>C<sub>r</sub> u<sup>(n&minus;r)</sup>v<sup>(r)</sup></div>
+</div>
+<h2 class="ch" id="b-definite-integrals-properties">Definite Integrals &amp; Properties</h2>
+<p class="lede chlede">Integral Calculus &middot; about <b>0.6</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">The king's property</div>
+<p class="idea">&int;<sub>0</sub><sup>a</sup>f(x)dx = &int;<sub>0</sub><sup>a</sup>f(a&minus;x)dx - it collapses a whole class of integrals.</p>
+<div class="dm">&int;<sub>a</sub><sup>b</sup>f(x)dx = &int;<sub>a</sub><sup>b</sup>f(a+b&minus;x)dx</div>
+<div class="ex"><div class="q">Example. Evaluate &int;<sub>0</sub><sup>2026</sup><span class="fr"><span class="nu">x<sup>5</sup></span><span class="de">x<sup>5</sup> + (2026&minus;x)<sup>5</sup></span></span>dx.</div><div class="s">Call it I; apply the property and add: 2I = &int;<sub>0</sub><sup>2026</sup>1 dx.</div><div class="a">Answer: 1013</div></div>
+</div>
+<div class="concept">
+<div class="name">Odd and even functions</div>
+<p class="idea">&int;<sub>&minus;a</sub><sup>a</sup> of an odd function is 0; of an even function it is 2&int;<sub>0</sub><sup>a</sup>.</p>
+<div class="ex"><div class="q">Example. Evaluate &int;<sub>&minus;&pi;/2</sub><sup>&pi;/2</sup> x<sup>3</sup>cos x dx.</div><div class="s">x<sup>3</sup>cos x is odd &times; even = odd, over symmetric limits.</div><div class="a">Answer: 0</div></div>
+</div>
+<div class="concept">
+<div class="name">&int;<sub>0</sub><sup>&pi;/2</sup> log(tan x) dx</div>
+<p class="idea">The classic: apply the king's property and the integral equals its own negative.</p>
+<div class="ex"><div class="q">Example. Evaluate &int;<sub>0</sub><sup>&pi;/2</sup> log(tan x) dx.</div><div class="s">Replacing x by &pi;/2 &minus; x turns tan into cot, so I = &minus;I.</div><div class="a">Answer: 0</div></div>
+</div>
+<div class="concept">
+<div class="name">Wallis' formula</div>
+<p class="idea">&int;<sub>0</sub><sup>&pi;/2</sup>sin<sup>m</sup>x cos<sup>n</sup>x dx has a closed form worth memorising for small m, n.</p>
+<div class="dm">&int;<sub>0</sub><sup>&pi;/2</sup>sin<sup>2</sup>x dx = <span class="fr"><span class="nu">&pi;</span><span class="de">4</span></span> &nbsp;&nbsp; &int;<sub>0</sub><sup>&pi;</sup>sin<sup>2</sup>x dx = <span class="fr"><span class="nu">&pi;</span><span class="de">2</span></span></div>
+<div class="ex"><div class="q">Example. Evaluate &int;<sub>0</sub><sup>&pi;</sup>sin<sup>2</sup>x dx.</div><div class="s">sin<sup>2</sup>x = (1 &minus; cos2x)/2; the cosine integrates to zero over a full period.</div><div class="a">Answer: &pi;/2</div></div>
+</div>
+<div class="concept">
+<div class="name">Leibniz rule</div>
+<p class="idea">d/dx &int;<sub>a(x)</sub><sup>b(x)</sup>f(t)dt = f(b)b&prime; &minus; f(a)a&prime;.</p>
+<div class="ex"><div class="q">Example. f(x) = &int;<sub>0</sub><sup>x</sup>t(sin x &minus; sin t)dt. Find f&prime;(x).</div><div class="s">Split: f = sin x &middot; (x<sup>2</sup>/2) &minus; (sin x &minus; x cos x). Differentiate: x sin x + (x<sup>2</sup>/2)cos x &minus; (cos x &minus; cos x + x sin x).</div><div class="a">Answer: f&prime;(x) = (x<sup>2</sup>/2) cos x</div></div>
+</div>
+<h2 class="ch" id="b-logarithms-inequalities-number-theory">Logarithms, Inequalities &amp; Number Theory</h2>
+<p class="lede chlede">Algebra &middot; about <b>0.6</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Laws of logarithms</div>
+<p class="idea">log(ab) = log a + log b; log a<sup>n</sup> = n log a; change of base is log<sub>b</sub>a = log a / log b.</p>
+<div class="ex"><div class="q">Example. Solve log<sub>2</sub>(x&minus;1) + log<sub>2</sub>(x&minus;3) = 3.</div><div class="s">(x&minus;1)(x&minus;3) = 8 &rArr; x<sup>2</sup> &minus; 4x &minus; 5 = 0 &rArr; x = 5 or &minus;1. Only x = 5 keeps both logs defined.</div><div class="a">Answer: x = 5</div></div>
+<p class="trap"><b>Trap.</b> Keeping the root that makes a logarithm's argument negative. Always check the domain at the end.</p>
+</div>
+<div class="concept">
+<div class="name">Logarithmic inequalities</div>
+<p class="idea">The direction of the inequality flips when the base is less than 1.</p>
+<div class="ex"><div class="q">Example. Solve log<sub>2</sub>(x<sup>2</sup> &minus; 5x + 6) &gt; 1.</div><div class="s">x<sup>2</sup> &minus; 5x + 6 &gt; 2 and also &gt; 0. First gives x<sup>2</sup>&minus;5x+4 &gt; 0, i.e. x &lt; 1 or x &gt; 4.</div><div class="a">Answer: x &lt; 1 or x &gt; 4</div></div>
+</div>
+<div class="concept">
+<div class="name">AM&ndash;GM as an inequality tool</div>
+<p class="idea">For distinct positive a, b, c: (a+b)(b+c)(c+a) &gt; 8abc.</p>
+<div class="ex"><div class="q">Example. a, b, c &gt; 0 are distinct. Compare (a+b)(b+c)(c+a) with 8abc.</div><div class="s">AM &gt; GM on each bracket: a+b &gt; 2&radic;(ab), and so on; multiply.</div><div class="a">Answer: (a+b)(b+c)(c+a) &gt; 8abc</div></div>
+</div>
+<div class="concept">
+<div class="name">Divisibility and integrality</div>
+<p class="idea">To show an expression is always an integer, put it over a common denominator and check the numerator's factors.</p>
+<div class="ex"><div class="q">Example. Show n<sup>5</sup>/5 + n<sup>3</sup>/3 + 7n/15 is an integer for all n &isin; N.</div><div class="s">Combine: (3n<sup>5</sup> + 5n<sup>3</sup> + 7n)/15, and check divisibility by 3 and by 5 using Fermat's little theorem or n = 0,1,2,3,4 mod 5.</div><div class="a">Answer: It is always an integer</div></div>
+</div>
+<h2 class="ch" id="b-linear-programming">Linear Programming</h2>
+<p class="lede chlede">Linear Programming &middot; about <b>0.4</b> of the 40 questions</p>
+<div class="concept">
+<div class="name">Setting up an LPP</div>
+<p class="idea">Write the objective function and every constraint, including the non-negativity conditions.</p>
+<p>The feasible region is the intersection of all the half-planes; if it is bounded, the optimum sits at a corner point.</p>
+</div>
+<div class="concept">
+<div class="name">Corner point method</div>
+<p class="idea">Evaluate the objective at every vertex of the feasible region and take the best.</p>
+<div class="ex"><div class="q">Example. Maximise z = 3x + 4y subject to x + y &le; 4, x, y &ge; 0.</div><div class="s">Vertices (0,0), (4,0), (0,4). z = 0, 12, 16.</div><div class="a">Answer: 16 at (0, 4)</div></div>
+</div>
+<div class="concept">
+<div class="name">Unbounded regions</div>
+<p class="idea">An unbounded feasible region may have no maximum; check whether the objective can grow without limit.</p>
+<p>For a minimisation with an unbounded region, the minimum usually still exists at a corner.</p>
+</div>
+<div class="concept">
+<div class="name">Constraints and variables</div>
+<p class="idea">With m constraints and n variables, the vertices come from choosing n of the boundary equations at a time.</p>
+<div class="ex"><div class="q">Example. With 3 constraints and 4 variables to optimise, the LPP is:</div><div class="s">Fewer constraints than variables leaves the solution under-determined.</div><div class="a">Answer: Not solvable uniquely by the corner point method</div></div>
+</div>
+<p class="foot">Concepts in src/concepts_*.py, weightage in src/weightage.py. Rebuild with <code>python3 build_docs.py</code>.</p>
+</div></body></html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BITSAT English Proficiency — Concepts and Weightage</title>
+<style>
+:root{
+  --ink:#1a1a1a; --dim:#5b6470; --rule:#d8dde4; --bg:#ffffff; --panel:#f6f8fa;
+  --accent:#1f5d8c; --accent2:#0e7c6b; --warn:#9a3a1e; --soft:#eef3f8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+.wrap{max-width:52rem;margin:0 auto;padding:2.4rem 1.2rem 5rem;}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 .3rem;letter-spacing:-.01em}
+h1 .sub{display:block;font-size:.95rem;font-weight:400;color:var(--dim);margin-top:.45rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0}
+h2{font-size:1.28rem;margin:2.6rem 0 .6rem;padding-bottom:.3rem;border-bottom:2px solid var(--accent);}
+h3{font-size:1.06rem;margin:1.8rem 0 .4rem;color:var(--accent);}
+h4{font-size:.98rem;margin:1.2rem 0 .3rem;}
+p{margin:.55rem 0}
+a{color:var(--accent)}
+.lede{color:var(--dim);font-size:.96rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.note{background:var(--panel);border-left:3px solid var(--accent);padding:.7rem .9rem;
+  margin:1rem 0;font-size:.92rem;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.note b{color:var(--accent)}
+.warnbox{background:#fdf4f0;border-left:3px solid var(--warn);}
+.warnbox b{color:var(--warn)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+th,td{border-bottom:1px solid var(--rule);padding:.42rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;font-size:.82rem;text-transform:uppercase;
+  letter-spacing:.03em;color:var(--dim);border-bottom:2px solid var(--rule)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.unit td{background:#fbfcfd;font-weight:600}
+tbody tr:hover{background:#fcfdff}
+.bar{display:inline-block;height:.62rem;background:var(--accent);border-radius:1px;
+  vertical-align:middle;min-width:1px}
+.bar.r{background:var(--accent2);opacity:.65}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;
+  font-family:system-ui,sans-serif;background:var(--soft);color:var(--dim);
+  border-radius:3px;padding:.1rem .4rem;margin-right:.35rem}
+.tag.hot{background:#fdecea;color:#9a3a1e}
+.tag.core{background:#e7f2f8;color:var(--accent)}
+ul,ol{margin:.5rem 0 .5rem 1.15rem;padding:0}
+li{margin:.24rem 0}
+.concept{border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;margin:1rem 0;}
+.concept > .name{font-weight:700;font-size:1.02rem}
+.concept .idea{margin:.35rem 0 .1rem}
+.dm{text-align:center;margin:.7rem 0;font-size:1.02rem}
+.fr{display:inline-block;vertical-align:-0.52em;text-align:center;margin:0 .18em;line-height:1.12}
+.fr .nu{display:block;padding:0 .25em;border-bottom:1.3px solid currentColor}
+.fr .de{display:block;padding:0 .25em}
+.rad{white-space:nowrap}
+.rad .rx{border-top:1.3px solid currentColor;padding:0 .12em .02em}
+.vec{position:relative;white-space:nowrap}
+.vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.72em;font-size:.72em;text-align:center}
+.unit{font-style:normal;color:var(--dim)}
+.ex{background:var(--panel);border-radius:5px;padding:.7rem .9rem;margin:.7rem 0 .2rem;
+  font-size:.94rem}
+.ex .q{font-weight:600}
+.ex .s{margin-top:.4rem}
+.ex .a{margin-top:.4rem;font-weight:700;color:var(--accent2)}
+.trap{font-size:.89rem;color:var(--warn);margin-top:.45rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.asked{font-size:.86rem;color:var(--dim);margin:.5rem 0 0;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.asked li{margin:.18rem 0}
+.toc{columns:2;column-gap:2rem;font-size:.92rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.toc a{text-decoration:none}
+.toc div{break-inside:avoid;margin:.18rem 0}
+hr{border:0;border-top:1px solid var(--rule);margin:2.4rem 0}
+.foot{color:var(--dim);font-size:.85rem;margin-top:3rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--soft);
+  padding:.06em .3em;border-radius:3px}
+@media (max-width:640px){ .toc{columns:1} .wrap{padding:1.5rem .9rem 3rem} }
+@media print{
+  /* Paper, not a screen dump. The page box is set by the PDF builder (A4 with
+     real margins and a page number in the footer), so nothing here fights it. */
+  @page{ size:A4 }
+  body{font-size:10.2pt;line-height:1.5}
+  .wrap{max-width:none;padding:0}
+  h1{font-size:19pt} h2{font-size:13pt;margin-top:1.5em} h3{font-size:11pt}
+  /* a heading must not be the last thing on a sheet */
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  /* a chapter heading and its weightage line must travel with the first block
+     under them, or the heading is stranded alone at the foot of a sheet */
+  .chlede{break-after:avoid;page-break-after:avoid;break-inside:avoid}
+  .concept,.ex,.note,table,.dm{break-inside:avoid;page-break-inside:avoid}
+  p,li{orphans:3;widows:3}
+  /* the tints are what separate an example from the prose - keep them */
+  .concept,.ex,.note,th,tr.unit td,.bar{
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit;text-decoration:none}
+  .toc{columns:2}
+  .foot{border-top:1px solid var(--rule);padding-top:.5em}
+  /* opt-in: start every chapter on a fresh sheet (build_pdfs.py --chapter-breaks) */
+  body.chbreaks h2.ch{break-before:page;page-break-before:always}
+  body.chbreaks h2.ch:first-of-type{break-before:auto;page-break-before:auto}
+}
+</style>
+</head><body><div class="wrap">
+<h1>BITSAT English Proficiency — Concepts and Weightage<span class="sub">Counted from the BITSAT papers in Papers/, 2022&ndash;2026. Generated by src/build_docs.py &mdash; do not edit by hand.</span></h1>
+<p class="lede">Every chapter of the BITSAT English Proficiency syllabus that the past papers actually examine, what to learn in it, and how much of the paper it has been worth. Section size: <b>10 questions</b> of 130.</p>
+<h2>Where the numbers come from</h2>
+<p>The weightage here is <b>counted from the papers in <code>Papers/</code></b>, not quoted
+from anywhere. Two different things are counted, because the sources are not alike.</p>
+<ul>
+<li><b>Base</b> &mdash; the sources that enumerate a whole section, so a chapter's share
+inside its subject is unbiased: the <b>2022</b> paper (130 questions), the <b>2023</b> paper
+(130 questions) and the <b>2024</b> collegedunia bank, which is 90 Physics + 90 Chemistry +
+120 Mathematics &mdash; exactly the 3 : 3 : 4 ratio of the real Part&nbsp;I : II : IV, i.e. three
+papers&rsquo; worth of those three subjects. It carries no English or Logical Reasoning, so
+those two rest on 2022 + 2023 alone.</li>
+<li><b>Recent</b> &mdash; the 2025 and 2026 shift papers. These are memory-based samples of
+about twenty questions a shift, so they are <b>not proportional</b> and cannot be used to
+compute weightage. They are shown separately as a read on what is being asked now.</li>
+</ul>
+<p><b>Expected</b> is the base share scaled to the fixed section size, so the column adds up to
+the number of questions that section really carries.</p>
+<div class="note warnbox"><b>Read the small numbers carefully.</b>
+A chapter resting on two or three questions in the base is a weak estimate &mdash; treat
+anything under <b>1.0 expected</b> as &ldquo;one question some years, none in others&rdquo;
+rather than as a precise figure. And every BITSAT paper in existence is memory-based
+(BITS Pilani publishes none), so the whole table is an estimate built on reconstructions.</div>
+<h2>Weightage by syllabus unit</h2>
+<table><thead><tr><th>Unit</th><th class="n">Expected<br>per paper</th><th class="n">Share</th><th></th><th class="n">Base</th><th class="n">2025&ndash;26<br>sample</th></tr></thead><tbody><tr class="unit"><td>Vocabulary</td><td class="n">5.9</td><td class="n">59.1%</td><td><span class="bar " style="width:90px"></span></td><td class="n">13</td><td class="n">13</td></tr><tr class="unit"><td>Grammar</td><td class="n">1.4</td><td class="n">13.6%</td><td><span class="bar " style="width:21px"></span></td><td class="n">3</td><td class="n">7</td></tr><tr class="unit"><td>Reading Comprehension</td><td class="n">1.4</td><td class="n">13.6%</td><td><span class="bar " style="width:21px"></span></td><td class="n">3</td><td class="n">6</td></tr><tr class="unit"><td>Composition</td><td class="n">1.4</td><td class="n">13.6%</td><td><span class="bar " style="width:21px"></span></td><td class="n">3</td><td class="n">3</td></tr><tr><td><b>Total</b></td><td class="n"><b>10.0</b></td><td class="n"><b>100%</b></td><td></td><td class="n"><b>22</b></td><td class="n"><b>29</b></td></tr></tbody></table>
+<h2>Weightage by chapter</h2>
+<table><thead><tr><th>Chapter</th><th>Unit</th><th class="n">Expected</th><th></th><th class="n">Base</th><th class="n">Recent</th></tr></thead><tbody><tr><td><a href="#synonyms-antonyms-one-word-substitution">Synonyms, Antonyms &amp; One-word Substitution</a></td><td style="color:var(--dim);font-size:.85em">Vocabulary</td><td class="n">5.91</td><td><span class="bar " style="width:70px"></span></td><td class="n">13</td><td class="n">11</td></tr><tr><td><a href="#grammar-sentence-correction">Grammar &amp; Sentence Correction</a></td><td style="color:var(--dim);font-size:.85em">Grammar</td><td class="n">1.36</td><td><span class="bar " style="width:16px"></span></td><td class="n">3</td><td class="n">7</td></tr><tr><td><a href="#reading-comprehension">Reading Comprehension</a></td><td style="color:var(--dim);font-size:.85em">Reading Comprehension</td><td class="n">1.36</td><td><span class="bar " style="width:16px"></span></td><td class="n">3</td><td class="n">6</td></tr><tr><td><a href="#rearrangement-sentence-improvement">Rearrangement &amp; Sentence Improvement</a></td><td style="color:var(--dim);font-size:.85em">Composition</td><td class="n">1.36</td><td><span class="bar " style="width:16px"></span></td><td class="n">3</td><td class="n">3</td></tr><tr><td><a href="#idioms-phrasal-verbs">Idioms &amp; Phrasal Verbs</a></td><td style="color:var(--dim);font-size:.85em">Vocabulary</td><td class="n">0.00</td><td><span class="bar " style="width:1px"></span></td><td class="n">0</td><td class="n">2</td></tr></tbody></table>
+<h2>What to learn, chapter by chapter</h2>
+<p class="lede">Chapters are in descending order of weight. Under each, the concepts to know; after them, real questions from the papers in <code>Papers/</code> so you can see what the chapter is actually asked to do.</p>
+<h3 id="synonyms-antonyms-one-word-substitution">Synonyms, Antonyms &amp; One-word Substitution <span class="tag core">high yield</span></h3>
+<p class="lede chlede">Vocabulary &middot; about <b>5.9</b> questions per paper &middot; 13 in the base, 11 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Read the sentence, not just the word</b> &mdash; BITSAT usually gives the word inside a sentence; the context rules out two of the four options before you start.</li>
+<li><b>Use the root, prefix and suffix</b> &mdash; <i>in-, un-, dis-, mal-, mis-</i> reverse; <i>bene-, eu-</i> are favourable; <i>-cide</i> kills, <i>-phile</i> loves, <i>-phobia</i> fears.</li>
+<li><b>One-word substitution</b> &mdash; A definition is given and you name it. These repeat year after year - learn the standard list.</li>
+<li><b>Words that look alike</b> &mdash; <i>Retribution</i> is punishment, not compensation; <i>sumptuous</i> is lavish, not irritable.</li>
+<li><b>Eliminate rather than recognise</b> &mdash; If you know two options are wrong, guessing between the other two is worth it: +3 against &minus;1.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>The scientist’s theory was initially met with , but later gained widespread acclaim after consistent experimental validation. <i>(2025)</i></li>
+<li>Rajeev failed in the examination because his answers were not . . . . . . to the questions asked 18 <i>(2023)</i></li>
+<li>The leader might have had some covert reason for the change of his political affiliations. <i>(2022)</i></li>
+</ul></div>
+<h3 id="grammar-sentence-correction">Grammar &amp; Sentence Correction <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Grammar &middot; about <b>1.4</b> question per paper &middot; 3 in the base, 7 in the 2025&ndash;26 sample &middot; 8 concepts</p>
+<ol>
+<li><b>Subject&ndash;verb agreement</b> &mdash; With <i>neither&hellip;nor</i> and <i>either&hellip;or</i>, the verb agrees with the <b>nearer</b> subject.</li>
+<li><b>Tense sequence</b> &mdash; After <i>Hardly&hellip;when</i> and <i>No sooner&hellip;than</i>, the first clause is past perfect and the sentence inverts.</li>
+<li><b>Prepositions after common verbs</b> &mdash; <i>Despite</i> takes no <i>of</i>; <i>in spite</i> does take <i>of</i>.</li>
+<li><b>Each, every, none, one of</b> &mdash; <i>Each</i>, <i>every</i> and <i>none</i> take a singular verb; <i>one of the X</i> is followed by a plural noun but a singular verb.</li>
+<li><b>Active and passive voice</b> &mdash; The object becomes the subject, the verb takes the right form of <i>be</i> + past participle, and the tense is preserved.</li>
+<li><b>Simple, complex and compound</b> &mdash; A complex sentence has one main clause and at least one subordinate clause, joined by <i>if, when, because, although, that</i>.</li>
+<li><b>Articles</b> &mdash; <i>a</i> before a consonant <i>sound</i>, <i>an</i> before a vowel sound - an hour, a university, an MP.</li>
+<li><b>Conditionals</b> &mdash; Type 1 real (if + present, will), type 2 unreal present (if + past, would), type 3 unreal past (if + had, would have).</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>Yesterday, when we were returning from the party, (a)/ our car met with an accident, (b)/ but we were fortunate to reach our home safely. (c)/ No error (d) <i>(2022)</i></li>
+<li>Identify the part of the sentence which contains a grammatical error: ”Each of the students have submitted their assignments on time.” <i>(2025)</i></li>
+<li>Identify the part of the sentence that contains an error: ”Neither the manager nor the employees willing to accept the new policy.” <i>(2025)</i></li>
+</ul></div>
+<h3 id="reading-comprehension">Reading Comprehension <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Reading Comprehension &middot; about <b>1.4</b> question per paper &middot; 3 in the base, 6 in the 2025&ndash;26 sample &middot; 4 concepts</p>
+<ol>
+<li><b>Read the questions first</b> &mdash; There are only two or three per passage; knowing them turns reading into searching.</li>
+<li><b>Fact against inference</b> &mdash; A 'according to the passage' question wants what is stated; an 'it can be inferred' question wants one short step beyond.</li>
+<li><b>Beware absolutes</b> &mdash; Options containing <i>always, never, all, only</i> are usually wrong, because passages rarely claim that much.</li>
+<li><b>Vocabulary in context</b> &mdash; When asked what a word means <i>as used here</i>, substitute each option into the sentence and read it back.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>As per the given passage, which of the following is/are the measures for lowering particulate matter in the atmosphere? 10yearsquestionpaper.com 90. 91. (I) Making cleaner fuels available (I… <i>(2022)</i></li>
+<li>Read the passage and answer the question: ”Climate change is one of the biggest challenges facing humanity. It affects the environment, economy, and health. Immediate action is required to r… <i>(2025)</i></li>
+<li>According to the WHO Global Burden of Disease study which of the following is/are pollution linked health impacts? (I) Infection of the lower respiratory system (II) Chronic obstructive pulm… <i>(2022)</i></li>
+</ul></div>
+<h3 id="rearrangement-sentence-improvement">Rearrangement &amp; Sentence Improvement</h3>
+<p class="lede chlede">Composition &middot; about <b>1.4</b> question per paper &middot; 3 in the base, 3 in the 2025&ndash;26 sample &middot; 7 concepts</p>
+<ol>
+<li><b>Find the opening sentence first</b> &mdash; The opener introduces the subject by its full name and contains no pronoun referring backwards.</li>
+<li><b>Follow the pronouns and the connectives</b> &mdash; <i>This, these, it, they, such</i> must point back to something already named; <i>however, but, therefore, hence</i> mark the turn.</li>
+<li><b>Chronology and logic</b> &mdash; Events go in order; cause precedes effect; the general statement precedes the example.</li>
+<li><b>Sentence improvement</b> &mdash; Choose the shortest option that is grammatical and does not change the meaning.</li>
+<li><b>Redundancy</b> &mdash; <i>Return back, repeat again, revert back, cope up with, discuss about</i> are all wrong.</li>
+<li><b>Parallel structure</b> &mdash; Items in a list must share a grammatical form: <i>reading, writing and speaking</i>, not <i>reading, writing and to speak</i>.</li>
+<li><b>Misplaced modifiers</b> &mdash; A participial phrase at the front must describe the subject of the main clause.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>A diversified use P : as a heating or power generation fuel by converting gas into Q : adding a new dimension to the traditional use of gas R : of natural gas is emerging S : amongst other p… <i>(2023)</i></li>
+<li>Faced with the P : traditional culture in the pre-independence India Q : challenge of the intrusion of colonial culture and ideology R : developed during the nineteenth century S : at attemp… <i>(2023)</i></li>
+<li>Rearrange the following parts to form a meaningful sentence: P. technological advancement 6 Q. has led to R. in many fields S. a significant leap <i>(2025)</i></li>
+</ul></div>
+<h3 id="idioms-phrasal-verbs">Idioms &amp; Phrasal Verbs</h3>
+<p class="lede chlede">Vocabulary &middot; about <b>0.0</b> questions per paper &middot; 0 in the base, 2 in the 2025&ndash;26 sample &middot; 3 concepts</p>
+<ol>
+<li><b>Learn them as whole units</b> &mdash; An idiom cannot be worked out from its parts - <i>to throw in the towel</i> has nothing to do with towels.</li>
+<li><b>The high-frequency list</b> &mdash; A few dozen recur across papers.</li>
+<li><b>Particles change everything</b> &mdash; <i>Take after</i> resemble, <i>take off</i> remove or depart, <i>take on</i> accept a challenge, <i>take over</i> assume control.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>He is really feeling under the weather today; he has a terrible cold. (I) feeling like the weather (II) feeling over the weather (III) feeling in the weather <i>(2022)</i></li>
+<li>Choose the correct meaning of the idiom “to throw in the towel”. <i>(2025)</i></li>
+</ul></div>
+<p class="foot">Built from src/weightage.py and the concept modules in src/. Rebuild with <code>python3 build_docs.py</code>.</p>
+</div></body></html>

@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BITSAT Chemistry — Revision Booklet</title>
+<style>
+:root{
+  --ink:#1a1a1a; --dim:#5b6470; --rule:#d8dde4; --bg:#ffffff; --panel:#f6f8fa;
+  --accent:#1f5d8c; --accent2:#0e7c6b; --warn:#9a3a1e; --soft:#eef3f8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+.wrap{max-width:52rem;margin:0 auto;padding:2.4rem 1.2rem 5rem;}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 .3rem;letter-spacing:-.01em}
+h1 .sub{display:block;font-size:.95rem;font-weight:400;color:var(--dim);margin-top:.45rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0}
+h2{font-size:1.28rem;margin:2.6rem 0 .6rem;padding-bottom:.3rem;border-bottom:2px solid var(--accent);}
+h3{font-size:1.06rem;margin:1.8rem 0 .4rem;color:var(--accent);}
+h4{font-size:.98rem;margin:1.2rem 0 .3rem;}
+p{margin:.55rem 0}
+a{color:var(--accent)}
+.lede{color:var(--dim);font-size:.96rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.note{background:var(--panel);border-left:3px solid var(--accent);padding:.7rem .9rem;
+  margin:1rem 0;font-size:.92rem;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.note b{color:var(--accent)}
+.warnbox{background:#fdf4f0;border-left:3px solid var(--warn);}
+.warnbox b{color:var(--warn)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+th,td{border-bottom:1px solid var(--rule);padding:.42rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;font-size:.82rem;text-transform:uppercase;
+  letter-spacing:.03em;color:var(--dim);border-bottom:2px solid var(--rule)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.unit td{background:#fbfcfd;font-weight:600}
+tbody tr:hover{background:#fcfdff}
+.bar{display:inline-block;height:.62rem;background:var(--accent);border-radius:1px;
+  vertical-align:middle;min-width:1px}
+.bar.r{background:var(--accent2);opacity:.65}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;
+  font-family:system-ui,sans-serif;background:var(--soft);color:var(--dim);
+  border-radius:3px;padding:.1rem .4rem;margin-right:.35rem}
+.tag.hot{background:#fdecea;color:#9a3a1e}
+.tag.core{background:#e7f2f8;color:var(--accent)}
+ul,ol{margin:.5rem 0 .5rem 1.15rem;padding:0}
+li{margin:.24rem 0}
+.concept{border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;margin:1rem 0;}
+.concept > .name{font-weight:700;font-size:1.02rem}
+.concept .idea{margin:.35rem 0 .1rem}
+.dm{text-align:center;margin:.7rem 0;font-size:1.02rem}
+.fr{display:inline-block;vertical-align:-0.52em;text-align:center;margin:0 .18em;line-height:1.12}
+.fr .nu{display:block;padding:0 .25em;border-bottom:1.3px solid currentColor}
+.fr .de{display:block;padding:0 .25em}
+.rad{white-space:nowrap}
+.rad .rx{border-top:1.3px solid currentColor;padding:0 .12em .02em}
+.vec{position:relative;white-space:nowrap}
+.vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.72em;font-size:.72em;text-align:center}
+.unit{font-style:normal;color:var(--dim)}
+.ex{background:var(--panel);border-radius:5px;padding:.7rem .9rem;margin:.7rem 0 .2rem;
+  font-size:.94rem}
+.ex .q{font-weight:600}
+.ex .s{margin-top:.4rem}
+.ex .a{margin-top:.4rem;font-weight:700;color:var(--accent2)}
+.trap{font-size:.89rem;color:var(--warn);margin-top:.45rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.asked{font-size:.86rem;color:var(--dim);margin:.5rem 0 0;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.asked li{margin:.18rem 0}
+.toc{columns:2;column-gap:2rem;font-size:.92rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.toc a{text-decoration:none}
+.toc div{break-inside:avoid;margin:.18rem 0}
+hr{border:0;border-top:1px solid var(--rule);margin:2.4rem 0}
+.foot{color:var(--dim);font-size:.85rem;margin-top:3rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--soft);
+  padding:.06em .3em;border-radius:3px}
+@media (max-width:640px){ .toc{columns:1} .wrap{padding:1.5rem .9rem 3rem} }
+@media print{
+  /* Paper, not a screen dump. The page box is set by the PDF builder (A4 with
+     real margins and a page number in the footer), so nothing here fights it. */
+  @page{ size:A4 }
+  body{font-size:10.2pt;line-height:1.5}
+  .wrap{max-width:none;padding:0}
+  h1{font-size:19pt} h2{font-size:13pt;margin-top:1.5em} h3{font-size:11pt}
+  /* a heading must not be the last thing on a sheet */
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  /* a chapter heading and its weightage line must travel with the first block
+     under them, or the heading is stranded alone at the foot of a sheet */
+  .chlede{break-after:avoid;page-break-after:avoid;break-inside:avoid}
+  .concept,.ex,.note,table,.dm{break-inside:avoid;page-break-inside:avoid}
+  p,li{orphans:3;widows:3}
+  /* the tints are what separate an example from the prose - keep them */
+  .concept,.ex,.note,th,tr.unit td,.bar{
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit;text-decoration:none}
+  .toc{columns:2}
+  .foot{border-top:1px solid var(--rule);padding-top:.5em}
+  /* opt-in: start every chapter on a fresh sheet (build_pdfs.py --chapter-breaks) */
+  body.chbreaks h2.ch{break-before:page;page-break-before:always}
+  body.chbreaks h2.ch:first-of-type{break-before:auto;page-break-before:auto}
+}
+</style>
+</head><body><div class="wrap">
+<h1>BITSAT Chemistry — Revision Booklet<span class="sub">Concept, explanation, worked example. Ordered by how much of the paper each chapter has been worth. Generated by src/build_docs.py.</span></h1>
+<p class="lede">Every concept the BITSAT Chemistry paper actually tests, explained and then shown working on an example. <b>20 chapters, 107 concepts, 74 worked examples.</b> Chapters are ordered by weightage, heaviest first, so reading top to bottom is reading in order of return.</p>
+<div class="note">The companion sheet <b>BITSAT-Chemistry-Concepts-and-Weightage.html</b> has the same chapters with the numbers behind that ordering, and real past questions for each.</div>
+<h2>Contents</h2><div class='toc'>
+<div><a href="#b-atomic-structure-chemical-bonding">Atomic Structure &amp; Chemical Bonding</a> <span style="color:var(--dim)">4.9</span></div>
+<div><a href="#b-p-d-and-f-block-elements">p-, d- and f-block Elements</a> <span style="color:var(--dim)">4.0</span></div>
+<div><a href="#b-equilibrium-ionic-equilibrium-solutions">Equilibrium, Ionic Equilibrium &amp; Solutions</a> <span style="color:var(--dim)">3.2</span></div>
+<div><a href="#b-biomolecules-polymers">Biomolecules &amp; Polymers</a> <span style="color:var(--dim)">2.7</span></div>
+<div><a href="#b-goc-hydrocarbons-aromaticity">GOC, Hydrocarbons &amp; Aromaticity</a> <span style="color:var(--dim)">1.7</span></div>
+<div><a href="#b-hydrogen-s-block-elements">Hydrogen &amp; s-block Elements</a> <span style="color:var(--dim)">1.7</span></div>
+<div><a href="#b-states-of-matter-solid-state">States of Matter &amp; Solid State</a> <span style="color:var(--dim)">1.7</span></div>
+<div><a href="#b-chemical-thermodynamics">Chemical Thermodynamics</a> <span style="color:var(--dim)">1.5</span></div>
+<div><a href="#b-chemical-kinetics">Chemical Kinetics</a> <span style="color:var(--dim)">1.3</span></div>
+<div><a href="#b-electrochemistry">Electrochemistry</a> <span style="color:var(--dim)">1.3</span></div>
+<div><a href="#b-everyday-industrial-environmental-chemistry">Everyday, Industrial &amp; Environmental Chemistry</a> <span style="color:var(--dim)">1.3</span></div>
+<div><a href="#b-alcohols-phenols-ethers">Alcohols, Phenols &amp; Ethers</a> <span style="color:var(--dim)">0.8</span></div>
+<div><a href="#b-surface-chemistry-colloids">Surface Chemistry &amp; Colloids</a> <span style="color:var(--dim)">0.8</span></div>
+<div><a href="#b-aldehydes-ketones-carboxylic-acids">Aldehydes, Ketones &amp; Carboxylic Acids</a> <span style="color:var(--dim)">0.6</span></div>
+<div><a href="#b-stereochemistry-isomerism">Stereochemistry &amp; Isomerism</a> <span style="color:var(--dim)">0.6</span></div>
+<div><a href="#b-mole-concept-stoichiometry">Mole Concept &amp; Stoichiometry</a> <span style="color:var(--dim)">0.4</span></div>
+<div><a href="#b-periodic-table-periodicity">Periodic Table &amp; Periodicity</a> <span style="color:var(--dim)">0.4</span></div>
+<div><a href="#b-practical-analytical-chemistry">Practical &amp; Analytical Chemistry</a> <span style="color:var(--dim)">0.4</span></div>
+<div><a href="#b-haloalkanes-haloarenes">Haloalkanes &amp; Haloarenes</a> <span style="color:var(--dim)">0.4</span></div>
+<div><a href="#b-amines-nitrogen-compounds">Amines &amp; Nitrogen Compounds</a> <span style="color:var(--dim)">0.2</span></div>
+</div>
+<h2 class="ch" id="b-atomic-structure-chemical-bonding">Atomic Structure &amp; Chemical Bonding</h2>
+<p class="lede chlede">Atomic Structure &middot; about <b>4.9</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Quantum numbers and the filling rules</div>
+<p class="idea">n fixes the shell, l the shape, m the orientation, s the spin; fill in order of (n + l), lowest first.</p>
+<div class="dm">l = 0,1,2,3 &rarr; s,p,d,f &nbsp;&nbsp; m = &minus;l &hellip; +l &nbsp;&nbsp; electrons in a shell = 2n<sup>2</sup></div>
+<p>Hund's rule (fill singly before pairing) and the stability of half- and fully-filled subshells give the two famous exceptions: Cr is [Ar]3d<sup>5</sup>4s<sup>1</sup> and Cu is [Ar]3d<sup>10</sup>4s<sup>1</sup>.</p>
+<div class="ex"><div class="q">Example. Write the electronic configuration of Cr (Z = 24).</div><div class="s">The expected 3d<sup>4</sup>4s<sup>2</sup> loses to the half-filled 3d<sup>5</sup>.</div><div class="a">Answer: [Ar] 3d<sup>5</sup> 4s<sup>1</sup></div></div>
+</div>
+<div class="concept">
+<div class="name">Bohr's model for hydrogen-like species</div>
+<p class="idea">Everything scales with Z: radius as n<sup>2</sup>/Z, energy as Z<sup>2</sup>/n<sup>2</sup>.</p>
+<div class="dm">r<sub>n</sub> = 0.529<span class="fr"><span class="nu">n<sup>2</sup></span><span class="de">Z</span></span> &Aring; &nbsp;&nbsp; E<sub>n</sub> = &minus;13.6<span class="fr"><span class="nu">Z<sup>2</sup></span><span class="de">n<sup>2</sup></span></span> eV</div>
+<div class="ex"><div class="q">Example. The Bohr radius of hydrogen (n = 1) is 0.530 &Aring;. Find the radius of the n = 2 orbit of He<sup>+</sup>.</div><div class="s">r &prop; n<sup>2</sup>/Z = 4/2 = 2 times the hydrogen ground state.</div><div class="a">Answer: 1.06 &Aring;</div></div>
+</div>
+<div class="concept">
+<div class="name">Radial probability plots</div>
+<p class="idea">The number of radial nodes is n &minus; l &minus; 1; angular nodes number l; total nodes n &minus; 1.</p>
+<p>A 2s orbital has one radial node, 1s has none - which is what the dot-density diagrams in the papers are testing.</p>
+</div>
+<div class="concept">
+<div class="name">Hybridisation and VSEPR</div>
+<p class="idea">Count &sigma; bonds plus lone pairs on the central atom: 2 &rarr; sp, 3 &rarr; sp<sup>2</sup>, 4 &rarr; sp<sup>3</sup>, 5 &rarr; sp<sup>3</sup>d, 6 &rarr; sp<sup>3</sup>d<sup>2</sup>.</p>
+<div class="dm">H = <span class="fr"><span class="nu">1</span><span class="de">2</span></span>[V + M &minus; C + A]</div>
+<p>Lone pairs repel harder than bond pairs, so each lone pair squeezes the bond angle: CH<sub>4</sub> 109.5&deg;, NH<sub>3</sub> 107&deg;, H<sub>2</sub>O 104.5&deg;.</p>
+<div class="ex"><div class="q">Example. Which of CH<sub>4</sub>, NF<sub>3</sub>, NH<sub>4</sub><sup>+</sup>, H<sub>2</sub>O has the largest bond angle?</div><div class="s">All four are sp<sup>3</sup>; count lone pairs: 0, 1, 0, 2. The two with none are tetrahedral at 109.5&deg;.</div><div class="a">Answer: CH<sub>4</sub> and NH<sub>4</sub><sup>+</sup>, both 109.5&deg;</div></div>
+</div>
+<div class="concept">
+<div class="name">Molecular orbital theory and bond order</div>
+<p class="idea">Bond order = (N<sub>b</sub> &minus; N<sub>a</sub>)/2; higher bond order means shorter, stronger bond.</p>
+<div class="dm">O<sub>2</sub> 2.0 &nbsp; O<sub>2</sub><sup>&minus;</sup> 1.5 &nbsp; O<sub>2</sub><sup>2&minus;</sup> 1.0 &nbsp; N<sub>2</sub> 3.0 &nbsp; N<sub>2</sub><sup>+</sup> 2.5</div>
+<p>Any species with unpaired electrons in its MOs is paramagnetic - O<sub>2</sub> famously is, which valence bond theory cannot explain.</p>
+<div class="ex"><div class="q">Example. In which pair is the stronger bond in the first species: (I) O<sub>2</sub><sup>2&minus;</sup>, O<sub>2</sub> (II) N<sub>2</sub>, N<sub>2</sub><sup>+</sup>?</div><div class="s">(I) 1.0 vs 2.0 - no. (II) 3.0 vs 2.5 - yes.</div><div class="a">Answer: II only</div></div>
+</div>
+<div class="concept">
+<div class="name">Polarity and dipole moment</div>
+<p class="idea">A molecule is polar only if the bond dipoles do not cancel by symmetry.</p>
+<p>CO<sub>2</sub> is linear and non-polar despite polar bonds; H<sub>2</sub>O is bent and polar. Order of polarity in a series follows the electronegativity difference, tempered by shape.</p>
+<div class="ex"><div class="q">Example. Which of CO<sub>2</sub>, H<sub>2</sub>O, NH<sub>3</sub>, SO<sub>2</sub> is non-polar?</div><div class="s">Only CO<sub>2</sub> is symmetric enough for the two C=O dipoles to cancel.</div><div class="a">Answer: CO<sub>2</sub></div></div>
+</div>
+<div class="concept">
+<div class="name">Hydrogen bonding</div>
+<p class="idea">Only with F, O or N. It raises boiling point, and intramolecular H-bonding lowers it.</p>
+<p>Each water molecule makes four hydrogen bonds in ice. o-nitrophenol boils lower than the para isomer because its hydrogen bond is internal and so does not hold molecules together.</p>
+<div class="ex"><div class="q">Example. Which of methanol, ethane, dimethyl ether and propane has the highest boiling point?</div><div class="s">Only methanol has an O&ndash;H and so can hydrogen bond.</div><div class="a">Answer: Methanol</div></div>
+</div>
+<div class="concept">
+<div class="name">Resonance and canonical forms</div>
+<p class="idea">More canonical structures means more delocalisation and more stability.</p>
+<p>Carbonate and nitrate have three equivalent forms, so all their bonds are identical and intermediate between single and double.</p>
+</div>
+<div class="concept">
+<div class="name">Formal charge</div>
+<p class="idea">FC = valence electrons &minus; non-bonding &minus; &frac12;(bonding). The best Lewis structure minimises it.</p>
+<div class="dm">FC = V &minus; N &minus; <span class="fr"><span class="nu">B</span><span class="de">2</span></span></div>
+<div class="ex"><div class="q">Example. In PO<sub>4</sub><sup>3&minus;</sup> with one P=O and three P&ndash;O<sup>&minus;</sup>, find the formal charge on a single-bonded O and the average P&ndash;O bond order.</div><div class="s">Single-bonded O: 6 &minus; 6 &minus; 1 = &minus;1. Four bonds share five bonding pairs.</div><div class="a">Answer: &minus;1 and bond order 1.25</div></div>
+</div>
+<h2 class="ch" id="b-p-d-and-f-block-elements">p-, d- and f-block Elements</h2>
+<p class="lede chlede">p-, d- and f-block Elements &middot; about <b>4.0</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Coordination number and the formula of a complex</div>
+<p class="idea">Count the donor atoms, not the ligands: a bidentate ligand contributes two.</p>
+<div class="dm">[Co(en)<sub>2</sub>Cl<sub>2</sub>]<sup>+</sup>: 2 &times; 2 + 2 = 6</div>
+<div class="ex"><div class="q">Example. Find the coordination number of the metal in [Co(en)<sub>2</sub>Cl<sub>2</sub>]<sup>+</sup>.</div><div class="s">en is bidentate, so two of them give four donor atoms; the two chlorides give two more.</div><div class="a">Answer: 6</div></div>
+<p class="trap"><b>Trap.</b> Counting ligands. en, ox and EDTA are not monodentate.</p>
+</div>
+<div class="concept">
+<div class="name">Oxidation number of the central metal</div>
+<p class="idea">Charge on the complex = oxidation number + sum of ligand charges.</p>
+<div class="ex"><div class="q">Example. Find the oxidation state of Cr in K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>.</div><div class="s">2(+1) + 2x + 7(&minus;2) = 0.</div><div class="a">Answer: +6</div></div>
+</div>
+<div class="concept">
+<div class="name">Crystal field theory and colour</div>
+<p class="idea">&Delta;<sub>o</sub> decides high or low spin; the complement of the absorbed colour is the colour seen.</p>
+<div class="dm">spectrochemical series: I<sup>&minus;</sup> &lt; Br<sup>&minus;</sup> &lt; Cl<sup>&minus;</sup> &lt; F<sup>&minus;</sup> &lt; OH<sup>&minus;</sup> &lt; H<sub>2</sub>O &lt; NH<sub>3</sub> &lt; en &lt; CN<sup>&minus;</sup> &lt; CO</div>
+<p>A strong-field ligand raises &Delta;<sub>o</sub>, so the absorption moves to shorter wavelength. A d<sup>0</sup> or d<sup>10</sup> ion has no d&ndash;d transition and is colourless - Zn<sup>2+</sup>, Sc<sup>3+</sup>, Cu<sup>+</sup>.</p>
+<div class="ex"><div class="q">Example. [Ti(H<sub>2</sub>O)<sub>6</sub>]<sup>3+</sup> absorbs at 500 nm. Which ligand would move the absorption to shorter wavelength?</div><div class="s">A stronger field ligand raises &Delta;, and E = hc/&lambda;.</div><div class="a">Answer: CN<sup>&minus;</sup> (or any ligand higher in the series)</div></div>
+</div>
+<div class="concept">
+<div class="name">Spin-only magnetic moment</div>
+<p class="idea">&mu; = &radic;(n(n+2)) BM, with n the number of unpaired electrons.</p>
+<div class="dm">&mu; = <span class="rad">&radic;<span class="rx">n(n + 2)</span></span> BM &nbsp;&nbsp; n = 1,2,3,4,5 &rarr; 1.73, 2.83, 3.87, 4.90, 5.92</div>
+<div class="ex"><div class="q">Example. Find the spin-only magnetic moment of Fe<sup>3+</sup>.</div><div class="s">Fe<sup>3+</sup> is d<sup>5</sup>, high spin, so n = 5. &radic;35.</div><div class="a">Answer: &asymp; 5.92 BM</div></div>
+</div>
+<div class="concept">
+<div class="name">Isomerism in complexes</div>
+<p class="idea">Ionisation, hydrate, linkage and coordination isomerism; plus geometrical and optical.</p>
+<p>Linkage isomerism needs an ambidentate ligand - NO<sub>2</sub><sup>&minus;</sup>, SCN<sup>&minus;</sup>, CN<sup>&minus;</sup>. An octahedral MA<sub>4</sub>B<sub>2</sub> has exactly two geometrical isomers, cis and trans.</p>
+<div class="ex"><div class="q">Example. How many geometrical isomers does [Cr(NH<sub>3</sub>)<sub>4</sub>Cl<sub>2</sub>]<sup>+</sup> have?</div><div class="s">MA<sub>4</sub>B<sub>2</sub> octahedral.</div><div class="a">Answer: 2 - cis and trans</div></div>
+</div>
+<div class="concept">
+<div class="name">Transition metal trends</div>
+<p class="idea">Variable oxidation states, coloured ions, catalytic behaviour, complex formation - all from the partly filled d subshell.</p>
+<p>Mn shows the widest range of oxidation states (+2 to +7) because it has the most unpaired d electrons available. The lanthanoid contraction makes the 4d and 5d elements of a group nearly the same size.</p>
+</div>
+<div class="concept">
+<div class="name">The p-block, group by group</div>
+<p class="idea">The inert pair effect makes the lower oxidation state more stable down a group.</p>
+<p>Ge(II) is a reducing agent while Pb(IV) is an oxidant, because +2 is stable for Pb and +4 for Ge. Interhalogens, oxoacids of P and S, and the oxides of nitrogen are the recurring topics.</p>
+<div class="ex"><div class="q">Example. Why is Ge(II) a reducing agent while Pb(IV) is an oxidant?</div><div class="s">Down group 14 the inert pair effect stabilises +2; Ge prefers +4 and Pb prefers +2.</div><div class="a">Answer: The inert pair effect</div></div>
+</div>
+<div class="concept">
+<div class="name">Oxoacids and the P&ndash;OH count</div>
+<p class="idea">The number of ionisable hydrogens equals the number of P&ndash;OH groups, not the total H.</p>
+<div class="ex"><div class="q">Example. How many P&ndash;OH bonds does pyrophosphoric acid H<sub>4</sub>P<sub>2</sub>O<sub>7</sub> have?</div><div class="s">Two P atoms, each carrying two OH, with one bridging O and two P=O.</div><div class="a">Answer: 4</div></div>
+</div>
+<h2 class="ch" id="b-equilibrium-ionic-equilibrium-solutions">Equilibrium, Ionic Equilibrium &amp; Solutions</h2>
+<p class="lede chlede">Physical and Chemical Equilibria &middot; about <b>3.2</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">K<sub>c</sub>, K<sub>p</sub> and the direction of a reaction</div>
+<p class="idea">Compare Q with K: Q &lt; K goes forward, Q &gt; K goes back.</p>
+<div class="dm">K<sub>p</sub> = K<sub>c</sub>(RT)<sup>&Delta;n</sup>, &nbsp; &Delta;n = moles of gaseous product &minus; reactant</div>
+<div class="ex"><div class="q">Example. For N<sub>2</sub> + 3H<sub>2</sub> &#8652; 2NH<sub>3</sub>, 1 mol N<sub>2</sub> and 3 mol H<sub>2</sub> in 1 L give 0.4 mol NH<sub>3</sub> at equilibrium. Find [H<sub>2</sub>].</div><div class="s">0.4 mol NH<sub>3</sub> consumes 0.6 mol H<sub>2</sub>. 3 &minus; 0.6 = 2.4 in 1 L.</div><div class="a">Answer: 2.4 M</div></div>
+</div>
+<div class="concept">
+<div class="name">Le Chatelier's principle</div>
+<p class="idea">The system shifts to undo the change - but only for a change it can feel.</p>
+<p>Adding an inert gas at constant volume changes nothing. Pressure only shifts an equilibrium with &Delta;n &ne; 0. A catalyst never shifts an equilibrium, it only shortens the wait.</p>
+</div>
+<div class="concept">
+<div class="name">pH, pOH and the ion product of water</div>
+<p class="idea">pH + pOH = 14 at 25&deg;C, and pH = &minus;log[H<sup>+</sup>].</p>
+<div class="dm">K<sub>w</sub> = [H<sup>+</sup>][OH<sup>&minus;</sup>] = 10<sup>&minus;14</sup></div>
+<div class="ex"><div class="q">Example. Find the pH of 0.01 M HCl.</div><div class="s">Strong acid, fully dissociated: [H<sup>+</sup>] = 10<sup>&minus;2</sup>.</div><div class="a">Answer: pH = 2</div></div>
+</div>
+<div class="concept">
+<div class="name">Weak acid dissociation</div>
+<p class="idea">[H<sup>+</sup>] = &radic;(K<sub>a</sub>C), and the degree of dissociation rises on dilution.</p>
+<div class="dm">K<sub>a</sub> = <span class="fr"><span class="nu">C&alpha;<sup>2</sup></span><span class="de">1 &minus; &alpha;</span></span> &asymp; C&alpha;<sup>2</sup> &nbsp;&nbsp; pH = <span class="fr"><span class="nu">1</span><span class="de">2</span></span>(pK<sub>a</sub> &minus; log C)</div>
+<div class="ex"><div class="q">Example. A 0.01 M weak acid HA has pH 4. Find K<sub>a</sub>.</div><div class="s">[H<sup>+</sup>] = 10<sup>&minus;4</sup>. K<sub>a</sub> = (10<sup>&minus;4</sup>)<sup>2</sup>/0.01.</div><div class="a">Answer: 10<sup>&minus;6</sup></div></div>
+</div>
+<div class="concept">
+<div class="name">Buffers and the Henderson equation</div>
+<p class="idea">A buffer resists pH change; it is most effective when pH = pK<sub>a</sub>.</p>
+<div class="dm">pH = pK<sub>a</sub> + log<span class="fr"><span class="nu">[salt]</span><span class="de">[acid]</span></span></div>
+<div class="ex"><div class="q">Example. 0.1 mol acetic acid (pK<sub>a</sub> = 4.74) and 0.2 mol sodium acetate in 1 L. Find the pH.</div><div class="s">pH = 4.74 + log(0.2/0.1) = 4.74 + 0.30.</div><div class="a">Answer: 5.04</div></div>
+</div>
+<div class="concept">
+<div class="name">Solubility product</div>
+<p class="idea">K<sub>sp</sub> fixes the solubility, and a common ion drives it down hard.</p>
+<div class="dm">AB: K<sub>sp</sub> = s<sup>2</sup> &nbsp;&nbsp; AB<sub>2</sub>: K<sub>sp</sub> = 4s<sup>3</sup> &nbsp;&nbsp; A<sub>2</sub>B<sub>3</sub>: K<sub>sp</sub> = 108s<sup>5</sup></div>
+<p>Whichever salt needs the smaller concentration of the added ion to reach its K<sub>sp</sub> precipitates first.</p>
+<div class="ex"><div class="q">Example. K<sub>sp</sub> of Ni(OH)<sub>2</sub> is 1.9 &times; 10<sup>&minus;15</sup>. Find its molar solubility.</div><div class="s">4s<sup>3</sup> = 1.9 &times; 10<sup>&minus;15</sup>, s<sup>3</sup> = 4.75 &times; 10<sup>&minus;16</sup>.</div><div class="a">Answer: s &asymp; 7.8 &times; 10<sup>&minus;6</sup> M</div></div>
+</div>
+<div class="concept">
+<div class="name">Salt hydrolysis</div>
+<p class="idea">Strong acid + weak base &rarr; acidic salt; weak acid + strong base &rarr; basic; both strong &rarr; neutral.</p>
+<div class="ex"><div class="q">Example. Which of NaCl, NH<sub>4</sub>Cl, CH<sub>3</sub>COONa and KNO<sub>3</sub> does not hydrolyse?</div><div class="s">NaCl and KNO<sub>3</sub> come from a strong acid and a strong base.</div><div class="a">Answer: NaCl (and KNO<sub>3</sub>)</div></div>
+</div>
+<div class="concept">
+<div class="name">Colligative properties</div>
+<p class="idea">They count particles, not identity - so the van't Hoff factor i is what the question is really about.</p>
+<div class="dm">&Delta;T<sub>b</sub> = iK<sub>b</sub>m &nbsp;&nbsp; &Delta;T<sub>f</sub> = iK<sub>f</sub>m &nbsp;&nbsp; &pi; = iCRT</div>
+<p>i = 1 for urea or glucose, 2 for NaCl, 3 for CaCl<sub>2</sub> or K<sub>2</sub>SO<sub>4</sub>. Vapour pressure lowering, boiling point elevation, freezing point depression and osmotic pressure are colligative; viscosity and refractive index are not.</p>
+<div class="ex"><div class="q">Example. 0.1 m urea and 0.05 m CaCl<sub>2</sub>: which depresses the freezing point more?</div><div class="s">Urea i = 1 gives 0.1 effective molality; CaCl<sub>2</sub> i = 3 gives 0.15.</div><div class="a">Answer: CaCl<sub>2</sub></div></div>
+</div>
+<h2 class="ch" id="b-biomolecules-polymers">Biomolecules &amp; Polymers</h2>
+<p class="lede chlede">Organic Compounds with Oxygen and Nitrogen &middot; about <b>2.7</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Carbohydrates</div>
+<p class="idea">Glucose is an aldohexose, fructose a ketohexose; sucrose is a non-reducing disaccharide.</p>
+<p>Sucrose is &alpha;-D-glucose linked to &beta;-D-fructose through both anomeric carbons, which is exactly why it does not reduce Tollens or Fehling.</p>
+<div class="ex"><div class="q">Example. What does sucrose contain?</div><div class="s">The glycosidic bond joins C1 of glucose to C2 of fructose.</div><div class="a">Answer: &alpha;-D-glucose and &beta;-D-fructose</div></div>
+</div>
+<div class="concept">
+<div class="name">Osazone formation</div>
+<p class="idea">Glucose uses three molecules of phenylhydrazine, not two.</p>
+<div class="ex"><div class="q">Example. How many molecules of phenylhydrazine does glucose need to form an osazone?</div><div class="s">One condenses at C1, one oxidises C2, and one condenses at the new keto group.</div><div class="a">Answer: 3</div></div>
+</div>
+<div class="concept">
+<div class="name">Amino acids and proteins</div>
+<p class="idea">Amino acids exist as zwitterions; the peptide bond is an amide.</p>
+<p>The &alpha;-helix is held by hydrogen bonds between the C=O of one residue and the N&ndash;H four residues along. Ninhydrin gives a blue-violet colour with all amino acids except proline, which gives yellow.</p>
+<div class="ex"><div class="q">Example. Which amino acid gives a yellow colour with ninhydrin?</div><div class="s">The one with a secondary amino group, so the usual blue-violet chromophore cannot form.</div><div class="a">Answer: Proline</div></div>
+</div>
+<div class="concept">
+<div class="name">Vitamins and deficiency</div>
+<p class="idea">A, D, E, K are fat soluble; B and C are water soluble and must be supplied daily.</p>
+<div class="ex"><div class="q">Example. Cheilosis and digestive disorders are due to a deficiency of:</div><div class="s">Cracked lips at the corners is the classic riboflavin sign.</div><div class="a">Answer: Vitamin B<sub>2</sub> (riboflavin)</div></div>
+</div>
+<div class="concept">
+<div class="name">Nucleic acids</div>
+<p class="idea">DNA has deoxyribose and thymine; RNA has ribose and uracil. A pairs with T (or U), G with C.</p>
+<p>A&ndash;T is two hydrogen bonds, G&ndash;C is three, which is why GC-rich DNA melts at a higher temperature.</p>
+</div>
+<div class="concept">
+<div class="name">Polymers</div>
+<p class="idea">Addition polymers come from alkenes; condensation polymers lose a small molecule.</p>
+<p>Nylon-6,6 from hexamethylenediamine and adipic acid; Bakelite from phenol and formaldehyde; melamine crockery from melamine and formaldehyde; Teflon and PVC are addition.</p>
+<div class="ex"><div class="q">Example. Nylon-6,6 is obtained from:</div><div class="s">Two six-carbon monomers, hence the name.</div><div class="a">Answer: Hexamethylenediamine and adipic acid</div></div>
+</div>
+<h2 class="ch" id="b-goc-hydrocarbons-aromaticity">GOC, Hydrocarbons &amp; Aromaticity</h2>
+<p class="lede chlede">Principles of Organic Chemistry and Hydrocarbons &middot; about <b>1.7</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Inductive, resonance and hyperconjugation</div>
+<p class="idea">Inductive dies out over three bonds; resonance does not, and it is stronger.</p>
+<p>More alkyl groups means more hyperconjugation, so carbocation stability runs 3&deg; &gt; 2&deg; &gt; 1&deg; &gt; CH<sub>3</sub><sup>+</sup>. A benzylic or allylic cation beats all of them, because resonance delocalises the charge.</p>
+</div>
+<div class="concept">
+<div class="name">IUPAC nomenclature</div>
+<p class="idea">Longest chain containing the principal group, lowest locants, alphabetical prefixes.</p>
+<div class="ex"><div class="q">Example. Name CH<sub>3</sub>&ndash;CH<sub>2</sub>&ndash;CH(CH<sub>3</sub>)&ndash;CH<sub>2</sub>&ndash;CH<sub>3</sub>.</div><div class="s">Five carbons in the chain, methyl on C-3.</div><div class="a">Answer: 3-methylpentane</div></div>
+</div>
+<div class="concept">
+<div class="name">Markovnikov and the peroxide effect</div>
+<p class="idea">HX adds so the H goes to the carbon with more hydrogens - unless peroxides are present and the halogen is Br.</p>
+<div class="ex"><div class="q">Example. What does C<sub>6</sub>H<sub>5</sub>CH=CHCH<sub>3</sub> give with HBr?</div><div class="s">The benzylic carbocation is the more stable, so Br<sup>&minus;</sup> ends up next to the ring.</div><div class="a">Answer: C<sub>6</sub>H<sub>5</sub>CHBrCH<sub>2</sub>CH<sub>3</sub></div></div>
+</div>
+<div class="concept">
+<div class="name">Aromaticity - H&uuml;ckel's rule</div>
+<p class="idea">Cyclic, planar, fully conjugated and (4n + 2) &pi; electrons.</p>
+<p>Benzene 6, cyclopentadienyl anion 6, tropylium cation 6 - all aromatic. Cyclobutadiene has 4 and is antiaromatic.</p>
+</div>
+<div class="concept">
+<div class="name">Electrophilic aromatic substitution</div>
+<p class="idea">&ndash;OH, &ndash;NH<sub>2</sub>, &ndash;R activate and direct ortho/para; &ndash;NO<sub>2</sub>, &ndash;CN, &ndash;COOH deactivate and direct meta.</p>
+<p>Halogens are the odd ones: deactivating (inductive) but ortho/para directing (resonance).</p>
+<div class="ex"><div class="q">Example. Which of benzene, toluene, nitrobenzene and chlorobenzene undergoes electrophilic substitution fastest?</div><div class="s">The most activated ring.</div><div class="a">Answer: Toluene</div></div>
+</div>
+<div class="concept">
+<div class="name">Side-chain halogenation against ring halogenation</div>
+<p class="idea">Cl<sub>2</sub> with light or heat attacks the side chain; with a Lewis acid it attacks the ring.</p>
+<div class="ex"><div class="q">Example. Toluene + Cl<sub>2</sub> under boiling conditions gives benzotrichloride, which with water gives:</div><div class="s">Three chlorines on one carbon hydrolyse to a &ndash;CHO, then further.</div><div class="a">Answer: Benzoic acid (via benzaldehyde)</div></div>
+</div>
+<h2 class="ch" id="b-hydrogen-s-block-elements">Hydrogen &amp; s-block Elements</h2>
+<p class="lede chlede">Hydrogen and s-block Elements &middot; about <b>1.7</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Types of hydride</div>
+<p class="idea">Ionic with s-block, covalent with p-block, metallic (interstitial) with most d- and f-block metals.</p>
+<p>Groups 7, 8 and 9 leave a gap - the hydride gap. Ionic hydrides react with water to give hydrogen and the metal hydroxide.</p>
+<div class="ex"><div class="q">Example. What do ionic hydrides give with water?</div><div class="s">NaH + H<sub>2</sub>O &rarr; NaOH + H<sub>2</sub>.</div><div class="a">Answer: A metal hydroxide and hydrogen gas</div></div>
+</div>
+<div class="concept">
+<div class="name">Ortho and para hydrogen</div>
+<p class="idea">Same chemistry, different nuclear spin alignment - and so different physical properties.</p>
+<div class="ex"><div class="q">Example. Ortho and para forms of hydrogen have:</div><div class="s">The spins of the two nuclei are parallel in ortho and opposed in para.</div><div class="a">Answer: Different nuclear spins, identical chemical properties</div></div>
+</div>
+<div class="concept">
+<div class="name">Hydrogen peroxide</div>
+<p class="idea">An open-book structure, and both an oxidising and a reducing agent.</p>
+<p>It oxidises PbS to PbSO<sub>4</sub> and reduces acidified KMnO<sub>4</sub> - so whether it acts as oxidant or reductant depends entirely on what it meets.</p>
+<div class="ex"><div class="q">Example. Is H<sub>2</sub>O<sub>2</sub> an oxidising or a reducing agent?</div><div class="s">Oxygen is at &minus;1, midway between 0 and &minus;2, so it can go either way.</div><div class="a">Answer: Both</div></div>
+</div>
+<div class="concept">
+<div class="name">Hardness of water</div>
+<p class="idea">Temporary hardness is bicarbonate and boils out; permanent hardness is sulphate and chloride.</p>
+<p>Permanent hardness is removed by washing soda or by an ion exchanger; Calgon (sodium hexametaphosphate) sequesters Ca<sup>2+</sup> instead of precipitating it.</p>
+<div class="ex"><div class="q">Example. Which salt causes permanent hardness?</div><div class="s">Calcium and magnesium sulphates and chlorides, which boiling cannot remove.</div><div class="a">Answer: CaSO<sub>4</sub> (or MgSO<sub>4</sub>, CaCl<sub>2</sub>)</div></div>
+</div>
+<div class="concept">
+<div class="name">Thermal stability down a group</div>
+<p class="idea">Carbonates and nitrates of the heavier alkali/alkaline earth metals are more stable.</p>
+<p>Lithium is the exception everywhere: LiNO<sub>3</sub> decomposes to Li<sub>2</sub>O, NO<sub>2</sub> and O<sub>2</sub>, while the other alkali nitrates give the nitrite and O<sub>2</sub>.</p>
+<div class="ex"><div class="q">Example. What does thermal decomposition of LiNO<sub>3</sub> give?</div><div class="s">Li is small and polarising, so it behaves like an alkaline earth metal.</div><div class="a">Answer: Li<sub>2</sub>O, NO<sub>2</sub> and O<sub>2</sub></div></div>
+</div>
+<div class="concept">
+<div class="name">Diagonal relationship</div>
+<p class="idea">Li resembles Mg, Be resembles Al, B resembles Si - similar charge density.</p>
+<p>It is why BeCl<sub>2</sub> and AlCl<sub>3</sub> are both covalent and both Lewis acids.</p>
+</div>
+<h2 class="ch" id="b-states-of-matter-solid-state">States of Matter &amp; Solid State</h2>
+<p class="lede chlede">States of Matter &middot; about <b>1.7</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Ideal gas equation and the gas laws</div>
+<p class="idea">PV = nRT, with R = 0.0821 L atm/K/mol or 8.314 J/K/mol.</p>
+<div class="ex"><div class="q">Example. A 2 L vessel holds O<sub>2</sub> at 300 K and 2 atm. The temperature is raised to 600 K at constant volume. Find the pressure.</div><div class="s">P &prop; T at fixed V and n.</div><div class="a">Answer: 4 atm</div></div>
+</div>
+<div class="concept">
+<div class="name">Dalton's law of partial pressures</div>
+<p class="idea">Each gas exerts the pressure it would alone; partial pressure = mole fraction &times; total.</p>
+<div class="ex"><div class="q">Example. A 1 L flask holds 4 g CH<sub>4</sub> and 4.4 g CO<sub>2</sub> at 27&deg;C. Find the total pressure.</div><div class="s">n = 4/16 + 4.4/44 = 0.25 + 0.1 = 0.35 mol. P = nRT/V = 0.35 &times; 0.0821 &times; 300.</div><div class="a">Answer: &asymp; 8.6 atm</div></div>
+</div>
+<div class="concept">
+<div class="name">Graham's law of diffusion</div>
+<p class="idea">Rate &prop; 1/&radic;M - the lightest gas diffuses fastest.</p>
+<div class="dm"><span class="fr"><span class="nu">r<sub>1</sub></span><span class="de">r<sub>2</sub></span></span> = <span class="rad">&radic;<span class="rx">M<sub>2</sub>/M<sub>1</sub></span></span></div>
+<div class="ex"><div class="q">Example. Which of H<sub>2</sub>, O<sub>2</sub>, N<sub>2</sub>, CO<sub>2</sub> diffuses fastest?</div><div class="s">Smallest molar mass.</div><div class="a">Answer: H<sub>2</sub></div></div>
+</div>
+<div class="concept">
+<div class="name">Real gases and the compressibility factor</div>
+<p class="idea">Z = PV/nRT; Z &lt; 1 means attractions dominate, Z &gt; 1 means the molecules' own volume does.</p>
+<div class="dm">(P + <span class="fr"><span class="nu">an<sup>2</sup></span><span class="de">V<sup>2</sup></span></span>)(V &minus; nb) = nRT</div>
+<p>H<sub>2</sub> and He have Z &gt; 1 at all ordinary pressures - they are too small to attract much.</p>
+</div>
+<div class="concept">
+<div class="name">Unit cells and packing</div>
+<p class="idea">Count the atoms: simple cubic 1, bcc 2, fcc 4.</p>
+<div class="dm">sc: a = 2r &nbsp; bcc: <span class="rad">&radic;<span class="rx">3</span></span>a = 4r &nbsp; fcc: <span class="rad">&radic;<span class="rx">2</span></span>a = 4r &nbsp;&nbsp; &rho; = <span class="fr"><span class="nu">ZM</span><span class="de">a<sup>3</sup>N<sub>A</sub></span></span></div>
+<p>Packing efficiency: sc 52%, bcc 68%, fcc/hcp 74%.</p>
+</div>
+<div class="concept">
+<div class="name">Crystal defects</div>
+<p class="idea">Schottky loses a cation-anion pair and so lowers density; Frenkel just moves an ion and does not.</p>
+<div class="ex"><div class="q">Example. Frenkel and Schottky defects are:</div><div class="s">Both are point defects in the crystal lattice, not in the nucleus.</div><div class="a">Answer: Crystal (point) defects</div></div>
+</div>
+<h2 class="ch" id="b-chemical-thermodynamics">Chemical Thermodynamics</h2>
+<p class="lede chlede">Thermodynamics &middot; about <b>1.5</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">State functions and the first law</div>
+<p class="idea">U, H, S, G are state functions; q and w are not.</p>
+<div class="dm">&Delta;U = q + w &nbsp;&nbsp; &Delta;H = &Delta;U + &Delta;n<sub>g</sub>RT</div>
+<p>&Delta;H = &Delta;U only when the number of moles of gas does not change.</p>
+</div>
+<div class="concept">
+<div class="name">Hess's law</div>
+<p class="idea">Enthalpy is a state function, so add the steps however you like.</p>
+<div class="dm">&Delta;H<sub>rxn</sub> = &Sigma;&Delta;H<sub>f</sub>(products) &minus; &Sigma;&Delta;H<sub>f</sub>(reactants)</div>
+<div class="ex"><div class="q">Example. &Delta;H<sub>f</sub>: C<sub>2</sub>H<sub>4</sub> +52, CO<sub>2</sub> &minus;394, H<sub>2</sub>O(l) &minus;286 kJ/mol. Find &Delta;H of combustion of C<sub>2</sub>H<sub>4</sub>.</div><div class="s">2(&minus;394) + 2(&minus;286) &minus; (52) = &minus;788 &minus; 572 &minus; 52.</div><div class="a">Answer: &minus;1412 kJ/mol</div></div>
+</div>
+<div class="concept">
+<div class="name">Bond enthalpy route</div>
+<p class="idea">&Delta;H = bonds broken &minus; bonds formed.</p>
+<div class="ex"><div class="q">Example. Bond energies of X<sub>2</sub>, Y<sub>2</sub> and XY are in the ratio 1 : 0.5 : 1, and &Delta;H<sub>f</sub>(XY) = &minus;200 kJ/mol. Find the bond energy of X<sub>2</sub>.</div><div class="s">&frac12;E<sub>X2</sub> + &frac12;E<sub>Y2</sub> &minus; E<sub>XY</sub> = &minus;200 with E<sub>X2</sub> = E<sub>XY</sub> = a, E<sub>Y2</sub> = 0.5a: 0.5a + 0.25a &minus; a = &minus;0.25a = &minus;200.</div><div class="a">Answer: 800 kJ/mol</div></div>
+</div>
+<div class="concept">
+<div class="name">Entropy</div>
+<p class="idea">&Delta;S is positive when disorder rises - solid &rarr; liquid &rarr; gas, or fewer moles of gas &rarr; more.</p>
+<div class="ex"><div class="q">Example. Standard entropies of X<sub>2</sub>, Y<sub>2</sub>, XY<sub>2</sub> are 60, 40, 50 J/K/mol. Find &Delta;S for &frac12;X<sub>2</sub> + Y<sub>2</sub> &rarr; XY<sub>2</sub>.</div><div class="s">50 &minus; (30 + 40).</div><div class="a">Answer: &minus;20 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></div></div>
+</div>
+<div class="concept">
+<div class="name">Gibbs free energy and spontaneity</div>
+<p class="idea">&Delta;G = &Delta;H &minus; T&Delta;S. Negative &rArr; spontaneous; zero &rArr; equilibrium.</p>
+<div class="dm">&Delta;G&deg; = &minus;RT ln K = &minus;nFE&deg;<sub>cell</sub></div>
+<p>An endothermic reaction with &Delta;S &gt; 0 becomes spontaneous above T = &Delta;H/&Delta;S; an exothermic one with &Delta;S &lt; 0 stops being spontaneous above it.</p>
+</div>
+<div class="concept">
+<div class="name">Intensive and extensive properties</div>
+<p class="idea">Extensive scales with amount (mass, volume, enthalpy); intensive does not (temperature, density, molarity).</p>
+<div class="ex"><div class="q">Example. Which of temperature, mass, volume, enthalpy is intensive?</div><div class="s">Only temperature is independent of how much you have.</div><div class="a">Answer: Temperature</div></div>
+</div>
+<h2 class="ch" id="b-chemical-kinetics">Chemical Kinetics</h2>
+<p class="lede chlede">Chemical Kinetics &middot; about <b>1.3</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Order, molecularity and the rate law</div>
+<p class="idea">Order comes from experiment, molecularity from the mechanism; they need not agree.</p>
+<div class="dm">rate = k[A]<sup>m</sup>[B]<sup>n</sup>, &nbsp; order = m + n</div>
+<div class="ex"><div class="q">Example. For A + B &rarr; C the rate is k[A]<sup>2</sup>[B]. If [A] is doubled and [B] halved, what happens to the rate?</div><div class="s">Rate &times; 2<sup>2</sup> &times; &frac12;.</div><div class="a">Answer: It doubles</div></div>
+</div>
+<div class="concept">
+<div class="name">First-order kinetics</div>
+<p class="idea">The half-life is independent of the starting concentration - the giveaway of first order.</p>
+<div class="dm">k = <span class="fr"><span class="nu">2.303</span><span class="de">t</span></span> log<span class="fr"><span class="nu">[A]<sub>0</sub></span><span class="de">[A]</span></span> &nbsp;&nbsp; t<sub>1/2</sub> = <span class="fr"><span class="nu">0.693</span><span class="de">k</span></span></div>
+<div class="ex"><div class="q">Example. A first-order reaction is 25% complete in 30 minutes. Find its half-life.</div><div class="s">k = (2.303/30)log(100/75) = 0.00959 min<sup>&minus;1</sup>; t<sub>1/2</sub> = 0.693/k.</div><div class="a">Answer: &asymp; 72 minutes</div></div>
+</div>
+<div class="concept">
+<div class="name">Zero-order kinetics</div>
+<p class="idea">Concentration falls linearly and the half-life <i>does</i> depend on the start.</p>
+<div class="dm">[A] = [A]<sub>0</sub> &minus; kt &nbsp;&nbsp; t<sub>1/2</sub> = <span class="fr"><span class="nu">[A]<sub>0</sub></span><span class="de">2k</span></span></div>
+</div>
+<div class="concept">
+<div class="name">Arrhenius equation</div>
+<p class="idea">Rate constants roughly double for a 10&deg;C rise - the temperature coefficient.</p>
+<div class="dm">k = Ae<sup>&minus;E<sub>a</sub>/RT</sup> &nbsp;&nbsp; log<span class="fr"><span class="nu">k<sub>2</sub></span><span class="de">k<sub>1</sub></span></span> = <span class="fr"><span class="nu">E<sub>a</sub></span><span class="de">2.303R</span></span>(<span class="fr"><span class="nu">1</span><span class="de">T<sub>1</sub></span></span> &minus; <span class="fr"><span class="nu">1</span><span class="de">T<sub>2</sub></span></span>)</div>
+<div class="ex"><div class="q">Example. k doubles from 300 K to 310 K. Find E<sub>a</sub>. (R = 8.314)</div><div class="s">log2 = E<sub>a</sub>/(2.303 &times; 8.314) &times; (10/(300 &times; 310)).</div><div class="a">Answer: &asymp; 53.6 kJ/mol</div></div>
+</div>
+<div class="concept">
+<div class="name">Catalysis</div>
+<p class="idea">A catalyst lowers E<sub>a</sub> for both directions equally, so K is unchanged.</p>
+<p>It cannot make a non-spontaneous reaction go; it only gets you to equilibrium sooner.</p>
+</div>
+<h2 class="ch" id="b-electrochemistry">Electrochemistry</h2>
+<p class="lede chlede">Electrochemistry &middot; about <b>1.3</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Galvanic cell conventions</div>
+<p class="idea">Oxidation at the anode (negative in a galvanic cell), reduction at the cathode.</p>
+<div class="dm">E&deg;<sub>cell</sub> = E&deg;<sub>cathode</sub> &minus; E&deg;<sub>anode</sub></div>
+<div class="ex"><div class="q">Example. E&deg;(Zn<sup>2+</sup>/Zn) = &minus;0.76 V, E&deg;(Cu<sup>2+</sup>/Cu) = +0.34 V. Find E&deg;<sub>cell</sub>.</div><div class="s">Cu is the cathode: 0.34 &minus; (&minus;0.76).</div><div class="a">Answer: 1.10 V</div></div>
+<p class="trap"><b>Trap.</b> In electrolysis the anode is positive - the opposite of the galvanic case. Oxidation is at the anode either way.</p>
+</div>
+<div class="concept">
+<div class="name">Nernst equation</div>
+<p class="idea">Concentration shifts the cell potential; at 298 K the factor is 0.0591/n.</p>
+<div class="dm">E = E&deg; &minus; <span class="fr"><span class="nu">0.0591</span><span class="de">n</span></span> log Q</div>
+</div>
+<div class="concept">
+<div class="name">Faraday's laws of electrolysis</div>
+<p class="idea">One faraday (96500 C) deposits one gram-equivalent.</p>
+<div class="dm">m = <span class="fr"><span class="nu">ZIt</span><span class="de">1</span></span> = <span class="fr"><span class="nu">M &times; I &times; t</span><span class="de">n &times; 96500</span></span></div>
+<div class="ex"><div class="q">Example. 2.0 A for 5 hours through a Cu<sup>2+</sup> solution. Find the mass of copper deposited. (M = 63.5)</div><div class="s">Q = 2 &times; 18000 = 36000 C; m = 63.5 &times; 36000/(2 &times; 96500).</div><div class="a">Answer: &asymp; 11.8 g</div></div>
+</div>
+<div class="concept">
+<div class="name">Conductivity and molar conductance</div>
+<p class="idea">&Lambda;<sub>m</sub> rises on dilution; for a weak electrolyte it rises steeply and never reaches &Lambda;&deg; directly.</p>
+<div class="dm">&Lambda;<sub>m</sub> = <span class="fr"><span class="nu">&kappa; &times; 1000</span><span class="de">C</span></span> &nbsp;&nbsp; &alpha; = <span class="fr"><span class="nu">&Lambda;<sub>m</sub></span><span class="de">&Lambda;&deg;<sub>m</sub></span></span></div>
+<p>Kohlrausch's law lets you build &Lambda;&deg; for a weak acid from strong-electrolyte values.</p>
+</div>
+<div class="concept">
+<div class="name">Products of electrolysis</div>
+<p class="idea">What is discharged is decided by the electrode potentials, not by what looks obvious.</p>
+<div class="ex"><div class="q">Example. What forms at the cathode in molten NaCl?</div><div class="s">Na<sup>+</sup> is the only cation present and is reduced.</div><div class="a">Answer: Sodium metal</div></div>
+</div>
+<h2 class="ch" id="b-everyday-industrial-environmental-chemistry">Everyday, Industrial &amp; Environmental Chemistry</h2>
+<p class="lede chlede">Biological, Industrial and Environmental Chemistry &middot; about <b>1.3</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Drugs by what they do</div>
+<p class="idea">Analgesic kills pain, antipyretic drops fever, antiseptic is applied to living tissue, disinfectant is not.</p>
+<p>Tranquillisers treat stress and mild depression; antihistamines block histamine; antacids neutralise stomach acid.</p>
+<div class="ex"><div class="q">Example. The drug used as an antidepressant is:</div><div class="s">Iproniazid and phenelzine are the standard examples; luminol is a chemiluminescent dye.</div><div class="a">Answer: Tofranil (imipramine) / iproniazid class</div></div>
+</div>
+<div class="concept">
+<div class="name">Extraction of metals</div>
+<p class="idea">Concentration, then roasting or calcination, then reduction, then refining.</p>
+<p>Froth flotation for sulphide ores; roasting for sulphides, calcination for carbonates. Know the common ores: calamine ZnCO<sub>3</sub>, malachite CuCO<sub>3</sub>&middot;Cu(OH)<sub>2</sub>, magnetite Fe<sub>3</sub>O<sub>4</sub>, cryolite Na<sub>3</sub>AlF<sub>6</sub>.</p>
+<div class="ex"><div class="q">Example. Calamine, malachite, magnetite and cryolite are ores of:</div><div class="s">Zinc carbonate, copper carbonate hydroxide, iron oxide, aluminium fluoride.</div><div class="a">Answer: Zn, Cu, Fe, Al</div></div>
+</div>
+<div class="concept">
+<div class="name">Pollution</div>
+<p class="idea">Photochemical smog is oxidising and contains ozone, PAN and NO<sub>2</sub> - but not SO<sub>2</sub>.</p>
+<p>Classical (London) smog is reducing and contains SO<sub>2</sub>. CFCs destroy stratospheric ozone; CO<sub>2</sub>, CH<sub>4</sub>, N<sub>2</sub>O and CFCs are greenhouse gases.</p>
+<div class="ex"><div class="q">Example. Photochemical smog does not generally contain:</div><div class="s">It is an oxidising smog; sulphur dioxide belongs to the reducing kind.</div><div class="a">Answer: SO<sub>2</sub></div></div>
+</div>
+<div class="concept">
+<div class="name">Detergents and soaps</div>
+<p class="idea">Soap is the sodium salt of a fatty acid; detergents work in hard water because their calcium salts are soluble.</p>
+<p>Anionic detergents such as sodium lauryl sulphate are the common laundry type; cationic ones are used in hair conditioners.</p>
+</div>
+<h2 class="ch" id="b-alcohols-phenols-ethers">Alcohols, Phenols &amp; Ethers</h2>
+<p class="lede chlede">Organic Compounds with Oxygen and Nitrogen &middot; about <b>0.8</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Acidity: phenol beats alcohol beats water? No - phenol beats water beats alcohol</div>
+<p class="idea">The phenoxide ion is resonance stabilised; an alkoxide is not.</p>
+<p>Electron-withdrawing groups on the ring make phenol still more acidic - picric acid (2,4,6-trinitrophenol) is strong enough to dissolve in NaHCO<sub>3</sub>, which ordinary phenols are not.</p>
+<div class="ex"><div class="q">Example. Why does phenol not undergo nucleophilic substitution easily?</div><div class="s">The C&ndash;O bond has partial double-bond character from resonance with the ring.</div><div class="a">Answer: Because of resonance, the C&ndash;O bond is strengthened</div></div>
+</div>
+<div class="concept">
+<div class="name">Preparation of ethers</div>
+<p class="idea">Williamson synthesis: alkoxide + primary alkyl halide. With a 3&deg; halide it eliminates instead.</p>
+<div class="ex"><div class="q">Example. Which method is useful for the synthesis of an unsymmetrical ether?</div><div class="s">The alkoxide must meet a primary halide.</div><div class="a">Answer: Williamson synthesis</div></div>
+</div>
+<div class="concept">
+<div class="name">Reactions of phenol</div>
+<p class="idea">Bromine water gives the 2,4,6-tribromo compound immediately, and a white precipitate.</p>
+<div class="ex"><div class="q">Example. What is the major product when phenol reacts with bromine water?</div><div class="s">&ndash;OH is so strongly activating that all three free ortho/para positions react.</div><div class="a">Answer: 2,4,6-tribromophenol</div></div>
+</div>
+<div class="concept">
+<div class="name">Distinguishing 1&deg;, 2&deg; and 3&deg; alcohols</div>
+<p class="idea">Lucas reagent (conc. HCl + ZnCl<sub>2</sub>): 3&deg; turbid at once, 2&deg; in minutes, 1&deg; only on heating.</p>
+<p>Victor Meyer's test and oxidation products (aldehyde, ketone, no reaction) do the same job.</p>
+</div>
+<div class="concept">
+<div class="name">Industrial methanol</div>
+<p class="idea">CO + 2H<sub>2</sub> over a ZnO&ndash;Cr<sub>2</sub>O<sub>3</sub> catalyst at high pressure.</p>
+<div class="ex"><div class="q">Example. What is X in X: CO + 2H<sub>2</sub> &rarr; CH<sub>3</sub>OH?</div><div class="s">The reaction needs a catalyst, not a reagent.</div><div class="a">Answer: ZnO&ndash;Cr<sub>2</sub>O<sub>3</sub> (with heat and pressure)</div></div>
+</div>
+<h2 class="ch" id="b-surface-chemistry-colloids">Surface Chemistry &amp; Colloids</h2>
+<p class="lede chlede">Surface Chemistry &middot; about <b>0.8</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Physisorption against chemisorption</div>
+<p class="idea">Physisorption is weak, reversible and falls with temperature; chemisorption is strong and first rises with it.</p>
+<div class="dm">Freundlich: <span class="fr"><span class="nu">x</span><span class="de">m</span></span> = kP<sup>1/n</sup></div>
+</div>
+<div class="concept">
+<div class="name">Colloids and the Tyndall effect</div>
+<p class="idea">A colloid scatters a light beam; a true solution does not.</p>
+<p>Particle size 1&ndash;1000 nm. Lyophilic sols are stable on their own; lyophobic sols need a stabiliser and coagulate easily.</p>
+</div>
+<div class="concept">
+<div class="name">Coagulation and the Hardy&ndash;Schulze rule</div>
+<p class="idea">The higher the charge on the <i>opposite</i> ion, the better it coagulates.</p>
+<div class="ex"><div class="q">Example. Which coagulates a negatively charged sol best: NaCl, BaCl<sub>2</sub> or AlCl<sub>3</sub>?</div><div class="s">The sol is negative, so the cation matters; Al<sup>3+</sup> has the highest charge.</div><div class="a">Answer: AlCl<sub>3</sub></div></div>
+</div>
+<div class="concept">
+<div class="name">Catalysis and micelles</div>
+<p class="idea">Soaps form micelles above the critical micelle concentration, with the tails inward.</p>
+<p>Enzyme catalysis is highly specific and works best in a narrow band of pH and temperature.</p>
+</div>
+<h2 class="ch" id="b-aldehydes-ketones-carboxylic-acids">Aldehydes, Ketones &amp; Carboxylic Acids</h2>
+<p class="lede chlede">Organic Compounds with Oxygen and Nitrogen &middot; about <b>0.6</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Nucleophilic addition to the carbonyl</div>
+<p class="idea">Aldehydes are more reactive than ketones - less steric hindrance and less electron donation.</p>
+<p>Reactivity: HCHO &gt; CH<sub>3</sub>CHO &gt; CH<sub>3</sub>COCH<sub>3</sub> &gt; C<sub>6</sub>H<sub>5</sub>COCH<sub>3</sub>.</p>
+</div>
+<div class="concept">
+<div class="name">Distinguishing tests</div>
+<p class="idea">Tollens and Fehling pick out aldehydes; iodoform picks out the CH<sub>3</sub>CO&ndash; group.</p>
+<p>Iodoform is positive for acetaldehyde, all methyl ketones, ethanol and any CH<sub>3</sub>CH(OH)&ndash; alcohol - because they oxidise to a methyl ketone first.</p>
+<div class="ex"><div class="q">Example. Which of ethanol, propanol, methanol and butan-2-ol gives a positive iodoform test?</div><div class="s">Ethanol and butan-2-ol both carry CH<sub>3</sub>CH(OH)&ndash;.</div><div class="a">Answer: Ethanol (and butan-2-ol)</div></div>
+</div>
+<div class="concept">
+<div class="name">Aldol and Cannizzaro</div>
+<p class="idea">Aldol needs an &alpha;-hydrogen; Cannizzaro happens precisely when there is none.</p>
+<p>HCHO and C<sub>6</sub>H<sub>5</sub>CHO have no &alpha;-H and so disproportionate under strong base.</p>
+</div>
+<div class="concept">
+<div class="name">Acidity of carboxylic acids</div>
+<p class="idea">Carboxylate resonance is why they are far more acidic than alcohols or phenols.</p>
+<p>Electron-withdrawing groups near the &ndash;COOH raise the acidity, and the effect falls off sharply with distance: HCOOH &gt; CH<sub>3</sub>COOH, and ClCH<sub>2</sub>COOH &gt; CH<sub>3</sub>COOH.</p>
+</div>
+<div class="concept">
+<div class="name">Oxidation of a side chain</div>
+<p class="idea">CrO<sub>3</sub> in acetic anhydride stops at the aldehyde; KMnO<sub>4</sub> goes all the way to the acid.</p>
+<div class="ex"><div class="q">Example. Benzene + CH<sub>3</sub>X/AlCl<sub>3</sub>, then CrO<sub>3</sub> in (CH<sub>3</sub>CO)<sub>2</sub>O and H<sub>3</sub>O<sup>+</sup>. Find the product.</div><div class="s">Friedel&ndash;Crafts gives toluene; the mild oxidant takes the methyl to &ndash;CHO and no further (&Eacute;tard-type control).</div><div class="a">Answer: Benzaldehyde</div></div>
+</div>
+<h2 class="ch" id="b-stereochemistry-isomerism">Stereochemistry &amp; Isomerism</h2>
+<p class="lede chlede">Stereochemistry &middot; about <b>0.6</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Structural against stereo isomerism</div>
+<p class="idea">Structural isomers differ in connectivity; stereoisomers only in arrangement in space.</p>
+<p>Chain, position, functional, metamerism and tautomerism are structural; geometrical and optical are stereo.</p>
+</div>
+<div class="concept">
+<div class="name">Geometrical isomerism</div>
+<p class="idea">Needs restricted rotation <i>and</i> two different groups on each doubly bonded carbon.</p>
+<div class="ex"><div class="q">Example. Which does not show geometrical isomerism: 2-butene, 1,1-dichloroethene, 2-pentene?</div><div class="s">1,1-dichloroethene has two identical groups on the same carbon.</div><div class="a">Answer: 1,1-dichloroethene</div></div>
+</div>
+<div class="concept">
+<div class="name">Optical activity and chirality</div>
+<p class="idea">A carbon with four different groups is a stereocentre; an equimolar pair of enantiomers is a racemate and is inactive.</p>
+<div class="dm">number of stereoisomers = 2<sup>n</sup> (n stereocentres, no internal symmetry)</div>
+<p>A meso compound has stereocentres but an internal mirror plane, so it is achiral.</p>
+</div>
+<div class="concept">
+<div class="name">R/S and the absolute configuration</div>
+<p class="idea">Rank the four groups by atomic number, point the lowest away, and read the other three.</p>
+<p>Clockwise is R, anticlockwise is S. D/L in sugars is a different, older convention and does not map onto R/S.</p>
+</div>
+<h2 class="ch" id="b-mole-concept-stoichiometry">Mole Concept &amp; Stoichiometry</h2>
+<p class="lede chlede">States of Matter &middot; about <b>0.4</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">The mole</div>
+<p class="idea">One mole is 6.022 &times; 10<sup>23</sup> particles and weighs the molar mass in grams.</p>
+<div class="dm">n = <span class="fr"><span class="nu">mass</span><span class="de">molar mass</span></span> = <span class="fr"><span class="nu">volume at STP (L)</span><span class="de">22.4</span></span> = <span class="fr"><span class="nu">particles</span><span class="de">6.022 &times; 10<sup>23</sup></span></span></div>
+<div class="ex"><div class="q">Example. How many moles are in 22 g of CO<sub>2</sub>?</div><div class="s">22/44.</div><div class="a">Answer: 0.5 mol</div></div>
+</div>
+<div class="concept">
+<div class="name">Limiting reagent</div>
+<p class="idea">Divide the moles of each reactant by its coefficient; the smallest quotient limits everything.</p>
+<div class="ex"><div class="q">Example. How many moles of O<sub>2</sub> fully burn 1 mol of propane, C<sub>3</sub>H<sub>8</sub>?</div><div class="s">C<sub>3</sub>H<sub>8</sub> + 5O<sub>2</sub> &rarr; 3CO<sub>2</sub> + 4H<sub>2</sub>O.</div><div class="a">Answer: 5 mol</div></div>
+</div>
+<div class="concept">
+<div class="name">Empirical and molecular formula</div>
+<p class="idea">Divide each percentage by the atomic mass, then by the smallest result.</p>
+<div class="ex"><div class="q">Example. A compound is 40% C, 6.7% H, 53.3% O. Find the empirical formula.</div><div class="s">40/12 : 6.7/1 : 53.3/16 = 3.33 : 6.7 : 3.33 = 1 : 2 : 1.</div><div class="a">Answer: CH<sub>2</sub>O</div></div>
+</div>
+<div class="concept">
+<div class="name">Concentration terms</div>
+<p class="idea">Molarity uses volume of solution and changes with temperature; molality uses mass of solvent and does not.</p>
+<div class="dm">M = <span class="fr"><span class="nu">moles solute</span><span class="de">litres of solution</span></span> &nbsp;&nbsp; m = <span class="fr"><span class="nu">moles solute</span><span class="de">kg of solvent</span></span> &nbsp;&nbsp; ppm = <span class="fr"><span class="nu">mass solute</span><span class="de">mass solution</span></span> &times; 10<sup>6</sup></div>
+<div class="ex"><div class="q">Example. How much water must be added to 500 mL of 2 M H<sub>2</sub>SO<sub>4</sub> to make it 0.5 M?</div><div class="s">M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub>: V<sub>2</sub> = 2 &times; 500/0.5 = 2000 mL.</div><div class="a">Answer: 1500 mL of water</div></div>
+</div>
+<h2 class="ch" id="b-periodic-table-periodicity">Periodic Table &amp; Periodicity</h2>
+<p class="lede chlede">Periodicity &middot; about <b>0.4</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Atomic and ionic radius</div>
+<p class="idea">Falls across a period, rises down a group; a cation is smaller than its atom, an anion larger.</p>
+<div class="ex"><div class="q">Example. Order the ionic radii of N<sup>3&minus;</sup>, O<sup>2&minus;</sup> and F<sup>&minus;</sup>.</div><div class="s">All isoelectronic (10 electrons); the more protons, the tighter the pull.</div><div class="a">Answer: N<sup>3&minus;</sup> &gt; O<sup>2&minus;</sup> &gt; F<sup>&minus;</sup></div></div>
+</div>
+<div class="concept">
+<div class="name">Isoelectronic species</div>
+<p class="idea">Same electron count, so size is decided by nuclear charge alone.</p>
+<div class="ex"><div class="q">Example. Cl<sup>&minus;</sup> and K<sup>+</sup> are isoelectronic. Which is larger?</div><div class="s">Both have 18 electrons; K has 19 protons, Cl 17.</div><div class="a">Answer: Cl<sup>&minus;</sup></div></div>
+</div>
+<div class="concept">
+<div class="name">Ionisation enthalpy</div>
+<p class="idea">Rises across a period, falls down a group - with the two famous dips.</p>
+<p>Be &gt; B because B loses a p electron from a filled s; N &gt; O because O must pair up an electron. The same two dips appear in every period.</p>
+</div>
+<div class="concept">
+<div class="name">Electronegativity and electron affinity</div>
+<p class="idea">Fluorine is the most electronegative; chlorine has the most negative electron affinity.</p>
+<p>F's small size makes its incoming electron crowded, which is why Cl beats it on electron affinity even though F wins on electronegativity.</p>
+<div class="ex"><div class="q">Example. Which of Na, F, O, Cl is the most electronegative?</div><div class="s">Top right of the periodic table, excluding noble gases.</div><div class="a">Answer: F</div></div>
+</div>
+<div class="concept">
+<div class="name">Acidic and basic character of oxides</div>
+<p class="idea">Metal oxides are basic, non-metal oxides acidic, and acidity rises with the oxidation state.</p>
+<div class="ex"><div class="q">Example. Order the acidity of Na<sub>2</sub>O, MgO, Al<sub>2</sub>O<sub>3</sub>, SO<sub>3</sub>.</div><div class="s">Left to right across the period, basic &rarr; amphoteric &rarr; acidic.</div><div class="a">Answer: Na<sub>2</sub>O &lt; MgO &lt; Al<sub>2</sub>O<sub>3</sub> &lt; SO<sub>3</sub></div></div>
+</div>
+<h2 class="ch" id="b-practical-analytical-chemistry">Practical &amp; Analytical Chemistry</h2>
+<p class="lede chlede">Theoretical Principles of Experimental Chemistry &middot; about <b>0.4</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Estimation of halogen - Carius method</div>
+<p class="idea">The halogen is precipitated as AgX and weighed.</p>
+<div class="dm">% Br = <span class="fr"><span class="nu">80 &times; mass of AgBr</span><span class="de">188 &times; mass of compound</span></span> &times; 100</div>
+<div class="ex"><div class="q">Example. 0.20 g of an organic compound gives 0.12 g of AgBr. Find the percentage of bromine.</div><div class="s">(80/188) &times; 0.12 = 0.0511 g Br in 0.20 g.</div><div class="a">Answer: &asymp; 25.5%</div></div>
+</div>
+<div class="concept">
+<div class="name">Separation techniques</div>
+<p class="idea">Match the method to the difference you can exploit.</p>
+<p>Two miscible liquids with close boiling points: fractional distillation. Two immiscible liquids: a separating funnel. A solid from a solution: crystallisation. A sublimable solid from a non-volatile one: sublimation. Small amounts of similar compounds: chromatography.</p>
+<div class="ex"><div class="q">Example. Which method separates two immiscible liquids?</div><div class="s">They form two layers and can simply be run off.</div><div class="a">Answer: Separating funnel</div></div>
+</div>
+<div class="concept">
+<div class="name">Volumetric analysis</div>
+<p class="idea">At the end point, gram-equivalents are equal: N<sub>1</sub>V<sub>1</sub> = N<sub>2</sub>V<sub>2</sub>.</p>
+<p>KMnO<sub>4</sub> in acid is its own indicator and takes 5 electrons; oxalic acid gives 2, so one mole of KMnO<sub>4</sub> oxidises 2.5 moles of oxalate.</p>
+<div class="ex"><div class="q">Example. 20.0 mL of oxalic acid needs 16.0 mL of 0.05 M KMnO<sub>4</sub> in hot acid. Find the molarity of the oxalic acid.</div><div class="s">2MnO<sub>4</sub><sup>&minus;</sup> : 5C<sub>2</sub>O<sub>4</sub><sup>2&minus;</sup>. n(KMnO<sub>4</sub>) = 8 &times; 10<sup>&minus;4</sup>, so n(oxalate) = 2 &times; 10<sup>&minus;3</sup>.</div><div class="a">Answer: 0.1 M</div></div>
+</div>
+<h2 class="ch" id="b-haloalkanes-haloarenes">Haloalkanes &amp; Haloarenes</h2>
+<p class="lede chlede">Principles of Organic Chemistry and Hydrocarbons &middot; about <b>0.4</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">S<sub>N</sub>1 against S<sub>N</sub>2</div>
+<p class="idea">S<sub>N</sub>1 goes through a carbocation and racemises; S<sub>N</sub>2 is one step and inverts.</p>
+<div class="dm">S<sub>N</sub>1 rate = k[RX] &nbsp;&nbsp; S<sub>N</sub>2 rate = k[RX][Nu<sup>&minus;</sup>]</div>
+<p>3&deg; halides go S<sub>N</sub>1, 1&deg; go S<sub>N</sub>2, 2&deg; do either depending on the solvent. A polar protic solvent favours S<sub>N</sub>1; a polar aprotic one favours S<sub>N</sub>2.</p>
+<div class="ex"><div class="q">Example. Which halide gives the same product by both S<sub>N</sub>1 and S<sub>N</sub>2?</div><div class="s">One whose carbon bearing the halogen is not a stereocentre, so inversion and racemisation are indistinguishable.</div><div class="a">Answer: A methyl or primary halide, or any achiral one</div></div>
+</div>
+<div class="concept">
+<div class="name">Why haloarenes are unreactive</div>
+<p class="idea">The C&ndash;X bond has partial double-bond character from resonance with the ring, and the carbon is sp<sup>2</sup>.</p>
+<p>Substitution needs forcing conditions, or a strongly electron-withdrawing group ortho/para to the halogen.</p>
+</div>
+<div class="concept">
+<div class="name">Elimination and Saytzeff's rule</div>
+<p class="idea">The more substituted alkene is the major product.</p>
+<div class="ex"><div class="q">Example. Which halide gives the greatest number of isomeric alkenes on dehydrohalogenation?</div><div class="s">The one with the most distinct &beta;-hydrogens on different carbons.</div><div class="a">Answer: 2-bromo-2-methylbutane-type skeletons give the most</div></div>
+</div>
+<div class="concept">
+<div class="name">Named reactions to recognise</div>
+<p class="idea">Wurtz doubles the chain, Grignard builds it, Sandmeyer swaps a diazonium for a halogen.</p>
+<p>Finkelstein swaps Cl/Br for I in acetone; Swarts puts F in using AgF or SbF<sub>3</sub>.</p>
+</div>
+<h2 class="ch" id="b-amines-nitrogen-compounds">Amines &amp; Nitrogen Compounds</h2>
+<p class="lede chlede">Organic Compounds with Oxygen and Nitrogen &middot; about <b>0.2</b> of the 30 questions</p>
+<div class="concept">
+<div class="name">Basicity of amines</div>
+<p class="idea">In the gas phase 3&deg; &gt; 2&deg; &gt; 1&deg;; in water the order is scrambled by solvation.</p>
+<p>In aqueous solution the usual order for alkyl amines is 2&deg; &gt; 1&deg; &gt; 3&deg;, because the more substituted the nitrogen, the less its conjugate acid can be hydrogen bonded.</p>
+<div class="ex"><div class="q">Example. Which factors affect the basic strength of an amine?</div><div class="s">The inductive push of alkyl groups, the steric crowding of the nitrogen, and how well the cation is solvated.</div><div class="a">Answer: Inductive effect, steric hindrance and solvation</div></div>
+</div>
+<div class="concept">
+<div class="name">Aniline is a weak base</div>
+<p class="idea">The lone pair is delocalised into the ring, so it is far less available than in an alkylamine.</p>
+<p>That is also why aniline cannot be nitrated directly - the acid protonates it and the anilinium ion is meta directing.</p>
+</div>
+<div class="concept">
+<div class="name">Diazonium salts</div>
+<p class="idea">The single most useful handle in aromatic synthesis - almost any group can be put in its place.</p>
+<p>Sandmeyer (CuCl, CuBr, CuCN), hydrolysis to phenol, H<sub>3</sub>PO<sub>2</sub> to remove it altogether, or coupling with phenol to give an azo dye.</p>
+</div>
+<div class="concept">
+<div class="name">Distinguishing amines</div>
+<p class="idea">Carbylamine test (foul smell) is positive only for 1&deg;; Hinsberg's reagent separates all three.</p>
+<p>1&deg; amine + CHCl<sub>3</sub> + alcoholic KOH &rarr; isocyanide, and the smell is unmistakable.</p>
+</div>
+<p class="foot">Concepts in src/concepts_*.py, weightage in src/weightage.py. Rebuild with <code>python3 build_docs.py</code>.</p>
+</div></body></html>

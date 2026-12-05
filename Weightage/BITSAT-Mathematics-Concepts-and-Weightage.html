@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BITSAT Mathematics — Concepts and Weightage</title>
+<style>
+:root{
+  --ink:#1a1a1a; --dim:#5b6470; --rule:#d8dde4; --bg:#ffffff; --panel:#f6f8fa;
+  --accent:#1f5d8c; --accent2:#0e7c6b; --warn:#9a3a1e; --soft:#eef3f8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+.wrap{max-width:52rem;margin:0 auto;padding:2.4rem 1.2rem 5rem;}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 .3rem;letter-spacing:-.01em}
+h1 .sub{display:block;font-size:.95rem;font-weight:400;color:var(--dim);margin-top:.45rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0}
+h2{font-size:1.28rem;margin:2.6rem 0 .6rem;padding-bottom:.3rem;border-bottom:2px solid var(--accent);}
+h3{font-size:1.06rem;margin:1.8rem 0 .4rem;color:var(--accent);}
+h4{font-size:.98rem;margin:1.2rem 0 .3rem;}
+p{margin:.55rem 0}
+a{color:var(--accent)}
+.lede{color:var(--dim);font-size:.96rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.note{background:var(--panel);border-left:3px solid var(--accent);padding:.7rem .9rem;
+  margin:1rem 0;font-size:.92rem;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.note b{color:var(--accent)}
+.warnbox{background:#fdf4f0;border-left:3px solid var(--warn);}
+.warnbox b{color:var(--warn)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+th,td{border-bottom:1px solid var(--rule);padding:.42rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;font-size:.82rem;text-transform:uppercase;
+  letter-spacing:.03em;color:var(--dim);border-bottom:2px solid var(--rule)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.unit td{background:#fbfcfd;font-weight:600}
+tbody tr:hover{background:#fcfdff}
+.bar{display:inline-block;height:.62rem;background:var(--accent);border-radius:1px;
+  vertical-align:middle;min-width:1px}
+.bar.r{background:var(--accent2);opacity:.65}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;
+  font-family:system-ui,sans-serif;background:var(--soft);color:var(--dim);
+  border-radius:3px;padding:.1rem .4rem;margin-right:.35rem}
+.tag.hot{background:#fdecea;color:#9a3a1e}
+.tag.core{background:#e7f2f8;color:var(--accent)}
+ul,ol{margin:.5rem 0 .5rem 1.15rem;padding:0}
+li{margin:.24rem 0}
+.concept{border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;margin:1rem 0;}
+.concept > .name{font-weight:700;font-size:1.02rem}
+.concept .idea{margin:.35rem 0 .1rem}
+.dm{text-align:center;margin:.7rem 0;font-size:1.02rem}
+.fr{display:inline-block;vertical-align:-0.52em;text-align:center;margin:0 .18em;line-height:1.12}
+.fr .nu{display:block;padding:0 .25em;border-bottom:1.3px solid currentColor}
+.fr .de{display:block;padding:0 .25em}
+.rad{white-space:nowrap}
+.rad .rx{border-top:1.3px solid currentColor;padding:0 .12em .02em}
+.vec{position:relative;white-space:nowrap}
+.vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.72em;font-size:.72em;text-align:center}
+.unit{font-style:normal;color:var(--dim)}
+.ex{background:var(--panel);border-radius:5px;padding:.7rem .9rem;margin:.7rem 0 .2rem;
+  font-size:.94rem}
+.ex .q{font-weight:600}
+.ex .s{margin-top:.4rem}
+.ex .a{margin-top:.4rem;font-weight:700;color:var(--accent2)}
+.trap{font-size:.89rem;color:var(--warn);margin-top:.45rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.asked{font-size:.86rem;color:var(--dim);margin:.5rem 0 0;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.asked li{margin:.18rem 0}
+.toc{columns:2;column-gap:2rem;font-size:.92rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.toc a{text-decoration:none}
+.toc div{break-inside:avoid;margin:.18rem 0}
+hr{border:0;border-top:1px solid var(--rule);margin:2.4rem 0}
+.foot{color:var(--dim);font-size:.85rem;margin-top:3rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--soft);
+  padding:.06em .3em;border-radius:3px}
+@media (max-width:640px){ .toc{columns:1} .wrap{padding:1.5rem .9rem 3rem} }
+@media print{
+  /* Paper, not a screen dump. The page box is set by the PDF builder (A4 with
+     real margins and a page number in the footer), so nothing here fights it. */
+  @page{ size:A4 }
+  body{font-size:10.2pt;line-height:1.5}
+  .wrap{max-width:none;padding:0}
+  h1{font-size:19pt} h2{font-size:13pt;margin-top:1.5em} h3{font-size:11pt}
+  /* a heading must not be the last thing on a sheet */
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  /* a chapter heading and its weightage line must travel with the first block
+     under them, or the heading is stranded alone at the foot of a sheet */
+  .chlede{break-after:avoid;page-break-after:avoid;break-inside:avoid}
+  .concept,.ex,.note,table,.dm{break-inside:avoid;page-break-inside:avoid}
+  p,li{orphans:3;widows:3}
+  /* the tints are what separate an example from the prose - keep them */
+  .concept,.ex,.note,th,tr.unit td,.bar{
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit;text-decoration:none}
+  .toc{columns:2}
+  .foot{border-top:1px solid var(--rule);padding-top:.5em}
+  /* opt-in: start every chapter on a fresh sheet (build_pdfs.py --chapter-breaks) */
+  body.chbreaks h2.ch{break-before:page;page-break-before:always}
+  body.chbreaks h2.ch:first-of-type{break-before:auto;page-break-before:auto}
+}
+</style>
+</head><body><div class="wrap">
+<h1>BITSAT Mathematics — Concepts and Weightage<span class="sub">Counted from the BITSAT papers in Papers/, 2022&ndash;2026. Generated by src/build_docs.py &mdash; do not edit by hand.</span></h1>
+<p class="lede">Every chapter of the BITSAT Mathematics syllabus that the past papers actually examine, what to learn in it, and how much of the paper it has been worth. Section size: <b>40 questions</b> of 130.</p>
+<h2>Where the numbers come from</h2>
+<p>The weightage here is <b>counted from the papers in <code>Papers/</code></b>, not quoted
+from anywhere. Two different things are counted, because the sources are not alike.</p>
+<ul>
+<li><b>Base</b> &mdash; the sources that enumerate a whole section, so a chapter's share
+inside its subject is unbiased: the <b>2022</b> paper (130 questions), the <b>2023</b> paper
+(130 questions) and the <b>2024</b> collegedunia bank, which is 90 Physics + 90 Chemistry +
+120 Mathematics &mdash; exactly the 3 : 3 : 4 ratio of the real Part&nbsp;I : II : IV, i.e. three
+papers&rsquo; worth of those three subjects. It carries no English or Logical Reasoning, so
+those two rest on 2022 + 2023 alone.</li>
+<li><b>Recent</b> &mdash; the 2025 and 2026 shift papers. These are memory-based samples of
+about twenty questions a shift, so they are <b>not proportional</b> and cannot be used to
+compute weightage. They are shown separately as a read on what is being asked now.</li>
+</ul>
+<p><b>Expected</b> is the base share scaled to the fixed section size, so the column adds up to
+the number of questions that section really carries.</p>
+<div class="note warnbox"><b>Read the small numbers carefully.</b>
+A chapter resting on two or three questions in the base is a weak estimate &mdash; treat
+anything under <b>1.0 expected</b> as &ldquo;one question some years, none in others&rdquo;
+rather than as a precise figure. And every BITSAT paper in existence is memory-based
+(BITS Pilani publishes none), so the whole table is an estimate built on reconstructions.</div>
+<h2>Weightage by syllabus unit</h2>
+<table><thead><tr><th>Unit</th><th class="n">Expected<br>per paper</th><th class="n">Share</th><th></th><th class="n">Base</th><th class="n">2025&ndash;26<br>sample</th></tr></thead><tbody><tr class="unit"><td>Algebra</td><td class="n">14.3</td><td class="n">35.8%</td><td><span class="bar " style="width:90px"></span></td><td class="n">67</td><td class="n">69</td></tr><tr class="unit"><td>Trigonometry</td><td class="n">4.9</td><td class="n">12.3%</td><td><span class="bar " style="width:31px"></span></td><td class="n">23</td><td class="n">23</td></tr><tr class="unit"><td>Differential Calculus</td><td class="n">4.3</td><td class="n">10.7%</td><td><span class="bar " style="width:27px"></span></td><td class="n">20</td><td class="n">9</td></tr><tr class="unit"><td>Two-dimensional Coordinate Geometry</td><td class="n">4.3</td><td class="n">10.7%</td><td><span class="bar " style="width:27px"></span></td><td class="n">20</td><td class="n">19</td></tr><tr class="unit"><td>Integral Calculus</td><td class="n">3.6</td><td class="n">9.1%</td><td><span class="bar " style="width:23px"></span></td><td class="n">17</td><td class="n">23</td></tr><tr class="unit"><td>Probability</td><td class="n">2.4</td><td class="n">5.9%</td><td><span class="bar " style="width:15px"></span></td><td class="n">11</td><td class="n">14</td></tr><tr class="unit"><td>Ordinary Differential Equations</td><td class="n">1.3</td><td class="n">3.2%</td><td><span class="bar " style="width:8px"></span></td><td class="n">6</td><td class="n">7</td></tr><tr class="unit"><td>Three-dimensional Coordinate Geometry</td><td class="n">1.3</td><td class="n">3.2%</td><td><span class="bar " style="width:8px"></span></td><td class="n">6</td><td class="n">4</td></tr><tr class="unit"><td>Mathematical Modelling</td><td class="n">1.3</td><td class="n">3.2%</td><td><span class="bar " style="width:8px"></span></td><td class="n">6</td><td class="n">0</td></tr><tr class="unit"><td>Statistics</td><td class="n">1.1</td><td class="n">2.7%</td><td><span class="bar " style="width:7px"></span></td><td class="n">5</td><td class="n">2</td></tr><tr class="unit"><td>Vectors</td><td class="n">0.9</td><td class="n">2.1%</td><td><span class="bar " style="width:5px"></span></td><td class="n">4</td><td class="n">12</td></tr><tr class="unit"><td>Linear Programming</td><td class="n">0.4</td><td class="n">1.1%</td><td><span class="bar " style="width:3px"></span></td><td class="n">2</td><td class="n">4</td></tr><tr><td><b>Total</b></td><td class="n"><b>40.0</b></td><td class="n"><b>100%</b></td><td></td><td class="n"><b>187</b></td><td class="n"><b>186</b></td></tr></tbody></table>
+<h2>Weightage by chapter</h2>
+<table><thead><tr><th>Chapter</th><th>Unit</th><th class="n">Expected</th><th></th><th class="n">Base</th><th class="n">Recent</th></tr></thead><tbody><tr><td><a href="#trigonometric-functions-identities-equations">Trigonometric Functions, Identities &amp; Equations</a></td><td style="color:var(--dim);font-size:.85em">Trigonometry</td><td class="n">3.64</td><td><span class="bar " style="width:70px"></span></td><td class="n">17</td><td class="n">19</td></tr><tr><td><a href="#permutations-combinations-binomial-theorem">Permutations, Combinations &amp; Binomial Theorem</a></td><td style="color:var(--dim);font-size:.85em">Algebra</td><td class="n">3.42</td><td><span class="bar " style="width:66px"></span></td><td class="n">16</td><td class="n">14</td></tr><tr><td><a href="#sets-relations-functions">Sets, Relations &amp; Functions</a></td><td style="color:var(--dim);font-size:.85em">Algebra</td><td class="n">3.21</td><td><span class="bar " style="width:62px"></span></td><td class="n">15</td><td class="n">8</td></tr><tr><td><a href="#probability">Probability</a></td><td style="color:var(--dim);font-size:.85em">Probability</td><td class="n">2.35</td><td><span class="bar " style="width:45px"></span></td><td class="n">11</td><td class="n">14</td></tr><tr><td><a href="#matrices-determinants">Matrices &amp; Determinants</a></td><td style="color:var(--dim);font-size:.85em">Algebra</td><td class="n">2.35</td><td><span class="bar " style="width:45px"></span></td><td class="n">11</td><td class="n">13</td></tr><tr><td><a href="#complex-numbers">Complex Numbers</a></td><td style="color:var(--dim);font-size:.85em">Algebra</td><td class="n">2.14</td><td><span class="bar " style="width:41px"></span></td><td class="n">10</td><td class="n">5</td></tr><tr><td><a href="#applications-of-derivatives">Applications of Derivatives</a></td><td style="color:var(--dim);font-size:.85em">Differential Calculus</td><td class="n">1.93</td><td><span class="bar " style="width:37px"></span></td><td class="n">9</td><td class="n">2</td></tr><tr><td><a href="#indefinite-integration">Indefinite Integration</a></td><td style="color:var(--dim);font-size:.85em">Integral Calculus</td><td class="n">1.71</td><td><span class="bar " style="width:33px"></span></td><td class="n">8</td><td class="n">10</td></tr><tr><td><a href="#sequences-series">Sequences &amp; Series</a></td><td style="color:var(--dim);font-size:.85em">Algebra</td><td class="n">1.50</td><td><span class="bar " style="width:29px"></span></td><td class="n">7</td><td class="n">16</td></tr><tr><td><a href="#straight-lines-coordinate-basics">Straight Lines &amp; Coordinate Basics</a></td><td style="color:var(--dim);font-size:.85em">Two-dimensional Coordinate Geometry</td><td class="n">1.50</td><td><span class="bar " style="width:29px"></span></td><td class="n">7</td><td class="n">9</td></tr><tr><td><a href="#conic-sections">Conic Sections</a></td><td style="color:var(--dim);font-size:.85em">Two-dimensional Coordinate Geometry</td><td class="n">1.50</td><td><span class="bar " style="width:29px"></span></td><td class="n">7</td><td class="n">6</td></tr><tr><td><a href="#limits-continuity-differentiability">Limits, Continuity &amp; Differentiability</a></td><td style="color:var(--dim);font-size:.85em">Differential Calculus</td><td class="n">1.50</td><td><span class="bar " style="width:29px"></span></td><td class="n">7</td><td class="n">2</td></tr><tr><td><a href="#differential-equations">Differential Equations</a></td><td style="color:var(--dim);font-size:.85em">Ordinary Differential Equations</td><td class="n">1.28</td><td><span class="bar " style="width:25px"></span></td><td class="n">6</td><td class="n">7</td></tr><tr><td><a href="#3-d-geometry">3-D Geometry</a></td><td style="color:var(--dim);font-size:.85em">Three-dimensional Coordinate Geometry</td><td class="n">1.28</td><td><span class="bar " style="width:25px"></span></td><td class="n">6</td><td class="n">4</td></tr><tr><td><a href="#circles">Circles</a></td><td style="color:var(--dim);font-size:.85em">Two-dimensional Coordinate Geometry</td><td class="n">1.28</td><td><span class="bar " style="width:25px"></span></td><td class="n">6</td><td class="n">4</td></tr><tr><td><a href="#inverse-trigonometric-functions">Inverse Trigonometric Functions</a></td><td style="color:var(--dim);font-size:.85em">Trigonometry</td><td class="n">1.28</td><td><span class="bar " style="width:25px"></span></td><td class="n">6</td><td class="n">4</td></tr><tr><td><a href="#area-under-curves">Area under Curves</a></td><td style="color:var(--dim);font-size:.85em">Integral Calculus</td><td class="n">1.28</td><td><span class="bar " style="width:25px"></span></td><td class="n">6</td><td class="n">1</td></tr><tr><td><a href="#mathematical-logic-modelling">Mathematical Logic &amp; Modelling</a></td><td style="color:var(--dim);font-size:.85em">Mathematical Modelling</td><td class="n">1.28</td><td><span class="bar " style="width:25px"></span></td><td class="n">6</td><td class="n">0</td></tr><tr><td><a href="#quadratic-equations-theory-of-equations">Quadratic Equations &amp; Theory of Equations</a></td><td style="color:var(--dim);font-size:.85em">Algebra</td><td class="n">1.07</td><td><span class="bar " style="width:21px"></span></td><td class="n">5</td><td class="n">9</td></tr><tr><td><a href="#statistics">Statistics</a></td><td style="color:var(--dim);font-size:.85em">Statistics</td><td class="n">1.07</td><td><span class="bar " style="width:21px"></span></td><td class="n">5</td><td class="n">2</td></tr><tr><td><a href="#vectors">Vectors</a></td><td style="color:var(--dim);font-size:.85em">Vectors</td><td class="n">0.86</td><td><span class="bar " style="width:16px"></span></td><td class="n">4</td><td class="n">12</td></tr><tr><td><a href="#differentiation">Differentiation</a></td><td style="color:var(--dim);font-size:.85em">Differential Calculus</td><td class="n">0.86</td><td><span class="bar " style="width:16px"></span></td><td class="n">4</td><td class="n">5</td></tr><tr><td><a href="#definite-integrals-properties">Definite Integrals &amp; Properties</a></td><td style="color:var(--dim);font-size:.85em">Integral Calculus</td><td class="n">0.64</td><td><span class="bar " style="width:12px"></span></td><td class="n">3</td><td class="n">12</td></tr><tr><td><a href="#logarithms-inequalities-number-theory">Logarithms, Inequalities &amp; Number Theory</a></td><td style="color:var(--dim);font-size:.85em">Algebra</td><td class="n">0.64</td><td><span class="bar " style="width:12px"></span></td><td class="n">3</td><td class="n">4</td></tr><tr><td><a href="#linear-programming">Linear Programming</a></td><td style="color:var(--dim);font-size:.85em">Linear Programming</td><td class="n">0.43</td><td><span class="bar " style="width:8px"></span></td><td class="n">2</td><td class="n">4</td></tr></tbody></table>
+<h2>What to learn, chapter by chapter</h2>
+<p class="lede">Chapters are in descending order of weight. Under each, the concepts to know; after them, real questions from the papers in <code>Papers/</code> so you can see what the chapter is actually asked to do.</p>
+<h3 id="trigonometric-functions-identities-equations">Trigonometric Functions, Identities &amp; Equations <span class="tag core">high yield</span> <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Trigonometry &middot; about <b>3.6</b> questions per paper &middot; 17 in the base, 19 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>The identities worth memorising</b> &mdash; Everything else is built from these.</li>
+<li><b>Symmetric expressions in tan and cot</b> &mdash; If t + 1/t = k then t<sup>2</sup> + 1/t<sup>2</sup> = k<sup>2</sup> &minus; 2 and t<sup>3</sup> + 1/t<sup>3</sup> = k<sup>3</sup> &minus; 3k.</li>
+<li><b>General solution of a trigonometric equation</b> &mdash; Three forms, and you must give all solutions, not the principal one.</li>
+<li><b>Sine and cosine rule</b> &mdash; Use the sine rule when you have an angle opposite a known side; the cosine rule when you have three sides or two sides and the included angle.</li>
+<li><b>Heights and distances</b> &mdash; Draw the figure, mark the angle of elevation from the horizontal, and use tan.</li>
+<li><b>Range of a sin&theta; + b cos&theta;</b> &mdash; It lies between &minus;&radic;(a<sup>2</sup>+b<sup>2</sup>) and +&radic;(a<sup>2</sup>+b<sup>2</sup>).</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>A house subtends a right angle at the window of the opposite house and the angle of elevation of the window from the bottom of the first house is 60°. If the distance between the two houses … <i>(2022)</i></li>
+<li>ABC is a triangular park with AB = AC = 100 m. A TV tower stands at the midpoint of BC . The angles of elevation of the top of the tower at A, B, C are 64 45◦ , 60◦ , 60◦ respectively. The h… <i>(2024)</i></li>
+<li>If the angle made by the tangent at the point (x0 , y0 ) on the curve 73 x = 12(t + sin t cos t), y = 12(1 + sin t)2 , with 0 &lt; t &lt; π2 , with the positive x-axis is π3 , then y0 is equal to:… <i>(2024)</i></li>
+</ul></div>
+<h3 id="permutations-combinations-binomial-theorem">Permutations, Combinations &amp; Binomial Theorem <span class="tag core">high yield</span></h3>
+<p class="lede chlede">Algebra &middot; about <b>3.4</b> questions per paper &middot; 16 in the base, 14 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>Arrangements with repetition</b> &mdash; n objects of which p, q, r are alike arrange in n!/(p! q! r!) ways.</li>
+<li><b>Arrangements with a restriction</b> &mdash; Count the total, then subtract the arrangements that break the rule.</li>
+<li><b>Circular permutations</b> &mdash; Fix one object: n distinct objects round a table in (n &minus; 1)! ways.</li>
+<li><b>Binomial theorem and the general term</b> &mdash; T<sub>r+1</sub> = <sup>n</sup>C<sub>r</sub> x<sup>n&minus;r</sup>a<sup>r</sup> - set the power of x to what you want and solve for r.</li>
+<li><b>Sum of the coefficients, and the middle term</b> &mdash; Put every variable equal to 1 to get the sum of the coefficients.</li>
+<li><b>Terms surviving in a sum or difference of expansions</b> &mdash; (1+x)<sup>n</sup> + (1&minus;x)<sup>n</sup> keeps only the even-power terms; the difference keeps only the odd.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>. how many cases are possible if a batsman can hit 0, 1,2,3,4,6 on 6 balls to make total score 30 Ans. To determine the number of cases in which a batsman can score a total of 30 runs by hit… <i>(2023)</i></li>
+<li>. Binomial standard formula CO + C1 +…....nCn Ans. The binomial standard formula, also known as the binomial theorem, expresses the expansion of a binomial raised to a positive integer power… <i>(2023)</i></li>
+<li>At an election, a voter may vote for any number of candidates not exceeding the number to be elected. If 4 candidates are to be elected out of the 12 contested in the election and voter vote… <i>(2024)</i></li>
+</ul></div>
+<h3 id="sets-relations-functions">Sets, Relations &amp; Functions <span class="tag core">high yield</span></h3>
+<p class="lede chlede">Algebra &middot; about <b>3.2</b> questions per paper &middot; 15 in the base, 8 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>Counting with sets</b> &mdash; n(A&cup;B) = n(A) + n(B) &minus; n(A&cap;B); for three sets add back the triple intersection.</li>
+<li><b>Multiples and intersections</b> &mdash; The set of common multiples of a and b is the set of multiples of their LCM.</li>
+<li><b>Number of relations and functions</b> &mdash; From a set of m to a set of n: n<sup>m</sup> functions, 2<sup>mn</sup> relations.</li>
+<li><b>One-one, onto, and the inverse</b> &mdash; A function has an inverse exactly when it is both injective and surjective.</li>
+<li><b>Composition of functions</b> &mdash; (g&thinsp;&omicron;&thinsp;f)(x) = g(f(x)) - work from the inside out.</li>
+<li><b>Domain and range</b> &mdash; Denominators must not vanish, the argument of a square root must be &ge; 0, the argument of a log must be &gt; 0.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>. Fog function Ans. The fog function, also known as a composite function, is a mathematical operation that combines two functions together. It is denoted by "f ∘ g" and is read as "f compose… <i>(2023)</i></li>
+<li>In a statistical investigation of 1003 families of Calcutta, it was found that 63 families has neither a radio nor a TV, 794 families has a radio and 187 has TV. The number of families in th… <i>(2024)</i></li>
+<li>Select the missing number from the given responses. 41 5 (b) (d) Which one of the following diagram represents the correct relationship among Professor, Male and Female. 1 <i>(2022)</i></li>
+</ul></div>
+<h3 id="probability">Probability <span class="tag core">high yield</span> <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Probability &middot; about <b>2.4</b> questions per paper &middot; 11 in the base, 14 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>Classical probability</b> &mdash; P(E) = favourable / total, once you have counted both correctly.</li>
+<li><b>Addition and multiplication rules</b> &mdash; P(A&cup;B) = P(A) + P(B) &minus; P(A&cap;B); independent means P(A&cap;B) = P(A)P(B).</li>
+<li><b>Drawing without replacement</b> &mdash; The second probability depends on the first - use combinations, or multiply conditionals.</li>
+<li><b>Binomial distribution</b> &mdash; n independent trials, constant p: P(r) = <sup>n</sup>C<sub>r</sub> p<sup>r</sup>q<sup>n&minus;r</sup>.</li>
+<li><b>At least / at most</b> &mdash; 'At least one' is almost always 1 &minus; P(none).</li>
+<li><b>Bayes' theorem</b> &mdash; Reverse the conditioning: the answer is one branch over the sum of all branches.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>A box contains 5 red balls and 4 green balls. Two balls are drawn one after another without replacement. What is the probability that the second ball is green, given that the first ball draw… <i>(2025)</i></li>
+<li>The probability that certain electronic component fails when first used is 0.10. If it does not fail immediately, the probability that it lasts for one year is 0.99. The probability that a n… <i>(2024)</i></li>
+<li>Bag P contains 6 red and 4 blue balls, and bag Q contains 5 red and 6 blue balls. A ball is transferred from bag P to bag Q and then a ball is drawn from bag Q. What is the probability that … <i>(2023)</i></li>
+</ul></div>
+<h3 id="matrices-determinants">Matrices &amp; Determinants <span class="tag core">high yield</span> <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Algebra &middot; about <b>2.4</b> questions per paper &middot; 11 in the base, 13 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>Determinant of a product and of a scalar multiple</b> &mdash; |AB| = |A||B| and |kA| = k<sup>n</sup>|A| for an n&times;n matrix - the n is where marks are lost.</li>
+<li><b>Adjoint and inverse</b> &mdash; A<sup>&minus;1</sup> = adj(A)/|A|, and |adj A| = |A|<sup>n&minus;1</sup>.</li>
+<li><b>Consistency of a linear system</b> &mdash; |A| &ne; 0 gives a unique solution; |A| = 0 gives either none or infinitely many.</li>
+<li><b>Symmetric and skew-symmetric</b> &mdash; A<sup>T</sup> = A is symmetric; A<sup>T</sup> = &minus;A is skew, and a skew matrix of odd order has determinant 0.</li>
+<li><b>Eigenvalue shortcuts</b> &mdash; If A<sup>2</sup> = I the eigenvalues can only be &plusmn;1; if A<sup>2</sup> = A they can only be 0 or 1.</li>
+<li><b>Determinant with rows in progression</b> &mdash; A determinant whose rows share a Vandermonde pattern factorises into differences.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>Suppose p, q, r ̸= 0 and the system of equations: (p + a)x + by + cz = 0 ax + (q + b)y + cz = 0 ax + by + (r + c)z = 0 has a non-trivial solution, then the value of a b c + + p q r is: <i>(2024)</i></li>
+<li>If p ̸= a, q ̸= b, r ̸= c, and the system of equations px + ay + az = 0 bx + qy + bz = 0 cx + cy + rz = 0 has a non-trivial solution, then the value of q r p + + p−a q−b r−c is: <i>(2022)</i></li>
+<li>If A =   (A)   1 0  , P =  0 −1  1 1 0 1  and X = AP AT , then AT X 50 A is:  0 1 1 0  66   2 (B)  1  0 −1   25 1 1 −25 (C)    (D)   1 50 0 1  <i>(2024)</i></li>
+</ul></div>
+<h3 id="complex-numbers">Complex Numbers <span class="tag core">high yield</span></h3>
+<p class="lede chlede">Algebra &middot; about <b>2.1</b> questions per paper &middot; 10 in the base, 5 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>Modulus, argument and the polar form</b> &mdash; |z| = &radic;(x<sup>2</sup>+y<sup>2</sup>); z = r(cos&theta; + i sin&theta;) = re<sup>i&theta;</sup>.</li>
+<li><b>Powers of i</b> &mdash; i cycles with period 4, so reduce the exponent mod 4.</li>
+<li><b>Locus from a modulus condition</b> &mdash; |z &minus; a| = |z &minus; b| is the perpendicular bisector; |z &minus; a| = r is a circle.</li>
+<li><b>De Moivre's theorem</b> &mdash; (cos&theta; + i sin&theta;)<sup>n</sup> = cos n&theta; + i sin n&theta; - the fastest route to n<sup>th</sup> roots.</li>
+<li><b>Cube roots of unity</b> &mdash; 1 + &omega; + &omega;<sup>2</sup> = 0 and &omega;<sup>3</sup> = 1 - most identities collapse with these two lines.</li>
+<li><b>Triangle inequality and geometry in the Argand plane</b> &mdash; |z<sub>1</sub> + z<sub>2</sub>| &le; |z<sub>1</sub>| + |z<sub>2</sub>|, with equality when the arguments agree.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>The points represented by the complex numbers to (d) – 11 0 -y -z 0 z x 0 (b) purely imaginary (d) 0 x + a+b-x is: (b) (c) p / 2 2 ò e x (2x + x 3 ) (3 + x 2 ) 2 ex <i>(2022)</i></li>
+<li>The smallest positive integral value of n such that  π π n 1 + sin 8 + i cos 8 1 + sin π8 − i cos π8 is purely imaginary, is equal to: <i>(2022)</i></li>
+<li>If z1 , z2 , . . . , zn are complex numbers such that |z1 | = |z2 | = · · · = |zn | = 1, then |z1 + z2 + · · · + zn | is equal to: <i>(2024/2026)</i></li>
+</ul></div>
+<h3 id="applications-of-derivatives">Applications of Derivatives</h3>
+<p class="lede chlede">Differential Calculus &middot; about <b>1.9</b> questions per paper &middot; 9 in the base, 2 in the 2025&ndash;26 sample &middot; 7 concepts</p>
+<ol>
+<li><b>Tangent and normal</b> &mdash; The slope of the tangent is dy/dx at the point; the normal's slope is its negative reciprocal.</li>
+<li><b>A tangent parallel to an axis</b> &mdash; Parallel to the x-axis means dy/dx = 0; parallel to the y-axis means dx/dy = 0.</li>
+<li><b>Increasing and decreasing</b> &mdash; f&prime; &gt; 0 on an interval means increasing there; a single point where f&prime; = 0 does not break it.</li>
+<li><b>Maxima and minima</b> &mdash; f&prime; = 0 gives the candidates; f&prime;&prime; &lt; 0 is a maximum, f&prime;&prime; &gt; 0 a minimum. Check the endpoints too.</li>
+<li><b>Rate of change</b> &mdash; Differentiate the relation with respect to t and substitute.</li>
+<li><b>Approximation and small errors</b> &mdash; &Delta;y &asymp; (dy/dx)&Delta;x - the quickest way to a 'small increase' question.</li>
+<li><b>Point of inflexion</b> &mdash; f&prime;&prime; changes sign there; for y = (x&minus;a)<sup>n</sup> with n odd and n &ge; 3 it is at x = a.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>A spherical balloon is filled with 4500π cubic meters of helium gas. If a leak in the balloon causes the gas to escape at the rate of 72π cubic meters per minute, then the rate (in meters pe… <i>(2022)</i></li>
+<li>A running track of 440 ft is to be laid out enclosing a football field, the shape of which is a rectangle with a semi-circle at each end. If the area of the rectangular 31 portion is to be m… <i>(2022)</i></li>
+<li>The altitude of a cone is 20 cm and its semi-vertical angle is 30◦ . If the semi-vertical angle is increasing at the rate of 2◦ per second, then the radius of the base is increasing at the r… <i>(2024)</i></li>
+</ul></div>
+<h3 id="indefinite-integration">Indefinite Integration <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Integral Calculus &middot; about <b>1.7</b> questions per paper &middot; 8 in the base, 10 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>The standard integrals</b> &mdash; Learn the list; almost every BITSAT integral is one of these after a substitution.</li>
+<li><b>Integration by parts</b> &mdash; Choose u by ILATE: Inverse, Log, Algebraic, Trig, Exponential.</li>
+<li><b>The e<sup>x</sup>(f + f&prime;) pattern</b> &mdash; &int;e<sup>x</sup>[f(x) + f&prime;(x)]dx = e<sup>x</sup>f(x) + C - spot it and the work is over.</li>
+<li><b>Partial fractions</b> &mdash; A proper rational function splits over its linear and quadratic factors.</li>
+<li><b>Substitution</b> &mdash; Look for a function and its derivative sitting together.</li>
+<li><b>Trigonometric integrals</b> &mdash; Odd power of sine or cosine: substitute the other. Both even: use the double-angle formulae.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>The value of Z (A) (B) (C) (D) 4 x+1 3 x−2 3 x−1 4 x+2  1 4 x−1 3 x+2  1 1 2x−1 3 4x−3 4 4  1 4  +C +C +C  1 4 1 dx, is x1 +C 107 (x − 1)3 (x + 2)5 4 1 <i>(2022)</i></li>
+<li>Evaluate: (A) (B) e x sin2 x 2 x 2 e cos x 2 x e x sin x cos x d x +C +C (C) e sin 2x 4 (D) ex 10 (sin 2x BITSAT 2026 R +C − 2 cos 2x) + C Page 5 of 7 <i>(2026)</i></li>
+<li>The function cos x f (x) =  2x  1 , π + 2 where x is not an integral multiple of π and ⌊·⌋ denotes the greatest integer function, is: <i>(2024)</i></li>
+</ul></div>
+<h3 id="sequences-series">Sequences &amp; Series <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Algebra &middot; about <b>1.5</b> question per paper &middot; 7 in the base, 16 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>AP: the two formulae</b> &mdash; a<sub>n</sub> = a + (n&minus;1)d and S<sub>n</sub> = (n/2)[2a + (n&minus;1)d].</li>
+<li><b>GP and the infinite sum</b> &mdash; S<sub>&infin;</sub> = a/(1&minus;r) exists only for |r| &lt; 1.</li>
+<li><b>AM &ge; GM</b> &mdash; For positive numbers the arithmetic mean is at least the geometric mean, equal only when they are equal.</li>
+<li><b>Standard summations</b> &mdash; &Sigma;n = n(n+1)/2, &Sigma;n<sup>2</sup> = n(n+1)(2n+1)/6, &Sigma;n<sup>3</sup> = [n(n+1)/2]<sup>2</sup>.</li>
+<li><b>Recurrence relations</b> &mdash; Write out the first few terms; BITSAT's recurrences are short enough to unroll.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>In a sequence of 21 terms, the first 11 terms are in AP with common difference 2 and the last 11 terms are in GP with common ratio 2. If the middle term of the AP is equal to the middle term… <i>(2022)</i></li>
+<li>There are four numbers of which the first three are in GP and the last three are in AP, whose common difference is 6. If the first and the last numbers are equal, then the two other numbers … <i>(2024)</i></li>
+<li>If the sum of an infinite GP a, ar, ar2 , ar3 , . . . is 15 and the sum of the squares of 31 each term is 150, then the sum of the series ar2 , ar4 , ar6 , . . . is: <i>(2023)</i></li>
+</ul></div>
+<h3 id="straight-lines-coordinate-basics">Straight Lines &amp; Coordinate Basics <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Two-dimensional Coordinate Geometry &middot; about <b>1.5</b> question per paper &middot; 7 in the base, 9 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Slope and the forms of a line</b> &mdash; Two points, point-slope, slope-intercept, intercept form - pick whichever matches the data.</li>
+<li><b>Distance from a point to a line</b> &mdash; |ax<sub>1</sub> + by<sub>1</sub> + c| / &radic;(a<sup>2</sup>+b<sup>2</sup>).</li>
+<li><b>Angle between two lines</b> &mdash; tan&theta; = |(m<sub>1</sub> &minus; m<sub>2</sub>)/(1 + m<sub>1</sub>m<sub>2</sub>)|; perpendicular when m<sub>1</sub>m<sub>2</sub> = &minus;1.</li>
+<li><b>Image of a point in a line</b> &mdash; The line is the perpendicular bisector of the segment joining a point to its image.</li>
+<li><b>Area of a triangle from its vertices</b> &mdash; &frac12;|x<sub>1</sub>(y<sub>2</sub>&minus;y<sub>3</sub>) + x<sub>2</sub>(y<sub>3</sub>&minus;y<sub>1</sub>) + x<sub>3</sub>(y<sub>1</sub>&minus;y<sub>2</sub>)|; zero means collinear.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>. Dist. of point from line Ans. To find the distance between a point and a line in a two-dimensional space, you can use the formula for the distance between a point and a line. Consider a li… <i>(2023)</i></li>
+<li>If a point P (x, y) satisfies the condition that its distance from the point (3, −2) is equal to its distance from the line y = 2x + 1, then the locus of point P is: <i>(2025)</i></li>
+<li>A(3,2,0), B(5,3,2), C(-9,6,-3) are three points forming a triangle. AD, the bisector of angle BAC meets BC in D. Find the coordinates of D:  57 57 <i>(2024)</i></li>
+</ul></div>
+<h3 id="conic-sections">Conic Sections</h3>
+<p class="lede chlede">Two-dimensional Coordinate Geometry &middot; about <b>1.5</b> question per paper &middot; 7 in the base, 6 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Parabola</b> &mdash; y<sup>2</sup> = 4ax: focus (a,0), directrix x = &minus;a, latus rectum 4a.</li>
+<li><b>Ellipse</b> &mdash; b<sup>2</sup> = a<sup>2</sup>(1 &minus; e<sup>2</sup>), latus rectum 2b<sup>2</sup>/a, foci (&plusmn;ae, 0).</li>
+<li><b>Hyperbola</b> &mdash; b<sup>2</sup> = a<sup>2</sup>(e<sup>2</sup> &minus; 1); the asymptotes are y = &plusmn;(b/a)x.</li>
+<li><b>Normal to a parabola</b> &mdash; At (at<sup>2</sup>, 2at) the normal is y + tx = 2at + at<sup>3</sup>, slope &minus;t.</li>
+<li><b>Common tangent to two conics</b> &mdash; Write the tangent to one in slope form and impose the tangency condition on the other.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>For each parabola y = x2 + px + q , meeting the coordinate axes at three distinct points, if circles are drawn through these points, then the family of circles must pass through: <i>(2022)</i></li>
+<li>A normal is drawn at the point P to the parabola y 2 = 8x, which is inclined at 60◦ with the straight line y = 8. Then the point P lies on the straight line: √ <i>(2022)</i></li>
+<li>If the eccentricity and length of the latus rectum of a hyperbola are √ 13 3 and 10 3 units respectively, then what is the length of the transverse axis? <i>(2023)</i></li>
+</ul></div>
+<h3 id="limits-continuity-differentiability">Limits, Continuity &amp; Differentiability</h3>
+<p class="lede chlede">Differential Calculus &middot; about <b>1.5</b> question per paper &middot; 7 in the base, 2 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>The standard limits</b> &mdash; Four of them cover most questions.</li>
+<li><b>L'H&ocirc;pital's rule</b> &mdash; Only for 0/0 or &infin;/&infin;; differentiate numerator and denominator separately.</li>
+<li><b>One-sided limits and the modulus</b> &mdash; |sin x|/x has different left and right limits, so the limit does not exist.</li>
+<li><b>Continuity</b> &mdash; f is continuous at a if the left limit, the right limit and f(a) all agree.</li>
+<li><b>Differentiability implies continuity, not the reverse</b> &mdash; |x| is continuous everywhere but not differentiable at 0.</li>
+<li><b>Expansion-based limits</b> &mdash; For a nasty 0/0, substitute the Maclaurin series: e<sup>x</sup> = 1 + x + x<sup>2</sup>/2 + &hellip;, cos x = 1 &minus; x<sup>2</sup>/2 + &hellip;</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>If f (x) is defined as follows: f (x) = √    4,    if − ∞ &lt; x &lt; − 5, x2 − 1,     4, √ if − 5 ≤ x ≤ if √ 5, √ 5 ≤ x &lt; ∞. If k is the number of points where f (x) is not differentia… <i>(2024)</i></li>
+<li>Given a real-valued function f such that: f (x) =  tan2 {x}   2 2,    x −⌊x⌋ 1,     p{x} cot{x}, for x &gt; 0 for x = 0 for x &lt; 0 Then: <i>(2024)</i></li>
+<li>Given a real valued function f such that f (x) = 1    p {x} cot{x} for x &gt; 0 for x = 0 then for x &lt; 0 <i>(2026)</i></li>
+</ul></div>
+<h3 id="differential-equations">Differential Equations <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Ordinary Differential Equations &middot; about <b>1.3</b> question per paper &middot; 6 in the base, 7 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Order and degree</b> &mdash; Order is the highest derivative; degree is its power once the equation is free of radicals and fractions in the derivatives.</li>
+<li><b>Variables separable</b> &mdash; Get all the y with dy and all the x with dx, then integrate.</li>
+<li><b>Linear first-order equation</b> &mdash; dy/dx + Py = Q is solved by the integrating factor e<sup>&int;P dx</sup>.</li>
+<li><b>Homogeneous equations</b> &mdash; If every term has the same total degree, put y = vx.</li>
+<li><b>Forming a differential equation</b> &mdash; Differentiate as many times as there are arbitrary constants, then eliminate them.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>. General solution of differential equation Ans. The general solution of a differential equation refers to the set of all possible solutions that satisfy the equation. The specific form of t… <i>(2023)</i></li>
+<li>The population p(t) at time t of a certain mouse species satisfies the differential equation: dp(t) = 0.5p(t) − 450. dt If p(0) = 850, then the time at which the population becomes zero is: <i>(2024)</i></li>
+<li>The number of solutions of the differential equation y+1 dy = dx x−1 when y <i>(2023)</i></li>
+</ul></div>
+<h3 id="3-d-geometry">3-D Geometry</h3>
+<p class="lede chlede">Three-dimensional Coordinate Geometry &middot; about <b>1.3</b> question per paper &middot; 6 in the base, 4 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>Direction cosines and ratios</b> &mdash; l<sup>2</sup> + m<sup>2</sup> + n<sup>2</sup> = 1; direction ratios are any proportional triple.</li>
+<li><b>Equation of a line and the angle between two lines</b> &mdash; Symmetric form (x&minus;x<sub>1</sub>)/a = (y&minus;y<sub>1</sub>)/b = (z&minus;z<sub>1</sub>)/c; the angle comes from the dot product of the direction vectors.</li>
+<li><b>Plane, and a line parallel to it</b> &mdash; A line is parallel to a plane when its direction vector is perpendicular to the normal.</li>
+<li><b>Coplanarity of two lines</b> &mdash; The scalar triple product of the two direction vectors and the joining vector is zero.</li>
+<li><b>Shortest distance between skew lines</b> &mdash; |(a<sub>2</sub> &minus; a<sub>1</sub>) &middot; (d<sub>1</sub> &times; d<sub>2</sub>)| / |d<sub>1</sub> &times; d<sub>2</sub>|.</li>
+<li><b>Section formula and the coordinate planes</b> &mdash; The YZ-plane is x = 0, so it divides a segment in the ratio &minus;x<sub>1</sub> : x<sub>2</sub>.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>The ratio in which the YZ-plane divides the line segment formed by joining the points (-2, 4, 7) and (3, -5, 8) is 2 : m. The value of m is: <i>(2023)</i></li>
+<li>The angle between the lines whose direction cosines are given by the equations 3l + m + 5n = 0 and 6nm − 2nl + 5lm = 0 is: <i>(2024)</i></li>
+<li>The magnitude of projection of the line joining (3, 4, 5) and (4, 6, 3) on the line joining (−1, 2, 4) and (1, 0, 5) is: <i>(2024)</i></li>
+</ul></div>
+<h3 id="circles">Circles</h3>
+<p class="lede chlede">Two-dimensional Coordinate Geometry &middot; about <b>1.3</b> question per paper &middot; 6 in the base, 4 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Equation and centre</b> &mdash; x<sup>2</sup> + y<sup>2</sup> + 2gx + 2fy + c = 0 has centre (&minus;g, &minus;f) and radius &radic;(g<sup>2</sup>+f<sup>2</sup>&minus;c).</li>
+<li><b>Tangent and the condition for tangency</b> &mdash; A line is tangent when the distance from the centre equals the radius.</li>
+<li><b>Longest and shortest distance to a circle</b> &mdash; From an external point P: d + r and d &minus; r, where d is the distance to the centre.</li>
+<li><b>Common chord of two circles</b> &mdash; Subtract the two equations; the result is the line of the common chord (the radical axis).</li>
+<li><b>Concyclic points</b> &mdash; Four points are concyclic if they satisfy one circle equation; three non-collinear points always determine one.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>If p and q be the longest and the shortest distance respectively of the point (−7, 2) from any point (α, β) on the curve whose equation is x 2 + y 2 − 10x − 14 y − 51 = 0, then find the Geom… <i>(2024/2026)</i></li>
+<li>The locus of the mid-point of the chord of contact of tangents drawn from points 35 lying on the straight line 4x − 5y = 20 to the circle x2 + y 2 = 9 is: <i>(2022)</i></li>
+<li>From a point A(0,3) on the circle (x + 2)2 + (y − 3)2 = 4, a chord AB is drawn and it is extended to a point Q such that AQ = 2AB. Then the locus of Q is <i>(2024)</i></li>
+</ul></div>
+<h3 id="inverse-trigonometric-functions">Inverse Trigonometric Functions</h3>
+<p class="lede chlede">Trigonometry &middot; about <b>1.3</b> question per paper &middot; 6 in the base, 4 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Principal value ranges</b> &mdash; sin<sup>&minus;1</sup> and tan<sup>&minus;1</sup> land in [&minus;&pi;/2, &pi;/2]; cos<sup>&minus;1</sup> and cot<sup>&minus;1</sup> in [0, &pi;].</li>
+<li><b>The addition formula and its conditions</b> &mdash; tan<sup>&minus;1</sup>x + tan<sup>&minus;1</sup>y = tan<sup>&minus;1</sup>((x+y)/(1&minus;xy)) only when xy &lt; 1.</li>
+<li><b>Complementary identities</b> &mdash; sin<sup>&minus;1</sup>x + cos<sup>&minus;1</sup>x = &pi;/2, and the same for tan/cot and sec/cosec.</li>
+<li><b>Differentiating an inverse trig function of a compound argument</b> &mdash; Substitute x = tan&theta; or x = sin&theta; first - the expression usually collapses to 2&theta;.</li>
+<li><b>The 2x/(1&minus;x<sup>2</sup>) family</b> &mdash; tan<sup>&minus;1</sup>(2x/(1&minus;x<sup>2</sup>)) = 2tan<sup>&minus;1</sup>x for |x| &lt; 1.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>At x = (A) q 1 (B) π 4 (C) (D) − π2 e 2 + −1 q 1 1 π eπ2 +e 1 q π2 π2 2 + eπ2 +e 2 √1 + 1 π eπ  √ tan−1 (cos x) + sec−1 (ex ) = 2 π cot π 2  <i>(2024)</i></li>
+<li>If tan−1 (A) 1 n+1 (B) n n+1 (C) 1 n+2 (D) n n+2 1 1+1·2  + tan−1 1 1+2·3  + . . . + tan−1  1 1+n(n+1)  = tan−1 (x), then x is equal to: <i>(2024)</i></li>
+<li>If (A) (B) (C) (D) cot(cos−1 x) (B) (C) (D) tan−1  √ a b2 −a2  , then: √ b 2 2 √ 2b −a 2 2 b −a ab √ a 2 2 √2b −a 2 2 b −a a <i>(2024)</i></li>
+</ul></div>
+<h3 id="area-under-curves">Area under Curves</h3>
+<p class="lede chlede">Integral Calculus &middot; about <b>1.3</b> question per paper &middot; 6 in the base, 1 in the 2025&ndash;26 sample &middot; 4 concepts</p>
+<ol>
+<li><b>Area between a curve and an axis</b> &mdash; &int;y dx, taking |y| where the curve dips below the axis.</li>
+<li><b>Area between two curves</b> &mdash; &int;(upper &minus; lower) dx, with the limits at the intersections.</li>
+<li><b>Integrating with respect to y</b> &mdash; When the region is easier to slice horizontally, swap the variable.</li>
+<li><b>Symmetry</b> &mdash; Exploit it: compute a quarter or a half and multiply.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>The area of the region bounded by the parabola (y − 2)2 = (x − 1), the tangent to the parabola at the point (2, 3), and the X-axis is: <i>(2022)</i></li>
+<li>The line y = mx bisects the area enclosed by lines x = 0, y = 0, and x = 3 2 and the curve y = 1 + 4x − x2 . Then, the value of m is: <i>(2024)</i></li>
+<li>The area enclosed by the curves y = sin x + cos x and y = | cos x − sin x|   over the interval 0, π2 is: √ <i>(2022)</i></li>
+</ul></div>
+<h3 id="mathematical-logic-modelling">Mathematical Logic &amp; Modelling</h3>
+<p class="lede chlede">Mathematical Modelling &middot; about <b>1.3</b> question per paper &middot; 6 in the base, 0 in the 2025&ndash;26 sample &middot; 4 concepts</p>
+<ol>
+<li><b>Connectives and truth tables</b> &mdash; p &rarr; q is false only when p is true and q is false.</li>
+<li><b>Converse, inverse and contrapositive</b> &mdash; A statement is equivalent to its contrapositive, and to nothing else.</li>
+<li><b>De Morgan's laws</b> &mdash; ~(p &and; q) &equiv; ~p &or; ~q and ~(p &or; q) &equiv; ~p &and; ~q.</li>
+<li><b>Tautology and contradiction</b> &mdash; A tautology is true in every row of the truth table; a contradiction in none.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>If p : It raining today, q : I go to school, r : I shall meet any friends and s : I shall go for a movie, then which of the following is the proposition : 'If it does not rain or if I do not… <i>(2024)</i></li>
+<li>Consider the following statements: A: Rishi is a judge. B : Rishi is honest. C : Rishi is not arrogant. The negation of the statement ”If Rishi is a judge and he is not arrogant, then he is … <i>(2024)</i></li>
+<li>Consider the following two propositions: P1 :∼ (p →∼ q) P2 : (p∧ ∼ q) ∧ ((∼ p) ∨ q) If the proposition p → ((∼ p) ∨ q) is evaluated as FALSE, then: <i>(2024)</i></li>
+</ul></div>
+<h3 id="quadratic-equations-theory-of-equations">Quadratic Equations &amp; Theory of Equations <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Algebra &middot; about <b>1.1</b> question per paper &middot; 5 in the base, 9 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Sum and product of the roots</b> &mdash; &alpha; + &beta; = &minus;b/a and &alpha;&beta; = c/a - most questions need nothing else.</li>
+<li><b>Discriminant</b> &mdash; D &gt; 0 real and distinct, D = 0 real and equal, D &lt; 0 complex conjugates.</li>
+<li><b>One root given in terms of the other</b> &mdash; Write both roots with one unknown and use the two relations.</li>
+<li><b>Equations whose coefficients sum to zero</b> &mdash; If a + b + c = 0 then x = 1 is a root of ax<sup>2</sup> + bx + c = 0.</li>
+<li><b>Symmetric functions and reciprocal expressions</b> &mdash; x + 1/x = k generates the whole family by squaring.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>The roots of the equation x 4 - 2 x 3 + x = 380 are : 1± 5 - 3 2 -1± 5 - 3 (b) - 5, 4, 2 (c) 5, 4, - 1 ± 5 - 3 2 1± 5 - 3 (d) - 5, - 4, 2 <i>(2022)</i></li>
+<li>If one root of the quadratic equation ax2 + bx + c = 0 is double the other, then what is the correct relation among the coefficients? <i>(2025)</i></li>
+<li>2 If one root of the equation x + px + 12 = 0 is 4 , while the equation x2 + px + q = 0 has equal roots, then the value of ' q ' is <i>(2023)</i></li>
+</ul></div>
+<h3 id="statistics">Statistics</h3>
+<p class="lede chlede">Statistics &middot; about <b>1.1</b> question per paper &middot; 5 in the base, 2 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Mean, median and mode</b> &mdash; Mean is pulled by outliers; median is not.</li>
+<li><b>Correcting a wrong observation</b> &mdash; New sum = old sum &minus; wrong + right, then divide again.</li>
+<li><b>Variance and standard deviation</b> &mdash; &sigma;<sup>2</sup> = &Sigma;x<sup>2</sup>/n &minus; (&Sigma;x/n)<sup>2</sup>.</li>
+<li><b>Mean deviation</b> &mdash; The average of |x<sub>i</sub> &minus; mean|; for a symmetric data set it has a neat closed form.</li>
+<li><b>Effect of a shift on the mean</b> &mdash; If the i-th observation is increased by i, the mean rises by (n+1)/2.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>The mean of five observations is 4 and their variance is 5.2. If three of these observations are 1, 2, and 6, then the other two are: <i>(2022)</i></li>
+<li>The variance of 20 observations is 5. If each observation is multiplied by 2, then the new variance of the resulting observation is: <i>(2024/2026)</i></li>
+<li>If the variance of the data 2, 3, 5, 8, 12 is σ 2 and the mean deviation from the median for this data is M , then σ 2 − M is: <i>(2024)</i></li>
+</ul></div>
+<h3 id="vectors">Vectors <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Vectors &middot; about <b>0.9</b> question per paper &middot; 4 in the base, 12 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>Dot product</b> &mdash; <b>a</b>&middot;<b>b</b> = |a||b|cos&theta;; zero means perpendicular.</li>
+<li><b>Angle between two vectors</b> &mdash; cos&theta; = (<b>a</b>&middot;<b>b</b>)/(|a||b|).</li>
+<li><b>Cross product and area</b> &mdash; |<b>a</b> &times; <b>b</b>| is the area of the parallelogram; half of it is the triangle.</li>
+<li><b>Scalar triple product</b> &mdash; [<b>a</b> <b>b</b> <b>c</b>] is the volume of the parallelepiped; zero means coplanar.</li>
+<li><b>Projection</b> &mdash; The projection of <b>a</b> on <b>b</b> is (<b>a</b>&middot;<b>b</b>)/|b|.</li>
+<li><b>The identity &Sigma;|<b>i</b> &times; (<b>a</b> &times; <b>i</b>)|<sup>2</sup></b> &mdash; Summed over the three unit vectors it equals 2|<b>a</b>|<sup>2</sup>.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>. 3j +5z,1-4]+z, 2i+ 5j-kz they are collinear find k Ans. To determine if the vectors 3j + 5z, [1-4]+z, and 2i + 5j - kz are collinear, we need to check if they are scalar multiples of each … <i>(2023)</i></li>
+<li>If the vectors a⃗ = 2î − ĵ + k̂, ⃗b = î + 2 ĵ − 3k̂, and ⃗c = 3î + λ ĵ + 5k̂ represent the concurrent coterminous edges of a parallelopiped whose volume is 0 (i.e., the vectors are cop… <i>(2026)</i></li>
+<li>The scalar triple product of vectors a⃗, ⃗b and ⃗c is given by a⃗ · (⃗b × ⃗c ). If a⃗ = î + 2 ĵ + 3k̂, ⃗b = 2î + 3 ĵ + 4k̂ and ⃗c = 3î + 4 ĵ + 5k̂, then the value of scalar triple prod… <i>(2026)</i></li>
+</ul></div>
+<h3 id="differentiation">Differentiation <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Differential Calculus &middot; about <b>0.9</b> question per paper &middot; 4 in the base, 5 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Product, quotient and chain rules</b> &mdash; The chain rule is where marks go: differentiate the outside, then multiply by the inside's derivative.</li>
+<li><b>Logarithmic differentiation</b> &mdash; For y = f(x)<sup>g(x)</sup>, take logs first.</li>
+<li><b>Parametric differentiation</b> &mdash; dy/dx = (dy/dt)/(dx/dt).</li>
+<li><b>Derivative of one function with respect to another</b> &mdash; d(f)/d(g) = f&prime;/g&prime;.</li>
+<li><b>Successive differentiation</b> &mdash; Leibniz's rule gives the n<sup>th</sup> derivative of a product.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>If −1 y = tan , then dy dx  1 1 1 + tan−1 + tan−1 + · · · (to n terms) 2 2 2 x +x+1 x + 3x + 3 x + 5x + 7     is: <i>(2024)</i></li>
+<li>If y = tan−1 A) 2 1+x2 B) 1−x2 1+x2 C) 2 (1−x2 )2 2 1−x2 D) 2x 1−x2  , then dy dx is: <i>(2025)</i></li>
+<li>If x = p p 2cosec−1 t and y = 2sec−1 t (|t| ≥ 1), then dy/dx is equal to : <i>(2026)</i></li>
+</ul></div>
+<h3 id="definite-integrals-properties">Definite Integrals &amp; Properties <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Integral Calculus &middot; about <b>0.6</b> question per paper &middot; 3 in the base, 12 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>The king's property</b> &mdash; &int;<sub>0</sub><sup>a</sup>f(x)dx = &int;<sub>0</sub><sup>a</sup>f(a&minus;x)dx - it collapses a whole class of integrals.</li>
+<li><b>Odd and even functions</b> &mdash; &int;<sub>&minus;a</sub><sup>a</sup> of an odd function is 0; of an even function it is 2&int;<sub>0</sub><sup>a</sup>.</li>
+<li><b>&int;<sub>0</sub><sup>&pi;/2</sup> log(tan x) dx</b> &mdash; The classic: apply the king's property and the integral equals its own negative.</li>
+<li><b>Wallis' formula</b> &mdash; &int;<sub>0</sub><sup>&pi;/2</sup>sin<sup>m</sup>x cos<sup>n</sup>x dx has a closed form worth memorising for small m, n.</li>
+<li><b>Leibniz rule</b> &mdash; d/dx &int;<sub>a(x)</sub><sup>b(x)</sup>f(t)dt = f(b)b&prime; &minus; f(a)a&prime;.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>. (b-a) /2 thing of Definite integrals ( integrate from a to b) Ans. The expression (b - a) / 2 represents half the difference between two values, b and a. In the context of definite integra… <i>(2023)</i></li>
+<li>. INTEGRATION SIN4X.COS2X INTEGRATION LIMIT PI/2 Ans. To evaluate the definite integral of sin^4(x) * cos(2x) with integration limits from π/2, we can use the power-reducing identities for s… <i>(2023)</i></li>
+<li>. Definite integration with Wall's formula Ans. I apologize, but I am not familiar with a specific mathematical formula called "Wall's formula" related to definite integration. It's possible… <i>(2023)</i></li>
+</ul></div>
+<h3 id="logarithms-inequalities-number-theory">Logarithms, Inequalities &amp; Number Theory <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Algebra &middot; about <b>0.6</b> question per paper &middot; 3 in the base, 4 in the 2025&ndash;26 sample &middot; 4 concepts</p>
+<ol>
+<li><b>Laws of logarithms</b> &mdash; log(ab) = log a + log b; log a<sup>n</sup> = n log a; change of base is log<sub>b</sub>a = log a / log b.</li>
+<li><b>Logarithmic inequalities</b> &mdash; The direction of the inequality flips when the base is less than 1.</li>
+<li><b>AM&ndash;GM as an inequality tool</b> &mdash; For distinct positive a, b, c: (a+b)(b+c)(c+a) &gt; 8abc.</li>
+<li><b>Divisibility and integrality</b> &mdash; To show an expression is always an integer, put it over a common denominator and check the numerator's factors.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>If a &gt; 0, b &gt; 0, c &gt; 0 and a, b, c are distinct, then (a + b)(b + c)(c + <i>(2024/2026)</i></li>
+<li>The number of real solutions of p 5 − log2 |x| = 3 − log2 |x| is: <i>(2024)</i></li>
+<li>If log2 (x − 1) + log2 (x − 3) = 3, find the value(s) of x. <i>(2025)</i></li>
+</ul></div>
+<h3 id="linear-programming">Linear Programming <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Linear Programming &middot; about <b>0.4</b> questions per paper &middot; 2 in the base, 4 in the 2025&ndash;26 sample &middot; 4 concepts</p>
+<ol>
+<li><b>Setting up an LPP</b> &mdash; Write the objective function and every constraint, including the non-negativity conditions.</li>
+<li><b>Corner point method</b> &mdash; Evaluate the objective at every vertex of the feasible region and take the best.</li>
+<li><b>Unbounded regions</b> &mdash; An unbounded feasible region may have no maximum; check whether the objective can grow without limit.</li>
+<li><b>Constraints and variables</b> &mdash; With m constraints and n variables, the vertices come from choosing n of the boundary equations at a time.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>In Linear Programming Problem (LPP), the objective function is to be maximised subject to the constraints x + y ≤ 5, x + 2 y ≤ 8, x ≥ 0, y ≥ 0. The maximum value of the objective function Z … <i>(2026)</i></li>
+<li>In a Linear Programming Problem (LPP), the objective function Z is minimized subject to constraints. Where does the minimum value occur? <i>(2026)</i></li>
+<li>If the number of available constraints is 3 and the number of parameters to be optimised is 4, then <i>(2024)</i></li>
+</ul></div>
+<p class="foot">Built from src/weightage.py and the concept modules in src/. Rebuild with <code>python3 build_docs.py</code>.</p>
+</div></body></html>

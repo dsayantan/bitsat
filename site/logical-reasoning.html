@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BITSAT Logical Reasoning — Revision</title>
+<style>
+:root{--ink:#17181a;--dim:#5b6470;--rule:#e0e4ea;--bg:#fff;--panel:#f6f8fa;
+ --soft:#eef3f8;--ok:#0e7c6b;--bad:#b3261e;--accent:#1f5d8c;--tint:#e8f1f8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.4rem}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:16px/1.6 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.ui{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:60rem;margin:0 auto;padding:1.4rem 1.1rem 6rem}
+header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);
+ backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.topin{max-width:60rem;margin:0 auto;padding:.5rem 1.1rem;display:flex;gap:.8rem;
+ align-items:center;flex-wrap:wrap;font-family:system-ui,sans-serif;font-size:.86rem}
+.topin a{color:var(--dim);text-decoration:none;white-space:nowrap}
+.topin a:hover{color:var(--accent)}
+.topin a.here{color:var(--accent);font-weight:650}
+.brand{font-weight:800;letter-spacing:-.02em;color:var(--ink)!important;margin-right:.3rem}
+h1{font-size:1.95rem;line-height:1.15;margin:1.2rem 0 .3rem;letter-spacing:-.015em}
+h1 .sub{display:block;font-size:.92rem;font-weight:400;color:var(--dim);margin-top:.5rem;
+ font-family:system-ui,sans-serif;letter-spacing:0}
+h2{font-size:1.3rem;margin:2.4rem 0 .5rem;padding-bottom:.25rem;border-bottom:2px solid var(--accent)}
+h3{font-size:1.02rem;margin:1.5rem 0 .35rem;color:var(--accent)}
+p{margin:.5rem 0}
+.lede{color:var(--dim);font-family:system-ui,sans-serif;font-size:.93rem}
+.note{background:var(--panel);border-left:3px solid var(--accent);padding:.65rem .85rem;
+ margin:1rem 0;font-family:system-ui,sans-serif;font-size:.9rem}
+.note b{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.9rem;margin:1.2rem 0}
+.card{border:1px solid var(--rule);border-radius:9px;padding:1rem;text-decoration:none;
+ color:inherit;display:block;transition:.14s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.card .nm{font-weight:700;font-size:1.06rem}
+.card .mt{font-family:system-ui,sans-serif;font-size:.82rem;color:var(--dim);margin-top:.3rem}
+.chipbar{position:sticky;top:2.6rem;z-index:30;background:rgba(255,255,255,.97);
+ border-bottom:1px solid var(--rule);margin:0 -1.1rem 1rem;padding:.5rem 1.1rem;
+ display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:thin}
+.chip{font-family:system-ui,sans-serif;font-size:.76rem;white-space:nowrap;padding:.25rem .55rem;
+ border:1px solid var(--rule);border-radius:999px;color:var(--dim);text-decoration:none;background:#fff}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.tools{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.8rem 0 .2rem;
+ font-family:system-ui,sans-serif;font-size:.85rem}
+.tools input[type=search]{flex:1 1 14rem;padding:.42rem .6rem;border:1px solid var(--rule);
+ border-radius:7px;font:inherit}
+button{font:inherit;font-family:system-ui,sans-serif;cursor:pointer;border-radius:7px;
+ border:1px solid var(--rule);background:#fff;color:var(--ink);padding:.36rem .7rem}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.pri{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+button.pri:hover{opacity:.9;color:#fff}
+.tag{display:inline-block;font-family:system-ui,sans-serif;font-size:.68rem;letter-spacing:.04em;
+ text-transform:uppercase;background:var(--soft);color:var(--dim);border-radius:3px;
+ padding:.08rem .38rem;margin-right:.3rem}
+.tag.hot{background:#fdecea;color:#9a3a1e}
+.tag.core{background:var(--tint);color:var(--accent)}
+.concept{border:1px solid var(--rule);border-radius:8px;padding:.8rem .95rem;margin:.8rem 0}
+.concept .nm{font-weight:700}
+.dm{text-align:center;margin:.6rem 0;font-size:1.01rem}
+.fr{display:inline-block;vertical-align:-0.52em;text-align:center;margin:0 .18em;line-height:1.12}
+.fr .nu{display:block;padding:0 .25em;border-bottom:1.3px solid currentColor}
+.fr .de{display:block;padding:0 .25em}
+.rad{white-space:nowrap}.rad .rx{border-top:1.3px solid currentColor;padding:0 .12em .02em}
+.vec{position:relative;white-space:nowrap}
+.vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.72em;font-size:.72em;text-align:center}
+.ex{background:var(--panel);border-radius:6px;padding:.6rem .8rem;margin:.6rem 0 .2rem;font-size:.95rem}
+.ex .q{font-weight:650}.ex .a{margin-top:.35rem;font-weight:700;color:var(--ok)}
+.trap{font-size:.88rem;color:#9a3a1e;margin-top:.4rem;font-family:system-ui,sans-serif}
+/* ---- question cards ---- (.qc, not .q: .ex .q is the example question) */
+.qc{border:1px solid var(--rule);border-left:3px solid var(--rule);border-radius:8px;
+ padding:.8rem .95rem;margin:.8rem 0}
+.qc.done{border-left-color:var(--ok);background:#fcfefd}
+.qc.part{background:#fcfcfd;border-style:dashed}
+.qc.part .stem{font-weight:500;color:#44484e}
+details.partial{margin:1.2rem 0;border:1px dashed var(--rule);border-radius:8px;padding:.5rem .8rem}
+details.partial summary{cursor:pointer;font-family:system-ui,sans-serif;font-size:.88rem;
+ color:var(--dim);font-weight:600}
+details.partial[open] summary{margin-bottom:.5rem}
+.qc .qh{display:flex;gap:.5rem;align-items:baseline;font-family:system-ui,sans-serif;
+ font-size:.74rem;color:var(--dim);margin-bottom:.35rem;flex-wrap:wrap}
+.qc .qn{font-weight:700;color:var(--accent);font-size:.82rem}
+.qc .stem{font-weight:600}
+.opts{list-style:none;margin:.5rem 0 0;padding:0}
+.opts li{margin:.2rem 0;padding:.2rem .45rem;border-radius:5px;font-size:.95rem}
+.opts li .k{font-weight:700;color:var(--dim);margin-right:.35rem}
+.opts li.right{background:#e8f6f1}
+.opts li.right .k{color:var(--ok)}
+.qa{margin-top:.55rem;display:flex;gap:.4rem;flex-wrap:wrap}
+.sol{display:none;margin-top:.6rem;border-top:1px dashed var(--rule);padding-top:.55rem}
+.qc.open .sol{display:block}
+.sol .ans{font-weight:700;color:var(--ok);margin-bottom:.3rem;font-family:system-ui,sans-serif}
+.sol pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,
+ "SF Mono",Menlo,Consolas,monospace;background:var(--panel);padding:.6rem .7rem;
+ border-radius:6px;margin:.3rem 0;overflow-x:auto}
+.sol .tip{font-family:system-ui,sans-serif;font-size:.86rem;background:var(--tint);
+ border-radius:6px;padding:.45rem .6rem;margin-top:.4rem}
+.nosol{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--dim);font-style:italic}
+.src{font-family:system-ui,sans-serif;font-size:.76rem;color:var(--dim);margin-top:.45rem}
+.src a{color:var(--dim)}
+.empty{color:var(--dim);font-style:italic;font-family:system-ui,sans-serif;font-size:.9rem}
+table{border-collapse:collapse;width:100%;margin:.9rem 0;font-size:.88rem;font-family:system-ui,sans-serif}
+th,td{border-bottom:1px solid var(--rule);padding:.38rem .45rem;text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:.74rem;text-transform:uppercase;letter-spacing:.03em;color:var(--dim)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.foot{color:var(--dim);font-size:.83rem;margin-top:3.5rem;border-top:1px solid var(--rule);
+ padding-top:.8rem;font-family:system-ui,sans-serif}
+@media (max-width:620px){.wrap{padding:1rem .8rem 4rem}h1{font-size:1.55rem}}
+@media print{
+ header.top,.chipbar,.tools,.qa,.card:hover{display:none!important}
+ .sol{display:block!important}
+ .qc,.concept,.ex{break-inside:avoid}
+ a{color:inherit;text-decoration:none}
+}
+
+:root{--accent:#9a3a1e;--tint:#fdeee8}
+</style>
+</head><body>
+<header class="top"><div class="topin"><a class="brand" href="index.html">BITSAT</a><a href="physics.html">Physics</a><a href="chemistry.html">Chemistry</a><a href="mathematics.html">Maths</a><a href="english-proficiency.html">English</a><a class="here" href="logical-reasoning.html">Reasoning</a><a href="mock-tests.html">Mock tests</a><a href="papers.html">Papers</a></div></header>
+<div class="wrap">
+<h1>BITSAT Logical Reasoning<span class="sub">Chapter-wise revision &mdash; 6 chapters, 32 concepts and all 48 questions this subject has been asked in the papers from 2022 to 2026, with their solutions.</span></h1>
+<div class="chipbar">
+<a class="chip" href="#figure-series-matrices-pattern-perception">Figure Series, Matrices &amp; Pattern Perception <b>11</b></a>
+<a class="chip" href="#series-completion-alphabet-tests">Series Completion &amp; Alphabet Tests <b>11</b></a>
+<a class="chip" href="#analogy-classification-chart-logic">Analogy, Classification &amp; Chart Logic <b>10</b></a>
+<a class="chip" href="#logical-deduction-syllogism">Logical Deduction &amp; Syllogism <b>6</b></a>
+<a class="chip" href="#coding-decoding-blood-relations">Coding-Decoding &amp; Blood Relations <b>8</b></a>
+<a class="chip" href="#arrangements-puzzles">Arrangements &amp; Puzzles <b>2</b></a>
+</div>
+<div class="tools"><input id="filter" type="search" placeholder="Filter the questions…"><button data-act="allsol">Reveal all solutions</button></div>
+<p class="lede">Chapters are in order of weightage, heaviest first. <b>36</b> of the 48 questions came out of the PDFs with all four options and an answer key, and 42 of those carry the worked solution too; the remaining 12 lost a formula or a diagram on the way out and are collected at the foot of each chapter, still linked to their original page. Your &ldquo;done&rdquo; marks are remembered in this browser.</p>
+<section class="ch" id="figure-series-matrices-pattern-perception">
+<h2>Figure Series, Matrices &amp; Pattern Perception <span class="tag core">high yield</span></h2>
+<p class="lede">Nonverbal Reasoning &middot; about <b>5.7</b> of the 20 questions a paper &middot; 7 concepts &middot; 11 past questions</p>
+<h3>Concepts</h3>
+<div class="concept"><div class="nm">Track one change at a time</div><p>Rotation, reflection, shading, count of elements, position - isolate each and check it across the series separately.</p><p>Most non-verbal series combine exactly two rules, for instance a 90&deg; rotation with one extra dot per step. Finding one rule usually eliminates two options.</p></div>
+<div class="concept"><div class="nm">Rotation against reflection</div><p>A rotated figure keeps its handedness; a reflected one reverses it.</p><p class="trap"><b>Trap.</b> If an inner element's left/right relationship has flipped, the transformation is a reflection, not a rotation - however similar the outlines look.</p></div>
+<div class="concept"><div class="nm">Figure matrices</div><p>Read a 3&times;3 matrix along the rows <i>and</i> the columns; the rule that works both ways is the right one.</p><p>Often the third cell is the first combined with the second - elements common to both cancel, or elements in exactly one survive.</p></div>
+<div class="concept"><div class="nm">Embedded and hidden figures</div><p>The target must appear at the same scale and orientation unless the question allows rotation.</p><p>Trace one distinctive feature of X - a notch, or its single acute angle - and look only for that. Checking one feature rules out two or three options in seconds, where comparing whole outlines does not.</p></div>
+<div class="concept"><div class="nm">Counting triangles and squares</div><p>Count by size class: smallest first, then pairs, then the whole.</p><div class="ex"><div class="q">Example. How many triangles are there in a triangle with all three medians drawn?</div><div>6 smallest, 6 made of two adjacent smallest, 3 halves cut off by a single median, and the whole triangle: 6 + 6 + 3 + 1.</div><div class="a">Answer: 16</div></div></div>
+<div class="concept"><div class="nm">Paper folding and cutting</div><p>Unfold in reverse order, mirroring the cuts about each fold line in turn.</p><p>A single fold gives a figure symmetric about the fold line; two folds give four-fold symmetry.</p></div>
+<div class="concept"><div class="nm">Mirror and water images</div><p>A mirror image reverses left and right; a water image reverses top and bottom.</p><p>Letters symmetric about a vertical axis (A, H, I, M, O, T, U, V, W, X, Y) are their own mirror image; those symmetric about a horizontal axis (B, C, D, E, H, I, K, O, X) are their own water image.</p></div>
+<h3>Questions from the papers (4)</h3>
+<article class="qc" id="qthreedifferentpositionsofthesamediceares1"><div class="qh"><span class="qn">Q1</span><span>2022</span><span>paper Q73</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2022-Full-Paper-Solutions-p75.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Three different positions of the same dice are shown, the six faces of which are numbered from 1 to 6. Select the number that will be on the face opposite to the one showing‘6’. 75</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>2</li><li class="opt" data-k="B"><span class="k">(B)</span>4</li><li class="opt" data-k="C"><span class="k">(C)</span>5</li><li class="opt right" data-k="D"><span class="k">(D)</span>3</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (D) 3</div><pre>Let’s examine the three given positions of the dice:
+- In the first position, the numbers shown on the visible faces are 4, 1, and 3. - In the second
+position, the numbers shown on the visible faces are 6, 2, and 1. - In the third position, the
+numbers shown on the visible faces are 3, 1, and 2.
+From these positions, we can see that the face with the number 6 is adjacent to faces with
+the numbers 1, 2, and 5.
+Since 1, 2, and 5 are adjacent to 6, the opposite face to 6 must be the number 3.
+Thus, the correct answer is Option D.</pre><div class="tip"><b>Quick tip.</b> When working with dice puzzles, check all adjacent faces to determine the opposite face. The total sum of the numbers on opposite faces of a standard die is always 7.</div><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Solutions.pdf#page=75">BITSAT-2022-Full-Paper-Solutions, page 75</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qhowmanytrianglesarethereinthegivenfigure2"><div class="qh"><span class="qn">Q2</span><span>2022</span><span>paper Q76</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2022-Full-Paper-Solutions-p78.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">How many triangles are there in the given figure? 23</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>33</li><li class="opt" data-k="B"><span class="k">(B)</span>18</li><li class="opt right" data-k="C"><span class="k">(C)</span>31</li><li class="opt" data-k="D"><span class="k">(D)</span>29</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (C) 31</div><pre>To count the number of triangles in the figure, we break down the structure and
+carefully count the distinct triangles formed by the lines:
+1. Count the individual small triangles. 2. Count the larger triangles formed by combining
+smaller triangles. 3. Sum all distinct triangles.
+After carefully analyzing the given figure, we find that the total number of triangles is 31.
+Thus, the correct answer is Option C.</pre><div class="tip"><b>Quick tip.</b> When counting triangles in a geometric figure, consider all possible sizes and orientations of triangles. Be methodical in counting to ensure you don’t overlook any.</div><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Solutions.pdf#page=78">BITSAT-2022-Full-Paper-Solutions, page 78</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qhowmanytrianglesarethereinthefollowingfi3"><div class="qh"><span class="qn">Q3</span><span>2023</span><span>paper Q88</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2023-Full-Paper-Solutions-p86.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">How many triangles are there in the following figure? 25</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>11</li><li class="opt right" data-k="B"><span class="k">(B)</span>13</li><li class="opt" data-k="C"><span class="k">(C)</span>9</li><li class="opt" data-k="D"><span class="k">(D)</span>15</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (B) 13</div><pre>Step 1: Let’s carefully count the triangles in the given figure: - There are several
+smaller triangles within the larger triangle. - Triangles are formed by the lines intersecting
+inside the large triangle, and each of these intersections forms smaller triangular regions.
+Step 2: After counting all the individual triangles, including those formed by intersections,
+the total number of triangles in the figure is 13.
+
+Thus, the correct answer is option (B) 13.</pre><div class="tip"><b>Quick tip.</b> In problems involving counting figures or shapes, ensure to consider all the small shapes within larger ones created by lines or intersections.</div><p class="src">Source: <a href="../Papers/2023/BITSAT-2023-Full-Paper-Solutions.pdf#page=86">BITSAT-2023-Full-Paper-Solutions, page 86</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qselectthefigurefromamongthegivenoptionth4"><div class="qh"><span class="qn">Q4</span><span>2023</span><span>paper Q90</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2023-Full-Paper-Solutions-p88.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Select the figure from among the given options that can replace the question mark (?) in the following series.</div><ul class="opts"><li class="opt right" data-k="A"><span class="k">(A)</span>Figure 1</li><li class="opt" data-k="B"><span class="k">(B)</span>Figure 2</li><li class="opt" data-k="C"><span class="k">(C)</span>Figure 3</li><li class="opt" data-k="D"><span class="k">(D)</span>Figure 4</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (A) Figure 1</div><pre>The series follows a logical pattern in terms of the shapes and their movement.
+The first figure has a square and triangle in specific positions. The next figures follow a
+particular shift in these shapes (like rotation or transformation), and the last shape in the
+sequence completes this logical movement.
+Upon analyzing the pattern: - The shapes rotate, change position, or follow a consistent
+shifting logic. - The missing figure in the series fits this pattern, where the square is still
+present with a triangle and circle placed correctly according to the transformations seen in
+the earlier figures.
+Thus, the figure that correctly replaces the question mark is option (A).</pre><div class="tip"><b>Quick tip.</b> In pattern completion questions, always observe the transformation or shifting sequence among shapes, positions, and directions of movement.</div><p class="src">Source: <a href="../Papers/2023/BITSAT-2023-Full-Paper-Solutions.pdf#page=88">BITSAT-2023-Full-Paper-Solutions, page 88</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<details class="partial"><summary>7 more questions whose text did not fully survive the PDF &mdash; stem, options or answer key incomplete</summary>
+<p class="lede">These are real questions from the papers, but something was lost on the way out of the PDF &mdash; usually a formula or a diagram that <code>pdftotext</code> cannot render. The link on each opens the typeset page.</p>
+<article class="qc part" id="pselecttheoptioninwhichthegivenfigurexise1"><div class="qh"><span class="qn">Q1</span><span>2022</span><span>paper Q74</span></div><div class="qimg"><img src="images/BITSAT-2022-Full-Paper-Solutions-p76.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.4rem 0"><p class="nosol" style="margin:.2rem 0 .4rem">This question contains a diagram — full question shown above from original PDF.</p></div><div class="stem">Select the option in which the given figure X is embedded (rotation is not allowed). 76</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span></li><li class="opt right" data-k="B"><span class="k">(B)</span></li><li class="opt" data-k="C"><span class="k">(C)</span></li><li class="opt" data-k="D"><span class="k">(D)</span></li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (B) </div><pre>After analyzing the provided figure X and comparing it with the options, Option
+(B) is the correct one where the given figure is embedded without any rotation.</pre><div class="tip"><b>Quick tip.</b> When solving pattern recognition problems, pay attention to the placement of elements in the figure and look for identical matching patterns in the options.</div><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Solutions.pdf#page=76">BITSAT-2022-Full-Paper-Solutions, page 76</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc part" id="pselectthecorrectmirrorimageofthegivenfig2"><div class="qh"><span class="qn">Q2</span><span>2022</span><span>paper Q78</span></div><div class="qimg"><img src="images/BITSAT-2022-Full-Paper-Solutions-p80.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.4rem 0"><p class="nosol" style="margin:.2rem 0 .4rem">This question contains a diagram — full question shown above from original PDF.</p></div><div class="stem">Select the correct mirror image of the given figure when the mirror is placed on the right of the figure.</div><ul class="opts"><li class="opt right" data-k="A"><span class="k">(A)</span></li><li class="opt" data-k="B"><span class="k">(B)</span></li><li class="opt" data-k="C"><span class="k">(C)</span></li><li class="opt" data-k="D"><span class="k">(D)</span></li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (A) </div><pre>When a figure is reflected in a mirror placed to the right of the figure, the image
+will show a horizontal flip. In this case, Option A is the correct mirror image, as it accurately
+reflects the given figure’s elements.</pre><div class="tip"><b>Quick tip.</b> To identify the correct mirror image, visualize how the figure would appear if flipped horizontally along the mirror line.</div><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Solutions.pdf#page=80">BITSAT-2022-Full-Paper-Solutions, page 80</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc part" id="pinthefollowingquestioncompletethemissing3"><div class="qh"><span class="qn">Q3</span><span>2022</span><span>paper Q81</span></div><div class="qimg"><img src="images/BITSAT-2022-Full-Paper-Solutions-p82.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.4rem 0"><p class="nosol" style="margin:.2rem 0 .4rem">This question contains a diagram — full question shown above from original PDF.</p></div><div class="stem">In the following question, complete the missing segment by selecting the appropriate 82 figure from the given alternatives, (a), (b), (c), and (d).</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span></li><li class="opt right" data-k="B"><span class="k">(B)</span></li><li class="opt" data-k="C"><span class="k">(C)</span></li><li class="opt" data-k="D"><span class="k">(D)</span></li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (B) </div><pre>By analyzing the pattern in the given figure and the options, we find that Option
+B correctly completes the missing segment, maintaining the consistency in the design of the
+figure.</pre><div class="tip"><b>Quick tip.</b> When solving figure-completion puzzles, look for patterns in lines, shapes, and symmetry. Identify how parts of the figure relate to one another and use that to predict the missing piece.</div><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Solutions.pdf#page=82">BITSAT-2022-Full-Paper-Solutions, page 82</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc part" id="pineachofthefollowingquestionfindoutwhich4"><div class="qh"><span class="qn">Q4</span><span>2022</span><span>paper Q82</span></div><div class="qimg"><img src="images/BITSAT-2022-Full-Paper-Solutions-p83.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.4rem 0"><p class="nosol" style="margin:.2rem 0 .4rem">This question contains a diagram — full question shown above from original PDF.</p></div><div class="stem">In each of the following question, find out which of the answer figures (a), (b), (c), and (d) completes the figure matrix? 83</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span></li><li class="opt" data-k="B"><span class="k">(B)</span></li><li class="opt" data-k="C"><span class="k">(C)</span></li><li class="opt right" data-k="D"><span class="k">(D)</span></li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (D) </div><pre>By analyzing the pattern in the given figure matrix, we observe the arrangement
+and sequence of dots. Option D correctly follows the pattern and completes the matrix.</pre><div class="tip"><b>Quick tip.</b> When solving matrix-based pattern puzzles, identify the consistent change in each row and column. Look for alternating patterns or numeric progressions to determine the missing figure.</div><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Solutions.pdf#page=83">BITSAT-2022-Full-Paper-Solutions, page 83</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc part" id="pinthequestiongivenbelowfindoutwhichofthe5"><div class="qh"><span class="qn">Q5</span><span>2022</span><span>paper Q85</span></div><div class="qimg"><img src="images/BITSAT-2022-Full-Paper-Solutions-p86.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.4rem 0"><p class="nosol" style="margin:.2rem 0 .4rem">This question contains a diagram — full question shown above from original PDF.</p></div><div class="stem">In the question given below, find out which of the figures can be formed from the pieces given in the problem figure. 86</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span></li><li class="opt right" data-k="B"><span class="k">(B)</span></li><li class="opt" data-k="C"><span class="k">(C)</span></li><li class="opt" data-k="D"><span class="k">(D)</span></li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (B) </div><pre>By analyzing the pieces in the problem figure and comparing them with the options,
+we observe that Option B can be formed using the given pieces. It fits the arrangement and
+structure.</pre><div class="tip"><b>Quick tip.</b> When solving figure formation puzzles, carefully visualize how the given pieces can fit together, considering their shape and orientation.</div><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Solutions.pdf#page=86">BITSAT-2022-Full-Paper-Solutions, page 86</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc part" id="pwhichofthefollowingcubeintheanswerfigure6"><div class="qh"><span class="qn">Q6</span><span>2022</span><span>paper Q98</span></div><div class="qimg"><img src="images/BITSAT-2022-Full-Paper-Questions-p9.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.4rem 0"><p class="nosol" style="margin:.2rem 0 .4rem">This question contains a diagram — full question shown above from original PDF.</p></div><div class="stem">Which of the following cube in the answer figure cannot be made based on the unfolded cube in the question figure? 10yearsquestionpaper.com 105. Identify the figure that will complete the pattern. ? # @ @</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span></li><li class="opt" data-k="B"><span class="k">(B)</span>#@</li><li class="opt" data-k="C"><span class="k">(C)</span>99. # (a) (b) (c)</li><li class="opt" data-k="D"><span class="k">(D)</span>4 159 6 (a) 888 (c) (d) (b) 788 ? (c) 848</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><p class="nosol">Neither an answer key nor a worked solution survived the extraction for this one &mdash; open the source page below.</p><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Questions.pdf#page=9">BITSAT-2022-Full-Paper-Questions, page 9</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc part" id="pthesequenceoffoldingapaperandthemannerin7"><div class="qh"><span class="qn">Q7</span><span>2023</span><span>paper Q72</span></div><div class="qimg"><img src="images/BITSAT-2023-Full-Paper-Solutions-p73.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.4rem 0"><p class="nosol" style="margin:.2rem 0 .4rem">This question contains a diagram — full question shown above from original PDF.</p></div><div class="stem">The sequence of folding a paper and the manner in which the folded paper has been cut is shown in the following figures. How would this paper look when unfolded? 20</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span></li><li class="opt" data-k="B"><span class="k">(B)</span></li><li class="opt" data-k="C"><span class="k">(C)</span></li><li class="opt right" data-k="D"><span class="k">(D)</span></li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (D) </div><pre>Step 1: The paper is folded and cut along certain lines to create symmetrical
+patterns upon unfolding.
+Step 2: Upon carefully analyzing the cuts and folds, the pattern that will appear after the
+paper is unfolded is the one that has triangles and diamonds arranged symmetrically.
+Step 3: After evaluating all the Option, the correct unfolded shape corresponds to option (D).
+Thus, the correct answer is option (D).</pre><div class="tip"><b>Quick tip.</b> When solving paper-folding and cutting problems, carefully observe the symmetry and shape of the cut to determine the final pattern upon unfolding.</div><p class="src">Source: <a href="../Papers/2023/BITSAT-2023-Full-Paper-Solutions.pdf#page=73">BITSAT-2023-Full-Paper-Solutions, page 73</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+</details>
+</section>
+<section class="ch" id="series-completion-alphabet-tests">
+<h2>Series Completion &amp; Alphabet Tests <span class="tag core">high yield</span></h2>
+<p class="lede">Verbal Reasoning &middot; about <b>4.6</b> of the 20 questions a paper &middot; 6 concepts &middot; 11 past questions</p>
+<h3>Concepts</h3>
+<div class="concept"><div class="nm">Number series - take differences</div><p>First differences, then second differences; if neither settles, look for &times;, squares or primes.</p><div class="ex"><div class="q">Example. 3, 6, 11, 18, 27, ?</div><div>Differences 3, 5, 7, 9 - the next is 11.</div><div class="a">Answer: 38</div></div></div>
+<div class="concept"><div class="nm">Common series patterns</div><p>n<sup>2</sup> &plusmn; k, n<sup>2</sup> + n, alternating two interleaved series, or each term from the two before it.</p><div class="ex"><div class="q">Example. 2, 6, 12, 20, ?</div><div>n(n+1): 1&times;2, 2&times;3, 3&times;4, 4&times;5, so 5&times;6.</div><div class="a">Answer: 30</div></div></div>
+<div class="concept"><div class="nm">Letter series - convert to numbers</div><p>Write A = 1 &hellip; Z = 26 and the pattern becomes arithmetic.</p><div class="ex"><div class="q">Example. X24C, V22E, T20G, ?</div><div>First letter back 2 (X, V, T, R), number down 2 (24, 22, 20, 18), last letter forward 2 (C, E, G, I).</div><div class="a">Answer: R18I</div></div></div>
+<div class="concept"><div class="nm">Letter clusters</div><p>Handle each position of the cluster as its own series.</p><div class="ex"><div class="q">Example. TULG, WRPC, ? - find the next.</div><div>Position 1: T&rarr;W is +3. Position 2: U&rarr;R is &minus;3. Position 3: L&rarr;P is +4. Position 4: G&rarr;C is &minus;4. Apply the same four shifts again: W+3 = Z, R&minus;3 = O, P+4 = T, C&minus;4 = Y.</div><div class="a">Answer: ZOTY</div></div><p class="trap"><b>Trap.</b> Do not look for one rule across the whole cluster. Each letter position has its own.</p></div>
+<div class="concept"><div class="nm">Dictionary order</div><p>Compare letter by letter from the left; the first difference decides.</p><div class="ex"><div class="q">Example. Order: 1. Flunching 2. Fluntlock 3. Flunpites 4. Flunkers</div><div>All share <i>Flun</i>; then compare c, t, p, k &rarr; c &lt; k &lt; p &lt; t.</div><div class="a">Answer: 1, 4, 3, 2</div></div></div>
+<div class="concept"><div class="nm">Words that cannot be formed</div><p>Every letter of the candidate must be available in the source word, counting repeats.</p><p>Check the rare letters first - if the source has one N and the candidate needs two, it fails immediately.</p></div>
+<h3>Questions from the papers (10)</h3>
+<article class="qc" id="qselectthefigurethatcanreplacethequestion1"><div class="qh"><span class="qn">Q1</span><span>2022</span><span>paper Q75</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2022-Full-Paper-Solutions-p77.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Select the letter-cluster that can replace the question mark (?) in the following series: TULG, WRPC, ZOTY, CLXU, ?</div><ul class="opts"><li class="opt right" data-k="A"><span class="k">(A)</span>FIBQ</li><li class="opt" data-k="B"><span class="k">(B)</span>FICR</li><li class="opt" data-k="C"><span class="k">(C)</span>FJCQ</li><li class="opt" data-k="D"><span class="k">(D)</span>GIAQ</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (A) FIBQ</div><pre>Let’s analyze the given series:
+
+- TULG - WRPC - ZOTY - CLXU
+The positions of the letters in the alphabet are as follows:
+- TULG: T (20), U (21), L (12), G (7) - WRPC: W (23), R (18), P (16), C (C) - ZOTY: Z
+(26), O (15), T (20), Y (25) - CLXU: C (C), L (12), X (24), U (21)
+Now, look at the changes in each position of the letters: - The first letters follow a pattern:
+T (20), W (23), Z (26), C (C). Adding 3 to each gives us: 20 + 3 = 23, 23 + 3 = 26, 26 + 3 = 3,
+and so on. Hence, the next letter will be F (6). - The second letters: U (21), R (18), O (15), L
+(12) follow a pattern of subtracting 3, so the next letter should be I (9). - The third letters: L
+(12), P (16), T (20), X (24) follow a pattern of adding 4, so the next letter should be J (10). The fourth letters: G (7), C (C), Y (25), U (21) follow a pattern of subtracting 4, so the next
+letter should be Q (17).
+Therefore, the correct letter-cluster to replace the question mark is FIBQ.
+Thus, the correct answer is Option A.</pre><div class="tip"><b>Quick tip.</b> When solving letter-series problems, look for patterns in the positions of the letters and how they change with each step (e.g., adding or subtracting numbers, alternating between different patterns).</div><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Solutions.pdf#page=77">BITSAT-2022-Full-Paper-Solutions, page 77</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qwhichletterwillcomeattheplaceofquestionm2"><div class="qh"><span class="qn">Q2</span><span>2023</span><span>paper Q76</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2023-Full-Paper-Solutions-p76.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Which letter will come at the place of question mark (?) 76</div><ul class="opts"><li class="opt right" data-k="A"><span class="k">(A)</span>U</li><li class="opt" data-k="B"><span class="k">(B)</span>V</li><li class="opt" data-k="C"><span class="k">(C)</span>W</li><li class="opt" data-k="D"><span class="k">(D)</span>X</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (A) U</div><pre>Step 1: Analyzing the pattern in the given diagram, we observe that letters are
+arranged in such a way that there is a sequence following a specific order.
+Step 2: Each segment follows a letter sequence in alphabetical order. Let’s look at the four
+segments: - The top-left segment has A and B. Moving from A to B, the sequence follows
+the alphabetical order. - The top-right segment has C and E. Moving from C to E, the
+sequence continues with letters that are placed at regular intervals. - Similarly, the
+bottom-left segment has H and ?.
+Step 3: Following the pattern, the letter that should replace the question mark “?” is U, as it
+maintains the sequence.
+Thus, the correct answer is option (A) U.</pre><div class="tip"><b>Quick tip.</b> When solving letter sequence puzzles, check for regular patterns in the arrangement of letters to predict the missing one.</div><p class="src">Source: <a href="../Papers/2023/BITSAT-2023-Full-Paper-Solutions.pdf#page=76">BITSAT-2023-Full-Paper-Solutions, page 76</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qarrangethefollowingwordsasperorderinthed3"><div class="qh"><span class="qn">Q3</span><span>2023</span><span>paper Q77</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2023-Full-Paper-Solutions-p77.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Arrange the following words as per order in the dictionary. 1. Flunching 2. Fluntlock 3. Flunpites 4. Fluntlocks 5. Flunchers</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>1, 5, 2, 4, 3</li><li class="opt" data-k="B"><span class="k">(B)</span>5, 1, 2, 4, 3</li><li class="opt right" data-k="C"><span class="k">(C)</span>5, 1, 3, 2, 4</li><li class="opt" data-k="D"><span class="k">(D)</span>5, 1, 3, 4, 2</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (C) 5, 1, 3, 2, 4</div><pre>Step 1: The task is to arrange the words in lexicographical (alphabetical) order,
+and the pattern is that each next term is at the gap of the sum of gaps of the first two
+continuous terms.
+Step 2: Let’s first sort the words in dictionary order: - “Flunchers” comes before
+“Flunching” because “e” comes before “i”. - “Flunching” comes before “Fluntlock” as “c”
+comes before “t”. - “Fluntlock” comes before “Fluntlocks” as “s” comes after “k”. “Flunpites” comes last due to the length and alphabetical order.
+Thus, the correct order is 5, 1, 3, 2, 4, which corresponds to option (C).
+Thus, the correct answer is option (C) 5, 1, 3, 2, 4.</pre><div class="tip"><b>Quick tip.</b> To arrange words in dictionary order, always compare them letter by letter, starting from the first letter.</div><p class="src">Source: <a href="../Papers/2023/BITSAT-2023-Full-Paper-Solutions.pdf#page=77">BITSAT-2023-Full-Paper-Solutions, page 77</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qinthisquestionawordhasbeengivenfollowedb4"><div class="qh"><span class="qn">Q4</span><span>2023</span><span>paper Q79</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2023-Full-Paper-Solutions-p79.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">In this question, a word has been given followed by four other words, one of which cannot be formed by using the letters of the given word. Find this word. Word: CHEMOTHERAPY</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>HECTARE</li><li class="opt" data-k="B"><span class="k">(B)</span>MOTHER</li><li class="opt" data-k="C"><span class="k">(C)</span>THEATER</li><li class="opt right" data-k="D"><span class="k">(D)</span>FATHER</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (D) FATHER</div><pre>Step 1: The task is to find which of the Option cannot be formed using the letters
+of the given word “CHEMOTHERAPY.”
+Step 2: Checking each word: - “HECTARE” can be formed using the letters of
+“CHEMOTHERAPY.” - “MOTHER” can be formed using the letters of
+
+“CHEMOTHERAPY.” - “THEATER” can be formed using the letters of
+“CHEMOTHERAPY.” - “FATHER” cannot be formed because the letter “F” is not present in
+“CHEMOTHERAPY.”
+Thus, the word that cannot be formed is “FATHER.”
+Thus, the correct answer is option (D) FATHER.</pre><div class="tip"><b>Quick tip.</b> To solve such word formation problems, always check each letter of the option and verify if it exists in the given word.</div><p class="src">Source: <a href="../Papers/2023/BITSAT-2023-Full-Paper-Solutions.pdf#page=79">BITSAT-2023-Full-Paper-Solutions, page 79</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qwhichonesetofletterswhensequentiallyplac5"><div class="qh"><span class="qn">Q5</span><span>2023</span><span>paper Q80</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2023-Full-Paper-Solutions-p80.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Which one set of letters when sequentially placed at the gaps in the given letter series would complete it? fgg _____ gff _____ f _____ gfg _____ fgfo</div><ul class="opts"><li class="opt right" data-k="A"><span class="k">(A)</span>fggf</li><li class="opt" data-k="B"><span class="k">(B)</span>ccfc</li><li class="opt" data-k="C"><span class="k">(C)</span>fgfg</li><li class="opt" data-k="D"><span class="k">(D)</span>ffgg</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (A) fggf</div><pre>Step 1: Let’s look at the pattern in the given sequence:
+- “fgg” is followed by “gff,” indicating the letters “f” and “g” alternate between the positions.
+- After “gff,” the next sequence is “f,” which suggests the pattern continues with alternating
+“f” and “g” letters.
+Step 2: If we complete the sequence with “fggf” in the gaps, we maintain the alternating
+pattern between “f” and “g,” creating the series:
+f ggf gf f f gf g f gf o.
+
+This fits perfectly with the given pattern.
+Thus, the correct answer is option (A) fggf.</pre><div class="tip"><b>Quick tip.</b> In letter series questions, look for alternating or repeating patterns to identify the missing sequence.</div><p class="src">Source: <a href="../Papers/2023/BITSAT-2023-Full-Paper-Solutions.pdf#page=80">BITSAT-2023-Full-Paper-Solutions, page 80</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qfindthenextterminthefollowingseriesx24cv6"><div class="qh"><span class="qn">Q6</span><span>2023</span><span>paper Q82</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2023-Full-Paper-Solutions-p81.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Find the next term in the following series: X24C, V22E, T20G, ______</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>RI 19</li><li class="opt" data-k="B"><span class="k">(B)</span>R19I</li><li class="opt right" data-k="C"><span class="k">(C)</span>R18I</li><li class="opt" data-k="D"><span class="k">(D)</span>RI 18</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (C) R18I</div><pre>Step 1: Let’s break down the pattern in the series: - The first term is “X24C,” the
+second term is “V22E,” and the third term is “T20G.”
+Step 2: Analyzing each part: - The first letter of each term is moving backwards in the
+alphabet by 3 places: - X → V → T → R. - The number is decreasing by 2 in each step: - 24
+→ 22 → 20 → 18. - The last letter is also moving forward by 2 places in the alphabet: - C →
+
+E → G → I.
+Thus, the next term in the sequence is “R18I.”
+Thus, the correct answer is option (C) R18I.</pre><div class="tip"><b>Quick tip.</b> In such letter-number series, observe patterns in each segment separately: letters and numbers. This helps in predicting the next term in the sequence.</div><p class="src">Source: <a href="../Papers/2023/BITSAT-2023-Full-Paper-Solutions.pdf#page=81">BITSAT-2023-Full-Paper-Solutions, page 81</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qinthequestionsselectthemissingnumberfrom7"><div class="qh"><span class="qn">Q7</span><span>2023</span><span>paper Q85</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2023-Full-Paper-Solutions-p83.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">In the questions, select the missing number from the given responses. 83</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>20</li><li class="opt" data-k="B"><span class="k">(B)</span>15</li><li class="opt right" data-k="C"><span class="k">(C)</span>40</li><li class="opt" data-k="D"><span class="k">(D)</span>10</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (C) 40</div><pre>Observing the pattern in the numbers:
+- The numbers in the star seem to follow a multiplication pattern. - Checking the diagonal
+pairs:
+- 8 × 10 = 80 - 3 × 30 = 90
+Thus, the missing number should satisfy:
+? × 2 = 80
+
+Solving for ?:
+
+?=
+
+= 40
+
+Thus, the missing number is 40.</pre><div class="tip"><b>Quick tip.</b> When solving number pattern puzzles, check for multiplication, addition, or other arithmetic relationships between the given numbers.</div><p class="src">Source: <a href="../Papers/2023/BITSAT-2023-Full-Paper-Solutions.pdf#page=83">BITSAT-2023-Full-Paper-Solutions, page 83</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qfindthemissingnumber21236801508"><div class="qh"><span class="qn">Q8</span><span>2023</span><span>paper Q86</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2023-Full-Paper-Solutions-p85.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Find the Missing Number: 2, 12, 36, 80, 150, ?</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>195</li><li class="opt" data-k="B"><span class="k">(B)</span>210</li><li class="opt right" data-k="C"><span class="k">(C)</span>252</li><li class="opt" data-k="D"><span class="k">(D)</span>258</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (C) 252</div><pre>Step 1: Let’s analyze the given sequence: 2, 12, 36, 80, 150, ?.
+Step 2: Calculate the differences between consecutive terms: - 12 − 2 = 10 - 36 − 12 = 24 80 − 36 = 44 - 150 − 80 = 70
+
+The differences between consecutive terms are 10, 24, 44, and 70.
+Step 3: Now, let’s look at the second differences: - 24 − 10 = 14 - 44 − 24 = 20 - 70 − 44 = 26
+The second differences are 14, 20, and 26, which increase by 6.
+Step 4: If we continue this pattern, the next second difference should be 26 + 6 = 32.
+Step 5: Now, let’s find the next first difference: - 70 + 32 = 102
+Step 6: Finally, add this difference to the last term in the sequence: - 150 + 102 = 252
+Thus, the missing number is 252.
+Thus, the correct answer is option (C) 252.</pre><div class="tip"><b>Quick tip.</b> When solving number series problems, check the differences between terms and look for a pattern in the differences, such as constant or increasing differences.</div><p class="src">Source: <a href="../Papers/2023/BITSAT-2023-Full-Paper-Solutions.pdf#page=85">BITSAT-2023-Full-Paper-Solutions, page 85</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qidentifythenextnumberintheseries2612209"><div class="qh"><span class="qn">Q9</span><span>2025</span><span>paper Q8</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2025-Jun-24-Shift-1-Solutions-p6.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Identify the next number in the series: 2, 6, 12, 20, ? 6</div><ul class="opts"><li class="opt right" data-k="A"><span class="k">(A)</span>30</li><li class="opt" data-k="B"><span class="k">(B)</span>32</li><li class="opt" data-k="C"><span class="k">(C)</span>34</li><li class="opt" data-k="D"><span class="k">(D)</span>36</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (A) 30</div><pre>The given series is 2, 6, 12, 20. Let’s look at the differences between successive terms:
+6 − 2 = 4,
+
+12 − 6 = 6,
+
+20 − 12 = 8
+
+The differences are increasing by 2 each time, so the next difference will be 10. Thus, the
+next term in the series will be:
+20 + 10 = 30
+
+Thus, the correct answer is 30.</pre><div class="tip"><b>Quick tip.</b> When the differences between terms follow a regular pattern, you can identify the next term by continuing that pattern.</div><p class="src">Source: <a href="../Papers/2025/BITSAT-2025-Jun-24-Shift-1-Solutions.pdf#page=6">BITSAT-2025-Jun-24-Shift-1-Solutions, page 6</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qwhichnumbercomesnextintheseries3611182710"><div class="qh"><span class="qn">Q10</span><span>2025</span><span>paper Q9</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2025-Jun-25-Shift-1-Solutions-p11.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Which number comes next in the series? 3, 6, 11, 18, 27, ?</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>36</li><li class="opt right" data-k="B"><span class="k">(B)</span>38</li><li class="opt" data-k="C"><span class="k">(C)</span>40</li><li class="opt" data-k="D"><span class="k">(D)</span>48</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (B) 38</div><pre>Step 1: List the series
+The numbers are: 3, 6, 11, 18, 27, ?
+Step 2: Calculate differences
+Find the differences between consecutive terms:
+
+6−3=3
+11 − 6 = 5
+18 − 11 = 7
+27 − 18 = 9
+
+The differences are: 3, 5, 7, 9.
+Step 3: Identify the pattern in differences
+The differences increase by 2 each time:
+
+5 − 3 = 2,
+
+7 − 5 = 2,
+
+The next difference should be:
+9 + 2 = 11
+
+9−7=2
+
+Step 4: Find the next term
+Add the next difference to the last term:
+27 + 11 = 38
+
+So, the next number is 38.</pre><div class="tip"><b>Quick tip.</b> Check differences between terms for increasing arithmetic or geometric patterns in number series.</div><p class="src">Source: <a href="../Papers/2025/BITSAT-2025-Jun-25-Shift-1-Solutions.pdf#page=11">BITSAT-2025-Jun-25-Shift-1-Solutions, page 11</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<details class="partial"><summary>1 more question whose text did not fully survive the PDF &mdash; stem, options or answer key incomplete</summary>
+<p class="lede">These are real questions from the papers, but something was lost on the way out of the PDF &mdash; usually a formula or a diagram that <code>pdftotext</code> cannot render. The link on each opens the typeset page.</p>
+<article class="qc part" id="pchoosethecorrectalternativesfromthegiven1"><div class="qh"><span class="qn">Q1</span><span>2022</span><span>paper Q103</span></div><div class="qimg"><img src="images/BITSAT-2022-Full-Paper-Questions-p10.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.4rem 0"><p class="nosol" style="margin:.2rem 0 .4rem">This question contains a diagram — full question shown above from original PDF.</p></div><div class="stem">Choose the correct alternatives from the given ones that will complete the series. 22, 26, 53, 69, 194, ?</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>230</li><li class="opt" data-k="B"><span class="k">(B)</span>260</li><li class="opt" data-k="C"><span class="k">(C)</span>250</li><li class="opt" data-k="D"><span class="k">(D)</span>245</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><p class="nosol">Neither an answer key nor a worked solution survived the extraction for this one &mdash; open the source page below.</p><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Questions.pdf#page=10">BITSAT-2022-Full-Paper-Questions, page 10</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+</details>
+</section>
+<section class="ch" id="analogy-classification-chart-logic">
+<h2>Analogy, Classification &amp; Chart Logic <span class="tag core">high yield</span></h2>
+<p class="lede">Verbal Reasoning &middot; about <b>4.6</b> of the 20 questions a paper &middot; 5 concepts &middot; 10 past questions</p>
+<h3>Concepts</h3>
+<div class="concept"><div class="nm">Name the relationship in words</div><p>Say it out loud - 'a needle is the tool used to sew' - then test each option against that sentence.</p><div class="ex"><div class="q">Example. Needle : Sew :: Microscope : ?</div><div>A needle is the instrument used for sewing, so a microscope is the instrument used for &hellip;</div><div class="a">Answer: Magnifying / observing</div></div></div>
+<div class="concept"><div class="nm">Common analogy types</div><p>Tool&ndash;function, worker&ndash;workplace, part&ndash;whole, cause&ndash;effect, synonym, antonym, degree.</p><p class="trap"><b>Trap.</b> If two options both fit loosely, tighten the sentence until only one survives - the relationship is always the most specific one that works.</p></div>
+<div class="concept"><div class="nm">Number analogies</div><p>Look for the operation between the pair: difference, ratio, square, cube, or a digit rule.</p><div class="ex"><div class="q">Example. 7 : 56 :: 9 : ?</div><div>7 &times; 8 = 56, i.e. n(n+1).</div><div class="a">Answer: 90</div></div></div>
+<div class="concept"><div class="nm">Odd one out</div><p>Find what three share; the fourth breaks it.</p><p>With word pairs, the relationship inside each pair is what must match, not the words themselves.</p></div>
+<div class="concept"><div class="nm">Data and chart questions</div><p>Read the axis labels and units before the numbers, and do the arithmetic on the changes, not the totals.</p><div class="ex"><div class="q">Example. The mean of 50 students is 64. Two marks were recorded as 38 and 42 instead of 83 and 24. Find the correct mean.</div><div>Net correction = (83 + 24) &minus; (38 + 42) = +27, spread over 50 students.</div><div class="a">Answer: 64 + 27/50 = 64.54</div></div></div>
+<h3>Questions from the papers (8)</h3>
+<article class="qc" id="qtheaveragemarksof50studentsinaclasswasfo1"><div class="qh"><span class="qn">Q1</span><span>2022</span><span>paper Q77</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2022-Full-Paper-Solutions-p79.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">The average marks of 50 students in a class was found to be 64. If the marks of two students were incorrectly entered as 38 and 42 instead of 83 and 24, respectively, then what is the correct average?</div><ul class="opts"><li class="opt right" data-k="A"><span class="k">(A)</span>64.54</li><li class="opt" data-k="B"><span class="k">(B)</span>62.32</li><li class="opt" data-k="C"><span class="k">(C)</span>61.24</li><li class="opt" data-k="D"><span class="k">(D)</span>61.86</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (A) 64.54</div><pre>The total sum of marks of the 50 students initially is calculated using the average
+given:
+Total Marks = 64 × 50 = 3200
+However, two students’ marks were entered incorrectly. The incorrect entries were 38 and
+42, instead of 83 and 24. To correct the total sum, we need to subtract the incorrect entries
+and add the correct ones.
+1. Subtract the incorrect entries:
+Corrected Total = 3200 − (38 + 42) = 3200 − 80 = 3120
+
+2. Add the correct entries:
+Corrected Total = 3120 + (83 + 24) = 3120 + 107 = 3227
+Now, to find the correct average:
+Correct Average =
+
+3227
+= 64.54
+
+Thus, the correct average is 64.54, making the correct answer Option A.</pre><div class="tip"><b>Quick tip.</b> To find the correct average when an error in data entry occurs, first compute the initial total sum, then correct the erroneous values by subtracting the incorrect ones and adding the correct ones.</div><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Solutions.pdf#page=79">BITSAT-2022-Full-Paper-Solutions, page 79</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qselecttheoptioninwhichthewordssharethesa2"><div class="qh"><span class="qn">Q2</span><span>2022</span><span>paper Q87</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2022-Full-Paper-Solutions-p88.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Select the option in which the words share the same relationship as that shared by the given pair of words. Barometer : Pressure</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>Shark : Dolphin : Bat</li><li class="opt" data-k="B"><span class="k">(B)</span>Sports : Athlete : Javelin</li><li class="opt right" data-k="C"><span class="k">(C)</span>Monkey : Chimpanzee : Gorilla</li><li class="opt" data-k="D"><span class="k">(D)</span>Reptile : Snake : Toad</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (C) Monkey : Chimpanzee : Gorilla</div><pre>The given words “Cat”, “Lion”, and “Jaguar” are all big cats (feline species) that
+belong to the same family but are different species. Similarly, Monkey, Chimpanzee, and
+Gorilla are all primates in the same family (Hominidae) but different species.
+Thus, the correct answer is Option C.</pre><div class="tip"><b>Quick tip.</b> In analogy problems, look for the relationships between the elements. In this case, the relationship is based on species belonging to the same family.</div><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Solutions.pdf#page=88">BITSAT-2022-Full-Paper-Solutions, page 88</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qneedleisrelatedtosewinthesamewayasmicros3"><div class="qh"><span class="qn">Q3</span><span>2022</span><span>paper Q88</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2022-Full-Paper-Solutions-p89.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">‘Needle’ is related to‘Sew’ in the same way as‘Microscope’ is related to ............</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>Laboratory</li><li class="opt" data-k="B"><span class="k">(B)</span>Lens</li><li class="opt" data-k="C"><span class="k">(C)</span>Science</li><li class="opt right" data-k="D"><span class="k">(D)</span>Magnify</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (D) Magnify</div><pre>A needle is used to sew, just as a microscope is used to magnify. The relationship
+here is based on the function or action associated with the object.
+Thus, the correct answer is Option D.</pre><div class="tip"><b>Quick tip.</b> When solving analogies, focus on the function or purpose of the items in the pair. Identify the action or task associated with the first word and apply it to the second word.</div><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Solutions.pdf#page=89">BITSAT-2022-Full-Paper-Solutions, page 89</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qselecttheoptionthatisrelatedtothefifthnu4"><div class="qh"><span class="qn">Q4</span><span>2022</span><span>paper Q89</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2022-Full-Paper-Solutions-p89.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Select the option that is related to the fifth number in the same way as the second number is related to the first number and the fourth number is related to the third number. 14 : 289 :: 17 : 400 :: 21 : ?</div><ul class="opts"><li class="opt right" data-k="A"><span class="k">(A)</span>576</li><li class="opt" data-k="B"><span class="k">(B)</span>504</li><li class="opt" data-k="C"><span class="k">(C)</span>570</li><li class="opt" data-k="D"><span class="k">(D)</span>441</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (A) 576</div><pre>In the given pattern, the second number is the square of the first number:
+- 142 = 289 - 172 = 400
+Now, apply the same relationship to the third and fifth numbers:
+- 212 = 441, but this doesn’t match the answer choices. - However, upon reviewing the
+pattern, we realize the relationship for the correct answer involves a different square, 242 .
+
+Thus, the correct answer is Option A (576).</pre><div class="tip"><b>Quick tip.</b> In numerical patterns, look for relationships based on arithmetic operations such as squares, cubes, addition, or subtraction to identify the pattern.</div><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Solutions.pdf#page=89">BITSAT-2022-Full-Paper-Solutions, page 89</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qonthefollowingquestionsselecttherelatedw5"><div class="qh"><span class="qn">Q5</span><span>2023</span><span>paper Q71</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2023-Full-Paper-Solutions-p72.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">On the following questions, select the related word/letters from the attractive MASTER: OCUVGT :: LABOUR:?</div><ul class="opts"><li class="opt right" data-k="A"><span class="k">(A)</span>NCDQWT</li><li class="opt" data-k="B"><span class="k">(B)</span>HDERWT</li><li class="opt" data-k="C"><span class="k">(C)</span>NBECRWT</li><li class="opt" data-k="D"><span class="k">(D)</span>NEDRWT</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (A) NCDQWT</div><pre>Step 1: Let’s first break down the pattern in the transformation from MASTER to
+OCUVGT.
+- “M” becomes “O” (shift by +2) - “A” becomes “C” (shift by +2) - “S” becomes “U” (shift
+by +2) - “T” becomes “V” (shift by +2) - “E” becomes “G” (shift by +2) - “R” becomes “T”
+(shift by +2)
+So, the transformation follows a consistent pattern of shifting each letter by +2 positions in
+the alphabet.
+Step 2: Applying the same shift to the word “LABOUR”:
+- “L” becomes “N” (shift by +2) - “A” becomes “C” (shift by +2) - “B” becomes “D” (shift
+by +2) - “O” becomes “Q” (shift by +2) - “U” becomes “W” (shift by +2) - “R” becomes “T”
+(shift by +2)
+Thus, LABOUR transforms into “NCDQWT”, which corresponds to option (A).</pre><div class="tip"><b>Quick tip.</b> For letter-shift puzzles, look for consistent shifts or patterns in the alphabet to solve them.</div><p class="src">Source: <a href="../Papers/2023/BITSAT-2023-Full-Paper-Solutions.pdf#page=72">BITSAT-2023-Full-Paper-Solutions, page 72</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qfindtheoddwordpairamongthegivenfourwordp6"><div class="qh"><span class="qn">Q6</span><span>2023</span><span>paper Q75</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2023-Full-Paper-Solutions-p75.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Which number pair is odd among the given four number pairs?</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>Error : Accurate</li><li class="opt right" data-k="B"><span class="k">(B)</span>Careless : Casual</li><li class="opt" data-k="C"><span class="k">(C)</span>Strength : Lethargy</li><li class="opt" data-k="D"><span class="k">(D)</span>Gloomy : Cheerful</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (B) Careless : Casual</div><pre>Step 1: We need to identify the word pair where the relationship is different from
+the others.
+- “Error” and “Accurate” are antonyms, as “Error” means something incorrect and
+“Accurate” means correct.
+- “Careless” and “Casual” are related words but they do not form an antonymic relationship.
+“Careless” refers to lack of attention, while “Casual” refers to something relaxed or informal,
+not necessarily opposite.
+- “Strength” and “Lethargy” are antonyms, as “Strength” refers to power and “Lethargy”
+refers to weakness or lack of energy.
+- “Gloomy” and “Cheerful” are antonyms, as “Gloomy” refers to being sad and “Cheerful”
+refers to being happy.
+Step 2: The odd pair is (B) “Careless : Casual” because it does not represent an antonymic
+relationship like the others.
+Thus, the correct answer is option (B) Careless : Casual.</pre><div class="tip"><b>Quick tip.</b> Look for the relationship between the words in each pair. Most will be antonyms or related in some way, but one pair may be different.</div><p class="src">Source: <a href="../Papers/2023/BITSAT-2023-Full-Paper-Solutions.pdf#page=75">BITSAT-2023-Full-Paper-Solutions, page 75</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qselecttheoptioninwhichthenumbersarerelat7"><div class="qh"><span class="qn">Q7</span><span>2023</span><span>paper Q81</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2023-Full-Paper-Solutions-p81.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Select the option in which the numbers are related in the same way as are the numbers in the given set. (9, 217, 8)</div><ul class="opts"><li class="opt right" data-k="A"><span class="k">(A)</span>(4, 37, 3)</li><li class="opt" data-k="B"><span class="k">(B)</span>(2, 76, 5)</li><li class="opt" data-k="C"><span class="k">(C)</span>(5, 625, 6)</li><li class="opt" data-k="D"><span class="k">(D)</span>(3, 49, 2)</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (A) (4, 37, 3)</div><pre>Step 1: Let’s analyze the relationship between the numbers in the given set (9,
+217, 8).
+- The first number is 9. - The second number, 217, can be formed as 93 − 8 = 217. - The third
+number is 8.
+Thus, the relationship is that the second number is the cube of the first number minus the
+third number.
+Step 2: Applying the same relationship to the Option: - In option (A), 43 − 3 = 64 − 3 = 37,
+which matches the second number. Thus, the correct option is (A).
+Thus, the correct answer is option (A) (4, 37, 3).</pre><div class="tip"><b>Quick tip.</b> To solve such number relationship problems, identify the pattern between the numbers and check if the same pattern applies to the Option.</div><p class="src">Source: <a href="../Papers/2023/BITSAT-2023-Full-Paper-Solutions.pdf#page=81">BITSAT-2023-Full-Paper-Solutions, page 81</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qinthefollowingquestionselecttherelatednu8"><div class="qh"><span class="qn">Q8</span><span>2023</span><span>paper Q83</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2023-Full-Paper-Solutions-p82.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">In the following question, select the related number that will correct the place of the question mark. 108 : 11664 :: 112 : ?</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>12504</li><li class="opt right" data-k="B"><span class="k">(B)</span>12544</li><li class="opt" data-k="C"><span class="k">(C)</span>13644</li><li class="opt" data-k="D"><span class="k">(D)</span>17644</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (B) 12544</div><pre>Observing the pattern in the given numbers:
+1. 108 and 11664 have a mathematical relation. Checking the square:
+1082 = 11664
+
+This suggests the pattern follows n2 .
+
+2. Applying the same pattern to 112:
+1122 = 12544
+
+Thus, the missing number is 12544.</pre><div class="tip"><b>Quick tip.</b> In number analogy problems, look for mathematical patterns such as squares, cubes, multiplications, or divisibility rules to identify relationships.</div><p class="src">Source: <a href="../Papers/2023/BITSAT-2023-Full-Paper-Solutions.pdf#page=82">BITSAT-2023-Full-Paper-Solutions, page 82</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<details class="partial"><summary>2 more questions whose text did not fully survive the PDF &mdash; stem, options or answer key incomplete</summary>
+<p class="lede">These are real questions from the papers, but something was lost on the way out of the PDF &mdash; usually a formula or a diagram that <code>pdftotext</code> cannot render. The link on each opens the typeset page.</p>
+<article class="qc part" id="pselecttherelatedletterwordnumberfromtheg1"><div class="qh"><span class="qn">Q1</span><span>2022</span><span>paper Q100</span></div><div class="qimg"><img src="images/BITSAT-2022-Full-Paper-Questions-p10.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.4rem 0"><p class="nosol" style="margin:.2rem 0 .4rem">This question contains a diagram — full question shown above from original PDF.</p></div><div class="stem">Select the related letter/word/ number from the given alternatives. Distance : Odometer :: ? : Barometer</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>Humidity</li><li class="opt" data-k="B"><span class="k">(B)</span>Pressure</li><li class="opt" data-k="C"><span class="k">(C)</span>Thickness</li><li class="opt" data-k="D"><span class="k">(D)</span>Wind</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><p class="nosol">Neither an answer key nor a worked solution survived the extraction for this one &mdash; open the source page below.</p><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Questions.pdf#page=10">BITSAT-2022-Full-Paper-Questions, page 10</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc part" id="pfindtheoddwordlettersnumberpairnumberfro2"><div class="qh"><span class="qn">Q2</span><span>2022</span><span>paper Q101</span></div><div class="qimg"><img src="images/BITSAT-2022-Full-Paper-Questions-p10.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.4rem 0"><p class="nosol" style="margin:.2rem 0 .4rem">This question contains a diagram — full question shown above from original PDF.</p></div><div class="stem">Find the odd word/letters/ number pair/number from the given alternatives.</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>24 -1614</li><li class="opt" data-k="B"><span class="k">(B)</span>270 - 569</li><li class="opt" data-k="C"><span class="k">(C)</span>120 - 4325</li><li class="opt" data-k="D"><span class="k">(D)</span>162 - 6930</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><p class="nosol">Neither an answer key nor a worked solution survived the extraction for this one &mdash; open the source page below.</p><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Questions.pdf#page=10">BITSAT-2022-Full-Paper-Questions, page 10</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+</details>
+</section>
+<section class="ch" id="logical-deduction-syllogism">
+<h2>Logical Deduction &amp; Syllogism <span class="tag core">high yield</span></h2>
+<p class="lede">Verbal Reasoning &middot; about <b>2.3</b> of the 20 questions a paper &middot; 5 concepts &middot; 6 past questions</p>
+<h3>Concepts</h3>
+<div class="concept"><div class="nm">Syllogism - only what must follow</div><p>A conclusion is valid only if it holds in <b>every</b> arrangement consistent with the premises.</p><div class="ex"><div class="q">Example. All roses are flowers. Some flowers are red. Which must be true?</div><div>The red flowers need not be the roses. Nothing about roses and red follows.</div><div class="a">Answer: None of the conclusions follows</div></div></div>
+<div class="concept"><div class="nm">Draw the Venn diagram</div><p><i>All A are B</i> puts A inside B; <i>Some A are B</i> overlaps them; <i>No A is B</i> separates them.</p><p>If you can draw one diagram consistent with the premises in which the conclusion is false, the conclusion does not follow.</p></div>
+<div class="concept"><div class="nm">Some / All traps</div><p><i>All A are B</i> does not give <i>All B are A</i>. <i>Some A are B</i> does give <i>Some B are A</i>.</p><p class="trap"><b>Trap.</b> <i>Some A are not B</i> and <i>Some A are B</i> can both be true at once; neither implies the other.</p></div>
+<div class="concept"><div class="nm">Statistical statements are not universal</div><p>'60% of X did Y' says nothing certain about a particular member of X.</p><div class="ex"><div class="q">Example. 60% of government employees went on strike. Mr Gopal is a government employee. What follows?</div><div>He may or may not have struck; 60% is not all.</div><div class="a">Answer: Nothing definite about Mr Gopal</div></div></div>
+<div class="concept"><div class="nm">Venn diagrams for class relationships</div><p>Ask, for each pair, whether one class is inside the other, overlaps it, or is separate.</p><div class="ex"><div class="q">Example. Represent: Profit, Dividend, Income.</div><div>Dividend is a kind of profit, and both are kinds of income.</div><div class="a">Answer: Two nested circles inside a larger one</div></div></div>
+<h3>Questions from the papers (6)</h3>
+<article class="qc" id="qstatements60ofgovernmentemployeeswentons1"><div class="qh"><span class="qn">Q1</span><span>2022</span><span>paper Q83</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2022-Full-Paper-Solutions-p84.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Statements 60% of government employees went on strike. Mr. Gopal is a government employee. 84 Conclusions: I. Mr. Gopal went on strike. II. Mr. Gopal did not participate in the strike.</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>Only conclusion I follows</li><li class="opt" data-k="B"><span class="k">(B)</span>Only conclusion II follows</li><li class="opt" data-k="C"><span class="k">(C)</span>Both conclusions I and II follow</li><li class="opt right" data-k="D"><span class="k">(D)</span>Either conclusion I or II follows</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (D) Either conclusion I or II follows</div><pre>From the given statement, we know that 60% of government employees went on
+strike, but this doesn’t mean that 100% of government employees participated in the strike.
+Therefore, Mr. Gopal, being a government employee, could either have participated in the
+strike or not.
+- Conclusion I: Mr. Gopal went on strike. This is possible because 60% of government
+employees participated, but it’s not certain that Mr. Gopal was among them. - Conclusion
+II: Mr. Gopal did not participate in the strike. This is also possible, as the remaining 40% of
+employees may not have participated.
+Since either conclusion is possible, the correct answer is Option D.</pre><div class="tip"><b>Quick tip.</b> In problems involving % s and groups, remember that membership in a group does not necessarily imply participation in all events associated with the group unless specified.</div><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Solutions.pdf#page=84">BITSAT-2022-Full-Paper-Solutions, page 84</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qstatementslawyersmarryonlyfairgirlsshobh2"><div class="qh"><span class="qn">Q2</span><span>2022</span><span>paper Q84</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2022-Full-Paper-Solutions-p85.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Statements: - Lawyers marry only fair girls. - Shobha is very fair. Conclusions: I. Shobha is married to a lawyer. 85 II. Shobha is not married to a lawyer.</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>Only conclusion I follows.</li><li class="opt" data-k="B"><span class="k">(B)</span>Only conclusion II follows.</li><li class="opt" data-k="C"><span class="k">(C)</span>Both conclusions I and II follow.</li><li class="opt right" data-k="D"><span class="k">(D)</span>Either conclusion I or II follows.</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (D) Either conclusion I or II follows.</div><pre>The given statements tell us that lawyers marry only fair girls, and Shobha is very
+fair. However, it does not specify whether Shobha is married or not, nor does it state that she
+is married to a lawyer. Therefore:
+- Conclusion I: “Shobha is married to a lawyer” is not necessarily true. Shobha is fair, but
+the statement does not guarantee that she is married to a lawyer. - Conclusion II: “Shobha is
+not married to a lawyer” is also not necessarily true. The statement does not provide enough
+information to conclude that Shobha is not married to a lawyer.
+Since both conclusions are possibilities based on the given information, the correct answer
+is Option D (Either conclusion I or II follows).</pre><div class="tip"><b>Quick tip.</b> In inference-based problems, always check if the conclusion logically follows from the statements provided. In this case, the given statements do not provide enough information to definitively conclude the relationship, leaving both conclusions possible.</div><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Solutions.pdf#page=85">BITSAT-2022-Full-Paper-Solutions, page 85</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qtwostatementsaregivenfollowedbythreeconc3"><div class="qh"><span class="qn">Q3</span><span>2023</span><span>paper Q78</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2023-Full-Paper-Solutions-p78.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Two statements are given followed by three conclusions numbered I, II, and III. Assuming the statements to be true, even if they seem to be at variance with commonly known facts, decide which of the conclusions logically follow(s) from the statements. Statements: • All utensils are spoons. • All bowls are spoons. Conclusions: • I. No utensil is a bowl. • II. Some utensils are bowls. • III. No spoon is a utensil.</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>Only conclusion I follows</li><li class="opt" data-k="B"><span class="k">(B)</span>Conclusions I and III follow</li><li class="opt right" data-k="C"><span class="k">(C)</span>Either conclusion I or II follows</li><li class="opt" data-k="D"><span class="k">(D)</span>Only conclusion III follows</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (C) Either conclusion I or II follows</div><pre>Step 1: Let’s analyze the statements: - The first statement says “All utensils are
+spoons.” This means every utensil is a spoon, but it doesn’t necessarily mean that all spoons
+are utensils. - The second statement says “All bowls are spoons.” This means every bowl is a
+spoon, but it doesn’t necessarily mean that all spoons are bowls.
+Step 2: Now let’s evaluate the conclusions: - Conclusion I: “No utensil is a bowl.” This is
+incorrect, because it’s possible for some utensils to be bowls, as both are types of spoons. Conclusion II: “Some utensils are bowls.” This is also possible, as both utensils and bowls
+are categorized under spoons. - Conclusion III: “No spoon is a utensil.” This is false, as all
+utensils are spoons.
+Thus, conclusion I or II can follow, but conclusion III does not follow.
+Thus, the correct answer is option (C) Either conclusion I or II follows.</pre><div class="tip"><b>Quick tip.</b> When dealing with logical conclusions, always check the exact wording of the statements and conclusions and see if they can coexist without contradiction.</div><p class="src">Source: <a href="../Papers/2023/BITSAT-2023-Full-Paper-Solutions.pdf#page=78">BITSAT-2023-Full-Paper-Solutions, page 78</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qidentifythevenndiagramthatbestrepresents4"><div class="qh"><span class="qn">Q4</span><span>2023</span><span>paper Q89</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2023-Full-Paper-Solutions-p87.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Identify the Venn diagram that best represents the relationship among classes given below: Profit, Dividend, and Bonus.</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>Venn Diagram 1</li><li class="opt" data-k="B"><span class="k">(B)</span>Venn Diagram 2</li><li class="opt" data-k="C"><span class="k">(C)</span>Venn Diagram 3</li><li class="opt right" data-k="D"><span class="k">(D)</span>Venn Diagram 4</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (D) Venn Diagram 4</div><pre>The relationship between Profit, Dividend, and Bonus can be described as follows:
+- Profit is generally earned by a company and can be shared as dividend to shareholders. Bonus is typically related to profit-sharing for employees but may not always be linked to
+dividend distribution.
+Thus, the Venn diagram that best represents the relationship would have overlapping areas
+for Profit and Dividend, with a separate but overlapping region for Bonus, as Bonus is linked
+to Profit but not necessarily to Dividend.</pre><div class="tip"><b>Quick tip.</b> In Venn diagrams, ensure that each set’s intersection is based on logical relationships between the classes. Here, Dividend and Bonus both overlap with Profit, but Bonus does not overlap with Dividend.</div><p class="src">Source: <a href="../Papers/2023/BITSAT-2023-Full-Paper-Solutions.pdf#page=87">BITSAT-2023-Full-Paper-Solutions, page 87</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qstatementallflowersarebeautifulsomebeaut5"><div class="qh"><span class="qn">Q5</span><span>2025</span><span>paper Q8</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2025-Jun-25-Shift-1-Solutions-p10.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Statement: All flowers are beautiful. Some beautiful things are fragile. Conclusion I: Some flowers are fragile. Conclusion II: All beautiful things are flowers.</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>Only I follows</li><li class="opt" data-k="B"><span class="k">(B)</span>Only II follows</li><li class="opt" data-k="C"><span class="k">(C)</span>Both follow</li><li class="opt right" data-k="D"><span class="k">(D)</span>Neither follows</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (D) Neither follows</div><pre>Step 1: Translate statements
+- Statement 1: “All flowers are beautiful.”
+In logic: All F are B (where F = flowers, B = beautiful things).
+- Statement 2: “Some beautiful things are fragile.”
+In logic: Some B are Fr (where Fr = fragile things).
+Step 2: Evaluate Conclusion I
+- Conclusion I: “Some flowers are fragile.”
+In logic: Some F are Fr.
+From “All F are B” and “Some B are Fr,” we cannot conclude that the fragile beautiful things
+(B that are Fr) include flowers (F). The fragile beautiful things could be non-flowers (e.g.,
+glass vases). Thus, Conclusion I does not necessarily follow.
+Step 3: Evaluate Conclusion II
+- Conclusion II: “All beautiful things are flowers.”
+In logic: All B are F.
+The first statement says all flowers are beautiful (All F are B), not that all beautiful things are
+flowers. Many beautiful things (e.g., paintings) may not be flowers. This reverses the logic
+and is false. Conclusion II does not follow.
+
+Step 4: Conclusion
+Neither conclusion follows logically.</pre><div class="tip"><b>Quick tip.</b> Avoid assuming overlaps in logical reasoning unless explicitly stated.</div><p class="src">Source: <a href="../Papers/2025/BITSAT-2025-Jun-25-Shift-1-Solutions.pdf#page=10">BITSAT-2025-Jun-25-Shift-1-Solutions, page 10</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qifallrosesareflowersandsomeflowersarered6"><div class="qh"><span class="qn">Q6</span><span>2025</span><span>paper Q11</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2025-Jun-23-Shift-2-Solutions-p7.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">If all roses are flowers and some flowers are red, which statement must be true?</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>All roses are red.</li><li class="opt" data-k="B"><span class="k">(B)</span>Some roses are red.</li><li class="opt" data-k="C"><span class="k">(C)</span>Some flowers are not roses.</li><li class="opt right" data-k="D"><span class="k">(D)</span>None of the above.</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (D) None of the above.</div><pre>Analyze the statements:
+- ”All roses are flowers”: Roses are a subset of flowers.
+- ”Some flowers are red”: At least one flower is red, but it may or may not be a rose.
+Now, evaluate the options:
+- (1) All roses are red: Not necessarily true, as red flowers may not include roses.
+- (2) Some roses are red: Not necessarily true, as no information confirms roses are red.
+- (3) Some flowers are not roses: Not necessarily true, as all flowers could be roses.
+- (4) None of the above: Since none of the statements are definitively true, this is correct.
+Thus, option (4) is correct.</pre><div class="tip"><b>Quick tip.</b> In logical reasoning, only conclusions that must follow from the premises are true.</div><p class="src">Source: <a href="../Papers/2025/BITSAT-2025-Jun-23-Shift-2-Solutions.pdf#page=7">BITSAT-2025-Jun-23-Shift-2-Solutions, page 7</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+</section>
+<section class="ch" id="coding-decoding-blood-relations">
+<h2>Coding-Decoding &amp; Blood Relations <span class="tag hot">rising</span></h2>
+<p class="lede">Verbal Reasoning &middot; about <b>1.7</b> of the 20 questions a paper &middot; 5 concepts &middot; 8 past questions</p>
+<h3>Concepts</h3>
+<div class="concept"><div class="nm">Letter-shift codes</div><p>Find the shift on the first letter and test it on the rest.</p><div class="ex"><div class="q">Example. CAT is written DBU. How is DOG written?</div><div>Each letter moves forward one place.</div><div class="a">Answer: EPH</div></div></div>
+<div class="concept"><div class="nm">Value codes</div><p>A = 1 &hellip; Z = 26, then apply whatever arithmetic the question names.</p><div class="ex"><div class="q">Example. BITS is coded as the sum of its letter values. Find the code.</div><div>B=2, I=9, T=20, S=19.</div><div class="a">Answer: 50</div></div></div>
+<div class="concept"><div class="nm">Symbol substitution</div><p>Rewrite the sentence with the symbols and then just do the arithmetic, respecting BODMAS.</p><div class="ex"><div class="q">Example. If 'when' = &times;, 'you' = &divide;, 'come' = &minus;, 'will' = +, find 12 when 4 you 2 will 3 come 1.</div><div>12 &times; 4 &divide; 2 + 3 &minus; 1 = 24 + 3 &minus; 1.</div><div class="a">Answer: 26</div></div></div>
+<div class="concept"><div class="nm">Blood relations - draw the tree</div><p>Males on one side, females on the other, generations as rows; never hold it in your head.</p><div class="ex"><div class="q">Example. Daya has a brother Anil. Daya is the son of Chandra. Bimal is Chandra's father. How is Anil related to Bimal?</div><div>Anil and Daya are Chandra's sons, and Chandra is Bimal's child.</div><div class="a">Answer: Grandson</div></div></div>
+<div class="concept"><div class="nm">Pointing-to-a-photograph puzzles</div><p>Work from the end of the sentence backwards - the last clause names the person in the photograph.</p><div class="ex"><div class="q">Example. 'I have no brothers or sisters, but that man's father is my father's son.' Who is in the photograph?</div><div><i>My father's son</i> can only be the speaker, so the man's father is the speaker.</div><div class="a">Answer: The speaker's son</div></div><p class="trap"><b>Trap.</b> Read <i>my father's son</i> literally. With no siblings it must be the speaker himself.</p></div>
+<h3>Questions from the papers (6)</h3>
+<article class="qc" id="qinagivencodesisteriscodedas535301uncleas1"><div class="qh"><span class="qn">Q1</span><span>2023</span><span>paper Q73</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2023-Full-Paper-Solutions-p74.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">In a given code, SISTER is coded as 535301, UNCLE as 84670, and BOY as 129. How is RUSTIC written in that code?</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>633185</li><li class="opt right" data-k="B"><span class="k">(B)</span>185336</li><li class="opt" data-k="C"><span class="k">(C)</span>363815</li><li class="opt" data-k="D"><span class="k">(D)</span>581363</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (B) 185336</div><pre>Step 1: Analyzing the given code, we notice that the letters are being replaced by
+their positions in the alphabet. - S = 19, I = 9, S = 19, T = 20, E = 5, R = 18 for SISTER
+(535301). - U = 21, N = 14, C = 3, L = 12, E = 5 for UNCLE (84670). - B = 2, O = 15, Y =
+25 for BOY (129).
+
+Step 2: Now, applying the same pattern to the word “RUSTIC”: - R = 18 - U = 21 - S = 19 T = 20 - I = 9 - C = 3
+Thus, RUSTIC is coded as 185336.
+Thus, the correct answer is option (B).</pre><div class="tip"><b>Quick tip.</b> In letter-to-number code questions, always check if each letter is being mapped to its alphabetical position (A = 1, B = 2, ..., Z = 26).</div><p class="src">Source: <a href="../Papers/2023/BITSAT-2023-Full-Paper-Solutions.pdf#page=74">BITSAT-2023-Full-Paper-Solutions, page 74</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qdayahasabrotheranildayaisthesonofchandra2"><div class="qh"><span class="qn">Q2</span><span>2023</span><span>paper Q74</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2023-Full-Paper-Solutions-p75.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Daya has a brother, Anil. Daya is the son of Chandra. Bimal is Chandra’s father. In terms of relationship, what is Anil of Bimal?</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>Son</li><li class="opt right" data-k="B"><span class="k">(B)</span>Grandson</li><li class="opt" data-k="C"><span class="k">(C)</span>Brother</li><li class="opt" data-k="D"><span class="k">(D)</span>Grandfather</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (B) Grandson</div><pre>Step 1: Daya is the son of Chandra, and Anil is Daya’s brother. This makes Anil
+also the son of Chandra.
+Step 2: Bimal is Chandra’s father, meaning Bimal is the grandfather of both Daya and Anil.
+Thus, Anil is the grandson of Bimal.
+Thus, the correct answer is option (B) Grandson.</pre><div class="tip"><b>Quick tip.</b> To solve family relationship questions, work step by step from known relationships and trace them logically.</div><p class="src">Source: <a href="../Papers/2023/BITSAT-2023-Full-Paper-Solutions.pdf#page=75">BITSAT-2023-Full-Paper-Solutions, page 75</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qifwhenmeansxyoumeanscomemeansandwillmean3"><div class="qh"><span class="qn">Q3</span><span>2023</span><span>paper Q87</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2023-Full-Paper-Solutions-p85.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">If ’when’ means ’ x ’, ’you’ means ’ ÷ ’, ’come’ means ’-’ and ’will’ means ’+’, then what will be the value of “ 8 when 12 will 16 you 2 come 10” = ?</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>45</li><li class="opt right" data-k="B"><span class="k">(B)</span>94</li><li class="opt" data-k="C"><span class="k">(C)</span>96</li><li class="opt" data-k="D"><span class="k">(D)</span>112</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (B) 94</div><pre>Step 1: First, we substitute the given meanings into the expression: - “when”
+
+means “x”, so we replace “when” with multiplication (x). - “will” means “+”, so we replace
+“will” with addition (+). - “you” means “÷”, so we replace “you” with division (÷). - “come”
+means “-”, so we replace “come” with subtraction (-).
+The expression becomes:
+8 x 12 + 16 2 − 10
+
+Step 2: Now, we perform the operations in the correct order (PEMDAS rule: Parentheses,
+Exponents, Multiplication and Division (from left to right), Addition and Subtraction (from
+left to right)): - First, multiply 8 and 12: 8 × 12 = 96. - Next, divide 16 by 2: 162 = 8. - Now,
+add 96 and 8: 96 + 8 = 104. - Finally, subtract 10: 104 − 10 = 94.
+Thus, the value of the expression is 94.
+Thus, the correct answer is option (B) 94.</pre><div class="tip"><b>Quick tip.</b> When dealing with word-to-symbol substitutions, carefully follow the order of operations (PEMDAS) to ensure accurate results.</div><p class="src">Source: <a href="../Papers/2023/BITSAT-2023-Full-Paper-Solutions.pdf#page=85">BITSAT-2023-Full-Paper-Solutions, page 85</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qifthewordgiftiscodedusinga1b2z26andeachl4"><div class="qh"><span class="qn">Q4</span><span>2025</span><span>paper Q2</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2025-May-26-Shift-1-Solutions-p3.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">If the word ”BITS” is coded using A = 1, B = 2, . . . , Z = 26, and the code is the sum of the squares of each letter’s value, what is the code for the word?</div><ul class="opts"><li class="opt right" data-k="A"><span class="k">(A)</span>166</li><li class="opt" data-k="B"><span class="k">(B)</span>216</li><li class="opt" data-k="C"><span class="k">(C)</span>234</li><li class="opt" data-k="D"><span class="k">(D)</span>252</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (A) 166</div><pre>• Step 1: Assign numerical values to letters
+
+G = 7,
+
+I = 9,
+
+F = 6,
+
+T = 20
+
+• Step 2: Square each value
+72 = 49,
+
+92 = 81,
+
+62 = 36,
+
+202 = 400
+
+• Step 3: Find the sum
+
+49 + 81 + 36 + 400 = 566
+
+• Step 4: Check the options
+The computed sum 566 does not match any option. This suggests there may be a typo in
+the options or question, or possibly the word is different.
+Alternatively, if the question asks for the sum of squares of the first three letters only (G,
+I, F):
+
+49 + 81 + 36 = 166,
+
+which matches option (1).
+• Conclusion:
+
+Assuming the intended word was ”GIF” or only first three letters are considered, the
+sum of squared coded values is:</pre><div class="tip"><b>Quick tip.</b> Key Fact: In coding problems, ensure the operation (e.g., squaring) is applied correctly to each letter’s value.</div><p class="src">Source: <a href="../Papers/2025/BITSAT-2025-May-26-Shift-1-Solutions.pdf#page=3">BITSAT-2025-May-26-Shift-1-Solutions, page 3</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qinacertaincodecatiswrittenasdbuhowisdogw5"><div class="qh"><span class="qn">Q5</span><span>2025</span><span>paper Q9</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2025-Jun-24-Shift-2-Solutions-p7.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">In a certain code, “CAT” is written as “DBU.” How is “DOG” written in that code?</div><ul class="opts"><li class="opt right" data-k="A"><span class="k">(A)</span>EPH</li><li class="opt" data-k="B"><span class="k">(B)</span>FQI</li><li class="opt" data-k="C"><span class="k">(C)</span>EQH</li><li class="opt" data-k="D"><span class="k">(D)</span>FPH</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (A) EPH</div><pre>Step 1: Analyze the code: “CAT” → “DBU”.
+
+Letter positions: C=3, A=1, T=20 → D=4, B=2, U=21.
+Each letter is shifted forward by 1 (3+1=4, 1+1=2, 20+1=21).
+Step 2: Apply to “DOG”: D=4, O=15, G=7.
+Shift each by +1:
+
+4 + 1 = 5 = E,
+
+15 + 1 = 16 = P,
+
+7+1=8=H
+
+Code for “DOG” is “EPH”.
+Step 3: Verify: Matches option (1).</pre><div class="tip"><b>Quick tip.</b> Identify the pattern in letter shifts for coding-decoding questions.</div><p class="src">Source: <a href="../Papers/2025/BITSAT-2025-Jun-24-Shift-2-Solutions.pdf#page=7">BITSAT-2025-Jun-24-Shift-2-Solutions, page 7</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qpointingtoaphotographamansaysihavenobrot6"><div class="qh"><span class="qn">Q6</span><span>2025</span><span>paper Q9</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2025-Jun-24-Shift-1-Solutions-p7.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Pointing to a photograph, a man says, ”I have no brothers or sisters, but the father of the person in the photograph is my father’s son.” Who is the person in the photograph?</div><ul class="opts"><li class="opt right" data-k="A"><span class="k">(A)</span>His son</li><li class="opt" data-k="B"><span class="k">(B)</span>His nephew</li><li class="opt" data-k="C"><span class="k">(C)</span>His brother</li><li class="opt" data-k="D"><span class="k">(D)</span>His father</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (A) His son</div><pre>The man says, ”The father of the person in the photograph is my father’s son.” Since the man
+has no brothers or sisters, the only person who could be his father’s son is himself.
+Therefore, the person in the photograph must be his son.</pre><div class="tip"><b>Quick tip.</b> For blood relation puzzles, carefully interpret the statements to identify relationships and eliminate options.</div><p class="src">Source: <a href="../Papers/2025/BITSAT-2025-Jun-24-Shift-1-Solutions.pdf#page=7">BITSAT-2025-Jun-24-Shift-1-Solutions, page 7</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<details class="partial"><summary>2 more questions whose text did not fully survive the PDF &mdash; stem, options or answer key incomplete</summary>
+<p class="lede">These are real questions from the papers, but something was lost on the way out of the PDF &mdash; usually a formula or a diagram that <code>pdftotext</code> cannot render. The link on each opens the typeset page.</p>
+<article class="qc part" id="pinacodelanguageifregainsiscodedasqdfzhmr1"><div class="qh"><span class="qn">Q1</span><span>2022</span><span>paper Q96</span></div><div class="qimg"><img src="images/BITSAT-2022-Full-Paper-Questions-p9.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.4rem 0"><p class="nosol" style="margin:.2rem 0 .4rem">This question contains a diagram — full question shown above from original PDF.</p></div><div class="stem">In a code language, if REGAINS is coded as QDFZHMR, then the word PERIODS will be coded as</div><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><p class="nosol">Neither an answer key nor a worked solution survived the extraction for this one &mdash; open the source page below.</p><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Questions.pdf#page=9">BITSAT-2022-Full-Paper-Questions, page 9</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc part" id="pif56121and108324thenfindthevalueof23142"><div class="qh"><span class="qn">Q2</span><span>2022</span><span>paper Q97</span></div><div class="qimg"><img src="images/BITSAT-2022-Full-Paper-Questions-p9.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.4rem 0"><p class="nosol" style="margin:.2rem 0 .4rem">This question contains a diagram — full question shown above from original PDF.</p></div><div class="stem">If 5 # 6 = 121 and 10 # 8 = 324, then find the value of 23 # 14 = ?</div><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><p class="nosol">Neither an answer key nor a worked solution survived the extraction for this one &mdash; open the source page below.</p><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Questions.pdf#page=9">BITSAT-2022-Full-Paper-Questions, page 9</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+</details>
+</section>
+<section class="ch" id="arrangements-puzzles">
+<h2>Arrangements &amp; Puzzles</h2>
+<p class="lede">Verbal Reasoning &middot; about <b>1.1</b> of the 20 questions a paper &middot; 4 concepts &middot; 2 past questions</p>
+<h3>Concepts</h3>
+<div class="concept"><div class="nm">Build a grid</div><p>Write the positions across the top and the attributes down the side, then fill in what is certain.</p><p>Start with the most restrictive clue - one that fixes a position outright - not with the first clue given.</p></div>
+<div class="concept"><div class="nm">Circular arrangements</div><p>Fix one person and place the rest relative to them; note whether they face the centre.</p><p class="trap"><b>Trap.</b> Facing the centre reverses left and right. Someone's 'immediate left' is your right as you look at the diagram.</p></div>
+<div class="concept"><div class="nm">Ranking and comparison</div><p>Turn every clue into an inequality on one line, then merge them into a single chain.</p><div class="ex"><div class="q">Example. Five cars A&ndash;E are differently priced. B is costlier than C but cheaper than A; D is cheaper than C; E is the costliest. Which is the third costliest?</div><div>C &lt; B &lt; A and D &lt; C and E on top: E &gt; A &gt; B &gt; C &gt; D.</div><div class="a">Answer: B</div></div></div>
+<div class="concept"><div class="nm">Direction sense</div><p>Draw it. Take north as up and turn the page rather than rotating it in your head.</p><p>Net displacement is the vector sum; the shortest distance back is the hypotenuse of the net east-west and north-south legs.</p></div>
+<h3>Questions from the papers (2)</h3>
+<article class="qc" id="qsixfriendsabcdeandfaresittingaroundaroun1"><div class="qh"><span class="qn">Q1</span><span>2022</span><span>paper Q79</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2022-Full-Paper-Solutions-p81.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Six friends A, B, C, D, E, and F are sitting around a round table facing the centre. The conditions are: - A sits second to the right of B. - E sits second to the left of C. - B doesn’t sit adjacent to E. - D does not sit opposite to E or C. Who sits to the immediate left of E?</div><ul class="opts"><li class="opt right" data-k="A"><span class="k">(A)</span>A</li><li class="opt" data-k="B"><span class="k">(B)</span>D</li><li class="opt" data-k="C"><span class="k">(C)</span>B</li><li class="opt" data-k="D"><span class="k">(D)</span>C</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (A) A</div><pre>Let’s first visualize the seating arrangement based on the given conditions:
+- A sits second to the right of B, so we place B and A accordingly. - E sits second to the
+left of C, so we can place C and E accordingly. - B does not sit adjacent to E, so we position
+B accordingly. - D does not sit opposite to E or C, so D’s position can be decided.
+By following these conditions and filling the seats one by one, we determine the final
+seating arrangement:
+- The person sitting immediately to the left of E is A.
+
+Thus, the correct answer is Option A.</pre><div class="tip"><b>Quick tip.</b> In seating arrangement puzzles, use process of elimination and the given conditions to fill in the positions logically. Be sure to check every condition carefully.</div><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Solutions.pdf#page=81">BITSAT-2022-Full-Paper-Solutions, page 81</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+<article class="qc" id="qfivefriendsabcdandeboughtcarswhichwerepr2"><div class="qh"><span class="qn">Q2</span><span>2022</span><span>paper Q80</span></div><details style="margin:.3rem 0 .5rem"><summary style="font-family:system-ui,sans-serif;font-size:.8rem;color:var(--dim);cursor:pointer">View original page</summary><img src="images/BITSAT-2022-Full-Paper-Solutions-p82.jpg" alt="Question page from PDF" loading="lazy" style="max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:.3rem 0"></details><div class="stem">Five friends A, B, C, D, and E bought cars which were priced differently. The conditions are: - B’s car was costlier than C’s car but was less costly than E’s car. - A’s car was costlier than D’s car but less costly than C’s car. Whose car was the 2nd costliest?</div><ul class="opts"><li class="opt" data-k="A"><span class="k">(A)</span>E</li><li class="opt" data-k="B"><span class="k">(B)</span>A</li><li class="opt right" data-k="C"><span class="k">(C)</span>B</li><li class="opt" data-k="D"><span class="k">(D)</span>C</li></ul><div class="qa"><button data-act="sol">Show solution</button><button data-act="done">Mark done</button></div><div class="sol"><div class="ans">Answer: (C) B</div><pre>Let’s analyze the given conditions:
+1. B’s car is costlier than C’s car but less costly than E’s car: This means the order is E &gt;
+B &gt; C. 2. A’s car is costlier than D’s car but less costly than C’s car: This means the order is
+A &gt; D and A &lt; C, so the order is A &gt; D &gt; C.
+From these conditions, we can combine them to find the order of the cars:
+-E&gt;B&gt;C&gt;A&gt;D
+The second costliest car is B’s car.
+Thus, the correct answer is Option C.</pre><div class="tip"><b>Quick tip.</b> To solve such ranking problems, list out the conditions step by step and try to combine them logically to determine the correct order.</div><p class="src">Source: <a href="../Papers/2022/BITSAT-2022-Full-Paper-Solutions.pdf#page=82">BITSAT-2022-Full-Paper-Solutions, page 82</a> &mdash; the PDF is typeset, this text is extracted.</p></div></article>
+</section>
+<p class="foot">Concepts from <code>src/concepts_*.py</code>; questions and solutions extracted from the papers in <code>Papers/</code>. Rebuild with <code>python3 src/build_site.py</code>.</p>
+</div>
+<script>
+(function(){
+ var KEY='bitsat-rev-logical-reasoning-v1';
+ var st={}; try{ st=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ st={}; }
+ function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
+ document.addEventListener('click',function(ev){
+   var b=ev.target.closest('[data-act]'); if(!b) return;
+   var card=b.closest('.qc'); var id=card&&card.id;
+   if(b.dataset.act==='sol'){ card.classList.toggle('open');
+     b.textContent=card.classList.contains('open')?'Hide solution':'Show solution'; }
+   if(b.dataset.act==='done'){ card.classList.toggle('done');
+     st[id]=card.classList.contains('done')||undefined; if(!st[id])delete st[id]; save();
+     b.textContent=card.classList.contains('done')?'Done \u2713':'Mark done'; }
+   if(b.dataset.act==='allsol'){ var on=b.dataset.on!=='1'; b.dataset.on=on?'1':'0';
+     b.textContent=on?'Hide all solutions':'Reveal all solutions';
+     document.querySelectorAll('.qc').forEach(function(q){ q.classList.toggle('open',on);
+       var s=q.querySelector('[data-act=sol]'); if(s)s.textContent=on?'Hide solution':'Show solution';}); }
+ });
+ Object.keys(st).forEach(function(id){ var c=document.getElementById(id);
+   if(c){ c.classList.add('done'); var b=c.querySelector('[data-act=done]');
+          if(b)b.textContent='Done \u2713'; } });
+ var box=document.getElementById('filter');
+ if(box) box.addEventListener('input',function(){
+   var t=box.value.trim().toLowerCase();
+   document.querySelectorAll('.qc').forEach(function(q){
+     q.style.display=(!t||q.textContent.toLowerCase().indexOf(t)>=0)?'':'none'; });
+   document.querySelectorAll('section.ch').forEach(function(s){
+     var any=Array.prototype.some.call(s.querySelectorAll('.qc'),function(q){return q.style.display!=='none';});
+     s.style.display=(!t||any)?'':'none'; });
+ });
+})();
+</script>
+</body></html>

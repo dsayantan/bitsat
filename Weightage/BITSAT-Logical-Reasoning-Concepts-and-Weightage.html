@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BITSAT Logical Reasoning — Concepts and Weightage</title>
+<style>
+:root{
+  --ink:#1a1a1a; --dim:#5b6470; --rule:#d8dde4; --bg:#ffffff; --panel:#f6f8fa;
+  --accent:#1f5d8c; --accent2:#0e7c6b; --warn:#9a3a1e; --soft:#eef3f8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+.wrap{max-width:52rem;margin:0 auto;padding:2.4rem 1.2rem 5rem;}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 .3rem;letter-spacing:-.01em}
+h1 .sub{display:block;font-size:.95rem;font-weight:400;color:var(--dim);margin-top:.45rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0}
+h2{font-size:1.28rem;margin:2.6rem 0 .6rem;padding-bottom:.3rem;border-bottom:2px solid var(--accent);}
+h3{font-size:1.06rem;margin:1.8rem 0 .4rem;color:var(--accent);}
+h4{font-size:.98rem;margin:1.2rem 0 .3rem;}
+p{margin:.55rem 0}
+a{color:var(--accent)}
+.lede{color:var(--dim);font-size:.96rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.note{background:var(--panel);border-left:3px solid var(--accent);padding:.7rem .9rem;
+  margin:1rem 0;font-size:.92rem;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.note b{color:var(--accent)}
+.warnbox{background:#fdf4f0;border-left:3px solid var(--warn);}
+.warnbox b{color:var(--warn)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+th,td{border-bottom:1px solid var(--rule);padding:.42rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;font-size:.82rem;text-transform:uppercase;
+  letter-spacing:.03em;color:var(--dim);border-bottom:2px solid var(--rule)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.unit td{background:#fbfcfd;font-weight:600}
+tbody tr:hover{background:#fcfdff}
+.bar{display:inline-block;height:.62rem;background:var(--accent);border-radius:1px;
+  vertical-align:middle;min-width:1px}
+.bar.r{background:var(--accent2);opacity:.65}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;
+  font-family:system-ui,sans-serif;background:var(--soft);color:var(--dim);
+  border-radius:3px;padding:.1rem .4rem;margin-right:.35rem}
+.tag.hot{background:#fdecea;color:#9a3a1e}
+.tag.core{background:#e7f2f8;color:var(--accent)}
+ul,ol{margin:.5rem 0 .5rem 1.15rem;padding:0}
+li{margin:.24rem 0}
+.concept{border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;margin:1rem 0;}
+.concept > .name{font-weight:700;font-size:1.02rem}
+.concept .idea{margin:.35rem 0 .1rem}
+.dm{text-align:center;margin:.7rem 0;font-size:1.02rem}
+.fr{display:inline-block;vertical-align:-0.52em;text-align:center;margin:0 .18em;line-height:1.12}
+.fr .nu{display:block;padding:0 .25em;border-bottom:1.3px solid currentColor}
+.fr .de{display:block;padding:0 .25em}
+.rad{white-space:nowrap}
+.rad .rx{border-top:1.3px solid currentColor;padding:0 .12em .02em}
+.vec{position:relative;white-space:nowrap}
+.vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.72em;font-size:.72em;text-align:center}
+.unit{font-style:normal;color:var(--dim)}
+.ex{background:var(--panel);border-radius:5px;padding:.7rem .9rem;margin:.7rem 0 .2rem;
+  font-size:.94rem}
+.ex .q{font-weight:600}
+.ex .s{margin-top:.4rem}
+.ex .a{margin-top:.4rem;font-weight:700;color:var(--accent2)}
+.trap{font-size:.89rem;color:var(--warn);margin-top:.45rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.asked{font-size:.86rem;color:var(--dim);margin:.5rem 0 0;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.asked li{margin:.18rem 0}
+.toc{columns:2;column-gap:2rem;font-size:.92rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+.toc a{text-decoration:none}
+.toc div{break-inside:avoid;margin:.18rem 0}
+hr{border:0;border-top:1px solid var(--rule);margin:2.4rem 0}
+.foot{color:var(--dim);font-size:.85rem;margin-top:3rem;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--soft);
+  padding:.06em .3em;border-radius:3px}
+@media (max-width:640px){ .toc{columns:1} .wrap{padding:1.5rem .9rem 3rem} }
+@media print{
+  /* Paper, not a screen dump. The page box is set by the PDF builder (A4 with
+     real margins and a page number in the footer), so nothing here fights it. */
+  @page{ size:A4 }
+  body{font-size:10.2pt;line-height:1.5}
+  .wrap{max-width:none;padding:0}
+  h1{font-size:19pt} h2{font-size:13pt;margin-top:1.5em} h3{font-size:11pt}
+  /* a heading must not be the last thing on a sheet */
+  h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  /* a chapter heading and its weightage line must travel with the first block
+     under them, or the heading is stranded alone at the foot of a sheet */
+  .chlede{break-after:avoid;page-break-after:avoid;break-inside:avoid}
+  .concept,.ex,.note,table,.dm{break-inside:avoid;page-break-inside:avoid}
+  p,li{orphans:3;widows:3}
+  /* the tints are what separate an example from the prose - keep them */
+  .concept,.ex,.note,th,tr.unit td,.bar{
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit;text-decoration:none}
+  .toc{columns:2}
+  .foot{border-top:1px solid var(--rule);padding-top:.5em}
+  /* opt-in: start every chapter on a fresh sheet (build_pdfs.py --chapter-breaks) */
+  body.chbreaks h2.ch{break-before:page;page-break-before:always}
+  body.chbreaks h2.ch:first-of-type{break-before:auto;page-break-before:auto}
+}
+</style>
+</head><body><div class="wrap">
+<h1>BITSAT Logical Reasoning — Concepts and Weightage<span class="sub">Counted from the BITSAT papers in Papers/, 2022&ndash;2026. Generated by src/build_docs.py &mdash; do not edit by hand.</span></h1>
+<p class="lede">Every chapter of the BITSAT Logical Reasoning syllabus that the past papers actually examine, what to learn in it, and how much of the paper it has been worth. Section size: <b>20 questions</b> of 130.</p>
+<h2>Where the numbers come from</h2>
+<p>The weightage here is <b>counted from the papers in <code>Papers/</code></b>, not quoted
+from anywhere. Two different things are counted, because the sources are not alike.</p>
+<ul>
+<li><b>Base</b> &mdash; the sources that enumerate a whole section, so a chapter's share
+inside its subject is unbiased: the <b>2022</b> paper (130 questions), the <b>2023</b> paper
+(130 questions) and the <b>2024</b> collegedunia bank, which is 90 Physics + 90 Chemistry +
+120 Mathematics &mdash; exactly the 3 : 3 : 4 ratio of the real Part&nbsp;I : II : IV, i.e. three
+papers&rsquo; worth of those three subjects. It carries no English or Logical Reasoning, so
+those two rest on 2022 + 2023 alone.</li>
+<li><b>Recent</b> &mdash; the 2025 and 2026 shift papers. These are memory-based samples of
+about twenty questions a shift, so they are <b>not proportional</b> and cannot be used to
+compute weightage. They are shown separately as a read on what is being asked now.</li>
+</ul>
+<p><b>Expected</b> is the base share scaled to the fixed section size, so the column adds up to
+the number of questions that section really carries.</p>
+<div class="note warnbox"><b>Read the small numbers carefully.</b>
+A chapter resting on two or three questions in the base is a weak estimate &mdash; treat
+anything under <b>1.0 expected</b> as &ldquo;one question some years, none in others&rdquo;
+rather than as a precise figure. And every BITSAT paper in existence is memory-based
+(BITS Pilani publishes none), so the whole table is an estimate built on reconstructions.</div>
+<h2>Weightage by syllabus unit</h2>
+<table><thead><tr><th>Unit</th><th class="n">Expected<br>per paper</th><th class="n">Share</th><th></th><th class="n">Base</th><th class="n">2025&ndash;26<br>sample</th></tr></thead><tbody><tr class="unit"><td>Verbal Reasoning</td><td class="n">14.3</td><td class="n">71.4%</td><td><span class="bar " style="width:90px"></span></td><td class="n">25</td><td class="n">12</td></tr><tr class="unit"><td>Nonverbal Reasoning</td><td class="n">5.7</td><td class="n">28.6%</td><td><span class="bar " style="width:36px"></span></td><td class="n">10</td><td class="n">1</td></tr><tr><td><b>Total</b></td><td class="n"><b>20.0</b></td><td class="n"><b>100%</b></td><td></td><td class="n"><b>35</b></td><td class="n"><b>13</b></td></tr></tbody></table>
+<h2>Weightage by chapter</h2>
+<table><thead><tr><th>Chapter</th><th>Unit</th><th class="n">Expected</th><th></th><th class="n">Base</th><th class="n">Recent</th></tr></thead><tbody><tr><td><a href="#figure-series-matrices-pattern-perception">Figure Series, Matrices &amp; Pattern Perception</a></td><td style="color:var(--dim);font-size:.85em">Nonverbal Reasoning</td><td class="n">5.71</td><td><span class="bar " style="width:70px"></span></td><td class="n">10</td><td class="n">1</td></tr><tr><td><a href="#series-completion-alphabet-tests">Series Completion &amp; Alphabet Tests</a></td><td style="color:var(--dim);font-size:.85em">Verbal Reasoning</td><td class="n">4.57</td><td><span class="bar " style="width:56px"></span></td><td class="n">8</td><td class="n">3</td></tr><tr><td><a href="#analogy-classification-chart-logic">Analogy, Classification &amp; Chart Logic</a></td><td style="color:var(--dim);font-size:.85em">Verbal Reasoning</td><td class="n">4.57</td><td><span class="bar " style="width:56px"></span></td><td class="n">8</td><td class="n">2</td></tr><tr><td><a href="#logical-deduction-syllogism">Logical Deduction &amp; Syllogism</a></td><td style="color:var(--dim);font-size:.85em">Verbal Reasoning</td><td class="n">2.29</td><td><span class="bar " style="width:28px"></span></td><td class="n">4</td><td class="n">2</td></tr><tr><td><a href="#coding-decoding-blood-relations">Coding-Decoding &amp; Blood Relations</a></td><td style="color:var(--dim);font-size:.85em">Verbal Reasoning</td><td class="n">1.71</td><td><span class="bar " style="width:21px"></span></td><td class="n">3</td><td class="n">5</td></tr><tr><td><a href="#arrangements-puzzles">Arrangements &amp; Puzzles</a></td><td style="color:var(--dim);font-size:.85em">Verbal Reasoning</td><td class="n">1.14</td><td><span class="bar " style="width:14px"></span></td><td class="n">2</td><td class="n">0</td></tr></tbody></table>
+<h2>What to learn, chapter by chapter</h2>
+<p class="lede">Chapters are in descending order of weight. Under each, the concepts to know; after them, real questions from the papers in <code>Papers/</code> so you can see what the chapter is actually asked to do.</p>
+<h3 id="figure-series-matrices-pattern-perception">Figure Series, Matrices &amp; Pattern Perception <span class="tag core">high yield</span></h3>
+<p class="lede chlede">Nonverbal Reasoning &middot; about <b>5.7</b> questions per paper &middot; 10 in the base, 1 in the 2025&ndash;26 sample &middot; 7 concepts</p>
+<ol>
+<li><b>Track one change at a time</b> &mdash; Rotation, reflection, shading, count of elements, position - isolate each and check it across the series separately.</li>
+<li><b>Rotation against reflection</b> &mdash; A rotated figure keeps its handedness; a reflected one reverses it.</li>
+<li><b>Figure matrices</b> &mdash; Read a 3&times;3 matrix along the rows <i>and</i> the columns; the rule that works both ways is the right one.</li>
+<li><b>Embedded and hidden figures</b> &mdash; The target must appear at the same scale and orientation unless the question allows rotation.</li>
+<li><b>Counting triangles and squares</b> &mdash; Count by size class: smallest first, then pairs, then the whole.</li>
+<li><b>Paper folding and cutting</b> &mdash; Unfold in reverse order, mirroring the cuts about each fold line in turn.</li>
+<li><b>Mirror and water images</b> &mdash; A mirror image reverses left and right; a water image reverses top and bottom.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>Which of the following cube in the answer figure cannot be made based on the unfolded cube in the question figure? 10yearsquestionpaper.com 105. Identify the figure that will complete the pa… <i>(2022)</i></li>
+<li>Three different positions of the same dice are shown, the six faces of which are numbered from 1 to 6. Select the number that will be on the face opposite to the one showing‘6’. 75 <i>(2022)</i></li>
+<li>The sequence of folding a paper and the manner in which the folded paper has been cut is shown in the following figures. How would this paper look when unfolded? 20 <i>(2023)</i></li>
+</ul></div>
+<h3 id="series-completion-alphabet-tests">Series Completion &amp; Alphabet Tests <span class="tag core">high yield</span></h3>
+<p class="lede chlede">Verbal Reasoning &middot; about <b>4.6</b> questions per paper &middot; 8 in the base, 3 in the 2025&ndash;26 sample &middot; 6 concepts</p>
+<ol>
+<li><b>Number series - take differences</b> &mdash; First differences, then second differences; if neither settles, look for &times;, squares or primes.</li>
+<li><b>Common series patterns</b> &mdash; n<sup>2</sup> &plusmn; k, n<sup>2</sup> + n, alternating two interleaved series, or each term from the two before it.</li>
+<li><b>Letter series - convert to numbers</b> &mdash; Write A = 1 &hellip; Z = 26 and the pattern becomes arithmetic.</li>
+<li><b>Letter clusters</b> &mdash; Handle each position of the cluster as its own series.</li>
+<li><b>Dictionary order</b> &mdash; Compare letter by letter from the left; the first difference decides.</li>
+<li><b>Words that cannot be formed</b> &mdash; Every letter of the candidate must be available in the source word, counting repeats.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>In this question, a word has been given followed by four other words, one of which cannot be formed by using the letters of the given word. Find this word. Word: CHEMOTHERAPY <i>(2023)</i></li>
+<li>Which one set of letters when sequentially placed at the gaps in the given letter series would complete it? fgg _____ gff _____ f _____ gfg _____ fgfo <i>(2023)</i></li>
+<li>Arrange the following words as per order in the dictionary. 1. Flunching 2. Fluntlock 3. Flunpites 4. Fluntlocks 5. Flunchers <i>(2023)</i></li>
+</ul></div>
+<h3 id="analogy-classification-chart-logic">Analogy, Classification &amp; Chart Logic <span class="tag core">high yield</span></h3>
+<p class="lede chlede">Verbal Reasoning &middot; about <b>4.6</b> questions per paper &middot; 8 in the base, 2 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Name the relationship in words</b> &mdash; Say it out loud - 'a needle is the tool used to sew' - then test each option against that sentence.</li>
+<li><b>Common analogy types</b> &mdash; Tool&ndash;function, worker&ndash;workplace, part&ndash;whole, cause&ndash;effect, synonym, antonym, degree.</li>
+<li><b>Number analogies</b> &mdash; Look for the operation between the pair: difference, ratio, square, cube, or a digit rule.</li>
+<li><b>Odd one out</b> &mdash; Find what three share; the fourth breaks it.</li>
+<li><b>Data and chart questions</b> &mdash; Read the axis labels and units before the numbers, and do the arithmetic on the changes, not the totals.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>Select the option that is related to the fifth number in the same way as the second number is related to the first number and the fourth number is related to the third number. 14 : 289 :: 17… <i>(2022)</i></li>
+<li>The average marks of 50 students in a class was found to be 64. If the marks of two students were incorrectly entered as 38 and 42 instead of 83 and 24, respectively, then what is the correc… <i>(2022)</i></li>
+<li>Select the option in which the words share the same relationship as that shared by the given pair of words. Barometer : Pressure <i>(2022)</i></li>
+</ul></div>
+<h3 id="logical-deduction-syllogism">Logical Deduction &amp; Syllogism <span class="tag core">high yield</span></h3>
+<p class="lede chlede">Verbal Reasoning &middot; about <b>2.3</b> questions per paper &middot; 4 in the base, 2 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Syllogism - only what must follow</b> &mdash; A conclusion is valid only if it holds in <b>every</b> arrangement consistent with the premises.</li>
+<li><b>Draw the Venn diagram</b> &mdash; <i>All A are B</i> puts A inside B; <i>Some A are B</i> overlaps them; <i>No A is B</i> separates them.</li>
+<li><b>Some / All traps</b> &mdash; <i>All A are B</i> does not give <i>All B are A</i>. <i>Some A are B</i> does give <i>Some B are A</i>.</li>
+<li><b>Statistical statements are not universal</b> &mdash; '60% of X did Y' says nothing certain about a particular member of X.</li>
+<li><b>Venn diagrams for class relationships</b> &mdash; Ask, for each pair, whether one class is inside the other, overlaps it, or is separate.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>Two statements are given followed by three conclusions numbered I, II, and III. Assuming the statements to be true, even if they seem to be at variance with commonly known facts, decide whic… <i>(2023)</i></li>
+<li>Statements 60% of government employees went on strike. Mr. Gopal is a government employee. 84 Conclusions: I. Mr. Gopal went on strike. II. Mr. Gopal did not participate in the strike. <i>(2022)</i></li>
+<li>Statement: All flowers are beautiful. Some beautiful things are fragile. Conclusion I: Some flowers are fragile. Conclusion II: All beautiful things are flowers. <i>(2025)</i></li>
+</ul></div>
+<h3 id="coding-decoding-blood-relations">Coding-Decoding &amp; Blood Relations <span class="tag hot">rising</span></h3>
+<p class="lede chlede">Verbal Reasoning &middot; about <b>1.7</b> questions per paper &middot; 3 in the base, 5 in the 2025&ndash;26 sample &middot; 5 concepts</p>
+<ol>
+<li><b>Letter-shift codes</b> &mdash; Find the shift on the first letter and test it on the rest.</li>
+<li><b>Value codes</b> &mdash; A = 1 &hellip; Z = 26, then apply whatever arithmetic the question names.</li>
+<li><b>Symbol substitution</b> &mdash; Rewrite the sentence with the symbols and then just do the arithmetic, respecting BODMAS.</li>
+<li><b>Blood relations - draw the tree</b> &mdash; Males on one side, females on the other, generations as rows; never hold it in your head.</li>
+<li><b>Pointing-to-a-photograph puzzles</b> &mdash; Work from the end of the sentence backwards - the last clause names the person in the photograph.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>Pointing to a photograph, a man says, ”I have no brothers or sisters, but the father of the person in the photograph is my father’s son.” Who is the person in the photograph? <i>(2025)</i></li>
+<li>If the word ”BITS” is coded using A = 1, B = 2, . . . , Z = 26, and the code is the sum of the squares of each letter’s value, what is the code for the word? <i>(2025)</i></li>
+<li>If ’when’ means ’ x ’, ’you’ means ’ ÷ ’, ’come’ means ’-’ and ’will’ means ’+’, then what will be the value of “ 8 when 12 will 16 you 2 come 10” = ? <i>(2023)</i></li>
+</ul></div>
+<h3 id="arrangements-puzzles">Arrangements &amp; Puzzles</h3>
+<p class="lede chlede">Verbal Reasoning &middot; about <b>1.1</b> question per paper &middot; 2 in the base, 0 in the 2025&ndash;26 sample &middot; 4 concepts</p>
+<ol>
+<li><b>Build a grid</b> &mdash; Write the positions across the top and the attributes down the side, then fill in what is certain.</li>
+<li><b>Circular arrangements</b> &mdash; Fix one person and place the rest relative to them; note whether they face the centre.</li>
+<li><b>Ranking and comparison</b> &mdash; Turn every clue into an inequality on one line, then merge them into a single chain.</li>
+<li><b>Direction sense</b> &mdash; Draw it. Take north as up and turn the page rather than rotating it in your head.</li>
+</ol>
+<div class="asked"><b>Asked in the papers:</b><ul>
+<li>Six friends A, B, C, D, E, and F are sitting around a round table facing the centre. The conditions are: - A sits second to the right of B. - E sits second to the left of C. - B doesn’t sit … <i>(2022)</i></li>
+<li>Five friends A, B, C, D, and E bought cars which were priced differently. The conditions are: - B’s car was costlier than C’s car but was less costly than E’s car. - A’s car was costlier tha… <i>(2022)</i></li>
+</ul></div>
+<p class="foot">Built from src/weightage.py and the concept modules in src/. Rebuild with <code>python3 build_docs.py</code>.</p>
+</div></body></html>

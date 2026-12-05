@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BITSAT revision</title>
+<style>
+:root{--ink:#17181a;--dim:#5b6470;--rule:#e0e4ea;--bg:#fff;--panel:#f6f8fa;
+ --soft:#eef3f8;--ok:#0e7c6b;--bad:#b3261e;--accent:#1f5d8c;--tint:#e8f1f8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.4rem}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:16px/1.6 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.ui{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:60rem;margin:0 auto;padding:1.4rem 1.1rem 6rem}
+header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);
+ backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.topin{max-width:60rem;margin:0 auto;padding:.5rem 1.1rem;display:flex;gap:.8rem;
+ align-items:center;flex-wrap:wrap;font-family:system-ui,sans-serif;font-size:.86rem}
+.topin a{color:var(--dim);text-decoration:none;white-space:nowrap}
+.topin a:hover{color:var(--accent)}
+.topin a.here{color:var(--accent);font-weight:650}
+.brand{font-weight:800;letter-spacing:-.02em;color:var(--ink)!important;margin-right:.3rem}
+h1{font-size:1.95rem;line-height:1.15;margin:1.2rem 0 .3rem;letter-spacing:-.015em}
+h1 .sub{display:block;font-size:.92rem;font-weight:400;color:var(--dim);margin-top:.5rem;
+ font-family:system-ui,sans-serif;letter-spacing:0}
+h2{font-size:1.3rem;margin:2.4rem 0 .5rem;padding-bottom:.25rem;border-bottom:2px solid var(--accent)}
+h3{font-size:1.02rem;margin:1.5rem 0 .35rem;color:var(--accent)}
+p{margin:.5rem 0}
+.lede{color:var(--dim);font-family:system-ui,sans-serif;font-size:.93rem}
+.note{background:var(--panel);border-left:3px solid var(--accent);padding:.65rem .85rem;
+ margin:1rem 0;font-family:system-ui,sans-serif;font-size:.9rem}
+.note b{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.9rem;margin:1.2rem 0}
+.card{border:1px solid var(--rule);border-radius:9px;padding:1rem;text-decoration:none;
+ color:inherit;display:block;transition:.14s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.card .nm{font-weight:700;font-size:1.06rem}
+.card .mt{font-family:system-ui,sans-serif;font-size:.82rem;color:var(--dim);margin-top:.3rem}
+.chipbar{position:sticky;top:2.6rem;z-index:30;background:rgba(255,255,255,.97);
+ border-bottom:1px solid var(--rule);margin:0 -1.1rem 1rem;padding:.5rem 1.1rem;
+ display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:thin}
+.chip{font-family:system-ui,sans-serif;font-size:.76rem;white-space:nowrap;padding:.25rem .55rem;
+ border:1px solid var(--rule);border-radius:999px;color:var(--dim);text-decoration:none;background:#fff}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.tools{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.8rem 0 .2rem;
+ font-family:system-ui,sans-serif;font-size:.85rem}
+.tools input[type=search]{flex:1 1 14rem;padding:.42rem .6rem;border:1px solid var(--rule);
+ border-radius:7px;font:inherit}
+button{font:inherit;font-family:system-ui,sans-serif;cursor:pointer;border-radius:7px;
+ border:1px solid var(--rule);background:#fff;color:var(--ink);padding:.36rem .7rem}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.pri{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+button.pri:hover{opacity:.9;color:#fff}
+.tag{display:inline-block;font-family:system-ui,sans-serif;font-size:.68rem;letter-spacing:.04em;
+ text-transform:uppercase;background:var(--soft);color:var(--dim);border-radius:3px;
+ padding:.08rem .38rem;margin-right:.3rem}
+.tag.hot{background:#fdecea;color:#9a3a1e}
+.tag.core{background:var(--tint);color:var(--accent)}
+.concept{border:1px solid var(--rule);border-radius:8px;padding:.8rem .95rem;margin:.8rem 0}
+.concept .nm{font-weight:700}
+.dm{text-align:center;margin:.6rem 0;font-size:1.01rem}
+.fr{display:inline-block;vertical-align:-0.52em;text-align:center;margin:0 .18em;line-height:1.12}
+.fr .nu{display:block;padding:0 .25em;border-bottom:1.3px solid currentColor}
+.fr .de{display:block;padding:0 .25em}
+.rad{white-space:nowrap}.rad .rx{border-top:1.3px solid currentColor;padding:0 .12em .02em}
+.vec{position:relative;white-space:nowrap}
+.vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.72em;font-size:.72em;text-align:center}
+.ex{background:var(--panel);border-radius:6px;padding:.6rem .8rem;margin:.6rem 0 .2rem;font-size:.95rem}
+.ex .q{font-weight:650}.ex .a{margin-top:.35rem;font-weight:700;color:var(--ok)}
+.trap{font-size:.88rem;color:#9a3a1e;margin-top:.4rem;font-family:system-ui,sans-serif}
+/* ---- question cards ---- (.qc, not .q: .ex .q is the example question) */
+.qc{border:1px solid var(--rule);border-left:3px solid var(--rule);border-radius:8px;
+ padding:.8rem .95rem;margin:.8rem 0}
+.qc.done{border-left-color:var(--ok);background:#fcfefd}
+.qc.part{background:#fcfcfd;border-style:dashed}
+.qc.part .stem{font-weight:500;color:#44484e}
+details.partial{margin:1.2rem 0;border:1px dashed var(--rule);border-radius:8px;padding:.5rem .8rem}
+details.partial summary{cursor:pointer;font-family:system-ui,sans-serif;font-size:.88rem;
+ color:var(--dim);font-weight:600}
+details.partial[open] summary{margin-bottom:.5rem}
+.qc .qh{display:flex;gap:.5rem;align-items:baseline;font-family:system-ui,sans-serif;
+ font-size:.74rem;color:var(--dim);margin-bottom:.35rem;flex-wrap:wrap}
+.qc .qn{font-weight:700;color:var(--accent);font-size:.82rem}
+.qc .stem{font-weight:600}
+.opts{list-style:none;margin:.5rem 0 0;padding:0}
+.opts li{margin:.2rem 0;padding:.2rem .45rem;border-radius:5px;font-size:.95rem}
+.opts li .k{font-weight:700;color:var(--dim);margin-right:.35rem}
+.opts li.right{background:#e8f6f1}
+.opts li.right .k{color:var(--ok)}
+.qa{margin-top:.55rem;display:flex;gap:.4rem;flex-wrap:wrap}
+.sol{display:none;margin-top:.6rem;border-top:1px dashed var(--rule);padding-top:.55rem}
+.qc.open .sol{display:block}
+.sol .ans{font-weight:700;color:var(--ok);margin-bottom:.3rem;font-family:system-ui,sans-serif}
+.sol pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,
+ "SF Mono",Menlo,Consolas,monospace;background:var(--panel);padding:.6rem .7rem;
+ border-radius:6px;margin:.3rem 0;overflow-x:auto}
+.sol .tip{font-family:system-ui,sans-serif;font-size:.86rem;background:var(--tint);
+ border-radius:6px;padding:.45rem .6rem;margin-top:.4rem}
+.nosol{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--dim);font-style:italic}
+.src{font-family:system-ui,sans-serif;font-size:.76rem;color:var(--dim);margin-top:.45rem}
+.src a{color:var(--dim)}
+.empty{color:var(--dim);font-style:italic;font-family:system-ui,sans-serif;font-size:.9rem}
+table{border-collapse:collapse;width:100%;margin:.9rem 0;font-size:.88rem;font-family:system-ui,sans-serif}
+th,td{border-bottom:1px solid var(--rule);padding:.38rem .45rem;text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:.74rem;text-transform:uppercase;letter-spacing:.03em;color:var(--dim)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.foot{color:var(--dim);font-size:.83rem;margin-top:3.5rem;border-top:1px solid var(--rule);
+ padding-top:.8rem;font-family:system-ui,sans-serif}
+@media (max-width:620px){.wrap{padding:1rem .8rem 4rem}h1{font-size:1.55rem}}
+@media print{
+ header.top,.chipbar,.tools,.qa,.card:hover{display:none!important}
+ .sol{display:block!important}
+ .qc,.concept,.ex{break-inside:avoid}
+ a{color:inherit;text-decoration:none}
+}
+
+:root{--accent:#1f5d8c;--tint:#e8f1f8}
+</style>
+</head><body>
+<header class="top"><div class="topin"><a class="brand" href="index.html">BITSAT</a><a href="physics.html">Physics</a><a href="chemistry.html">Chemistry</a><a href="mathematics.html">Maths</a><a href="english-proficiency.html">English</a><a href="logical-reasoning.html">Reasoning</a><a href="mock-tests.html">Mock tests</a><a href="papers.html">Papers</a></div></header>
+<div class="wrap">
+<h1>BITSAT revision<span class="sub">Everything the BITSAT papers from 2022 to 2026 have asked, sorted into the syllabus and explained &mdash; plus three mock papers built from them.</span></h1>
+<div class="note"><b>Where this comes from.</b> BITS Pilani publishes no question paper and no answer key, so every BITSAT paper in existence is memory-based. These pages are built from 73 such papers &mdash; <b>1028 distinct questions</b> &mdash; collected in <code>Papers/</code>. Treat the content as indicative, and use the link on each question to check it against the original page.</div>
+<h2>Revise by subject</h2>
+<div class="grid">
+<a class="card" href="physics.html" style="border-top:3px solid #1f5d8c"><div class="nm">Physics</div><div class="mt">20 chapters &middot; 116 concepts &middot; 283 questions<br>30 of the 130 questions in the paper</div></a>
+<a class="card" href="chemistry.html" style="border-top:3px solid #0e7c6b"><div class="nm">Chemistry</div><div class="mt">20 chapters &middot; 107 concepts &middot; 273 questions<br>30 of the 130 questions in the paper</div></a>
+<a class="card" href="mathematics.html" style="border-top:3px solid #8a4b16"><div class="nm">Mathematics</div><div class="mt">25 chapters &middot; 133 concepts &middot; 373 questions<br>40 of the 130 questions in the paper</div></a>
+<a class="card" href="english-proficiency.html" style="border-top:3px solid #6b3f8c"><div class="nm">English Proficiency</div><div class="mt">5 chapters &middot; 27 concepts &middot; 51 questions<br>10 of the 130 questions in the paper</div></a>
+<a class="card" href="logical-reasoning.html" style="border-top:3px solid #9a3a1e"><div class="nm">Logical Reasoning</div><div class="mt">6 chapters &middot; 32 concepts &middot; 48 questions<br>20 of the 130 questions in the paper</div></a>
+</div>
+<h2>Sit a paper</h2>
+<div class="grid"><a class="card" href="mock-tests.html" style="border-top:3px solid #9a3a1e"><div class="nm">Three mock tests</div><div class="mt">130 questions, 3 hours, +3 / &minus;1 &mdash; each question rebuilt from a real past BITSAT question so the concept is the one that was actually examined</div></a></div>
+<h2>What the paper is made of</h2>
+<table><thead><tr><th>Subject</th><th class="n">Questions<br>in the paper</th><th class="n">Chapters</th><th class="n">Concepts</th><th class="n">Past questions<br>on this site</th></tr></thead><tbody><tr><td><a href="physics.html">Physics</a></td><td class="n">30</td><td class="n">20</td><td class="n">116</td><td class="n">283</td></tr><tr><td><a href="chemistry.html">Chemistry</a></td><td class="n">30</td><td class="n">20</td><td class="n">107</td><td class="n">273</td></tr><tr><td><a href="mathematics.html">Mathematics</a></td><td class="n">40</td><td class="n">25</td><td class="n">133</td><td class="n">373</td></tr><tr><td><a href="english-proficiency.html">English Proficiency</a></td><td class="n">10</td><td class="n">5</td><td class="n">27</td><td class="n">51</td></tr><tr><td><a href="logical-reasoning.html">Logical Reasoning</a></td><td class="n">20</td><td class="n">6</td><td class="n">32</td><td class="n">48</td></tr><tr><td><b>Total</b></td><td class="n"><b>130</b></td><td class="n"><b>76</b></td><td class="n"><b>415</b></td><td class="n"><b>1028</b></td></tr></tbody></table>
+<p class="lede">The printable booklets and the weightage sheets are in <code>Revision/</code> and <code>Weightage/</code> beside this folder.</p>
+<p class="foot">Built by <code>src/build_site.py</code> from the papers in <code>Papers/</code>. Nothing here is official.</p>
+</div>
+<script></script>
+</body></html>

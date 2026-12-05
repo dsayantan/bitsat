@@ -1,0 +1,2983 @@
+{
+ "inventory": [
+  {
+   "year": 2022,
+   "name": "BITSAT-2022-Full-Paper-Questions",
+   "pages": 15,
+   "date": null,
+   "shift": null,
+   "solutions": false,
+   "questions": 0,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2022-question-paper",
+   "url": "https://images.collegedunia.com/public/image/BITSAT_Question_Paper_88833ee629e74cf59e9f52a497729a6b.pdf",
+   "original": "BITSAT_Question_Paper_88833ee629e74cf59e9f52a497729a6b.pdf",
+   "subjects": {
+    "Chemistry": [
+     4,
+     5,
+     6,
+     7,
+     14
+    ],
+    "English-Proficiency": [
+     7,
+     8,
+     9
+    ],
+    "Logical-Reasoning": [
+     9,
+     10
+    ],
+    "Mathematics": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "Physics": [
+     1,
+     2,
+     3,
+     4,
+     14
+    ]
+   }
+  },
+  {
+   "year": 2022,
+   "name": "BITSAT-2022-Full-Paper-Solutions",
+   "pages": 142,
+   "date": null,
+   "shift": null,
+   "solutions": true,
+   "questions": 129,
+   "method": "q1-130-order",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2022-question-paper",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT2022_Copy__fc9b8191358b798c729a5e9b0d826eb5.pdf",
+   "original": "BITSAT2022_Copy__fc9b8191358b798c729a5e9b0d826eb5.pdf",
+   "subjects": {
+    "Chemistry": [
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65
+    ],
+    "English-Proficiency": [
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73
+    ],
+    "Logical-Reasoning": [
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90
+    ],
+    "Mathematics": [
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142
+    ],
+    "Physics": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38
+    ]
+   }
+  },
+  {
+   "year": 2022,
+   "name": "BITSAT-2022-Full-Paper-Solutions-v2",
+   "pages": 39,
+   "date": null,
+   "shift": null,
+   "solutions": true,
+   "questions": 128,
+   "method": "q1-130-order",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2022-question-paper",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2022_4df0e09a9cb7da31ec1e638cd16d3280.pdf",
+   "original": "BITSAT_2022_4df0e09a9cb7da31ec1e638cd16d3280.pdf",
+   "subjects": {
+    "Chemistry": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "English-Proficiency": [
+     19,
+     20,
+     21
+    ],
+    "Logical-Reasoning": [
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ],
+    "Mathematics": [
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39
+    ],
+    "Physics": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   }
+  },
+  {
+   "year": 2023,
+   "name": "BITSAT-2023-Full-Paper-Solutions",
+   "pages": 141,
+   "date": null,
+   "shift": null,
+   "solutions": true,
+   "questions": 26,
+   "method": "unsplit-damaged",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2023-may-22-question-paper",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT2023_solution_final_Question_Paper_with_Solution_e962a6e0a507a9887630f3bf49a867fc.pdf",
+   "original": "BITSAT2023_solution_final_Question_Paper_with_Solution_e962a6e0a507a9887630f3bf49a867fc.pdf",
+   "subjects": {}
+  },
+  {
+   "year": 2023,
+   "name": "BITSAT-2023-Full-Paper-Solutions-v2",
+   "pages": 36,
+   "date": null,
+   "shift": null,
+   "solutions": true,
+   "questions": 130,
+   "method": "q1-130-order",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2023-may-22-question-paper",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2023_Question_Paper_58815353bf1e9ac67947b100532bc102.pdf",
+   "original": "BITSAT_2023_Question_Paper_58815353bf1e9ac67947b100532bc102.pdf",
+   "subjects": {
+    "Chemistry": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ],
+    "English-Proficiency": [
+     18,
+     19,
+     20
+    ],
+    "Logical-Reasoning": [
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27
+    ],
+    "Mathematics": [
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36
+    ],
+    "Physics": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "year": 2023,
+   "name": "BITSAT-2023-Shift-1-Full-Paper-Solutions",
+   "pages": 81,
+   "date": null,
+   "shift": 1,
+   "solutions": true,
+   "questions": 130,
+   "method": "q1-130-order",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2023-may-22-question-paper",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2023_Question_Paper_with_Answer_Key_02713b6331d47709914437da264cedd3.pdf",
+   "original": "BITSAT_2023_Question_Paper_with_Answer_Key_02713b6331d47709914437da264cedd3.pdf",
+   "subjects": {
+    "Chemistry": [
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36
+    ],
+    "English-Proficiency": [
+     36,
+     37,
+     38,
+     39,
+     40,
+     41
+    ],
+    "Logical-Reasoning": [
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53
+    ],
+    "Mathematics": [
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81
+    ],
+    "Physics": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  },
+  {
+   "year": 2023,
+   "name": "BITSAT-2023-May-21-Shift-1-Questions",
+   "pages": 2,
+   "date": "2023-05-21",
+   "shift": 1,
+   "solutions": false,
+   "questions": 9,
+   "method": "section-headers",
+   "article": "",
+   "url": "",
+   "original": "MSC_BITSAT_2023_May_21_Shift_1.pdf",
+   "subjects": {
+    "Chemistry": [
+     1,
+     2
+    ],
+    "Mathematics": [
+     1
+    ]
+   }
+  },
+  {
+   "year": 2023,
+   "name": "BITSAT-2023-May-22-Shift-1-Solutions",
+   "pages": 19,
+   "date": "2023-05-22",
+   "shift": 1,
+   "solutions": true,
+   "questions": 10,
+   "method": "section-headers",
+   "article": "",
+   "url": "",
+   "original": "MSC_BITSAT_2023_May_22_Shift_1.pdf",
+   "subjects": {
+    "Chemistry": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "Mathematics": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "Physics": [
+     15,
+     16,
+     17,
+     18,
+     19
+    ]
+   }
+  },
+  {
+   "year": 2024,
+   "name": "BITSAT-2024-Full-Paper-Questions",
+   "pages": 81,
+   "date": null,
+   "shift": null,
+   "solutions": false,
+   "questions": 121,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2024-question-paper",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2024_Question_Paper_9838491d655fdbabe7c3bc34d1ea2c2b.pdf",
+   "original": "BITSAT_2024_Question_Paper_9838491d655fdbabe7c3bc34d1ea2c2b.pdf",
+   "subjects": {
+    "Chemistry": [
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52
+    ],
+    "Mathematics": [
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81
+    ],
+    "Physics": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ]
+   }
+  },
+  {
+   "year": 2024,
+   "name": "BITSAT-2024-Full-Paper-Solutions",
+   "pages": 210,
+   "date": null,
+   "shift": null,
+   "solutions": true,
+   "questions": 113,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2024-question-paper",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2024_Question_Paper_36a845a30998eb2fe431632f86bc1048.pdf",
+   "original": "BITSAT_2024_Question_Paper_36a845a30998eb2fe431632f86bc1048.pdf",
+   "subjects": {
+    "Chemistry": [
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113
+    ],
+    "Mathematics": [
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170,
+     171,
+     172,
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179,
+     180,
+     181,
+     182,
+     183,
+     184,
+     185,
+     186,
+     187,
+     188,
+     189,
+     190,
+     191,
+     192,
+     193,
+     194,
+     195,
+     196,
+     197,
+     198,
+     199,
+     200,
+     201,
+     202,
+     203,
+     204,
+     205,
+     206,
+     207,
+     208,
+     209
+    ],
+    "Physics": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64
+    ]
+   }
+  },
+  {
+   "year": 2024,
+   "name": "BITSAT-2024-Full-Paper-Solutions-v2",
+   "pages": 304,
+   "date": null,
+   "shift": null,
+   "solutions": true,
+   "questions": 16,
+   "method": "unsplit-damaged",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2024-question-paper",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2024_CD_Question_Paper_with_Solution_a148248bbc928d544692a81260a967ae.pdf",
+   "original": "BITSAT_2024_CD_Question_Paper_with_Solution_a148248bbc928d544692a81260a967ae.pdf",
+   "subjects": {}
+  },
+  {
+   "year": 2024,
+   "name": "BITSAT-2024-May-22-Questions",
+   "pages": 3,
+   "date": "2024-05-22",
+   "shift": null,
+   "solutions": false,
+   "questions": 25,
+   "method": "unsplit",
+   "article": "",
+   "url": "",
+   "original": "MSC_BITSAT_2024_May_22.pdf",
+   "subjects": {}
+  },
+  {
+   "year": 2024,
+   "name": "BITSAT-2024-May-23-Questions",
+   "pages": 2,
+   "date": "2024-05-23",
+   "shift": null,
+   "solutions": false,
+   "questions": 0,
+   "method": "unsplit",
+   "article": "",
+   "url": "",
+   "original": "MSC_BITSAT_2024_May_23.pdf",
+   "subjects": {}
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-May-26-Shift-1-Questions",
+   "pages": 5,
+   "date": "2025-05-26",
+   "shift": 1,
+   "solutions": false,
+   "questions": 15,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-26th-may-shift-1-download-solutions-with-answer-key",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_Question_Paper_2f6a20bb724bf298ded3209707f9ede7.pdf",
+   "original": "BITSAT_Question_Paper_2f6a20bb724bf298ded3209707f9ede7.pdf",
+   "subjects": {
+    "Chemistry": [
+     4,
+     5
+    ],
+    "Logical-Reasoning": [
+     2,
+     3
+    ],
+    "Mathematics": [
+     2,
+     3
+    ],
+    "Physics": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-May-26-Shift-1-Solutions",
+   "pages": 17,
+   "date": "2025-05-26",
+   "shift": 1,
+   "solutions": true,
+   "questions": 15,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-26th-may-shift-1-download-solutions-with-answer-key",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_Solutions_3f17cc50f6ad1a309f9007ce83e6c8d4.pdf",
+   "original": "BITSAT_Solutions_3f17cc50f6ad1a309f9007ce83e6c8d4.pdf",
+   "subjects": {
+    "Chemistry": [
+     14,
+     15,
+     16,
+     17
+    ],
+    "Logical-Reasoning": [
+     3,
+     4,
+     9
+    ],
+    "Mathematics": [
+     2,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "Physics": [
+     12,
+     13
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-May-26-Shift-2-Questions",
+   "pages": 4,
+   "date": "2025-05-26",
+   "shift": 2,
+   "solutions": false,
+   "questions": 12,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-26th-may-shift-2-download-solutions-with-answer-key",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2025_26_may_shift_2_question_paper_26617f77b47c667ac15e35a7929514f7.pdf",
+   "original": "BITSAT_2025_26_may_shift_2_question_paper_26617f77b47c667ac15e35a7929514f7.pdf",
+   "subjects": {
+    "Chemistry": [
+     2,
+     3
+    ],
+    "Mathematics": [
+     3,
+     4
+    ],
+    "Physics": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-May-26-Shift-2-Solutions",
+   "pages": 21,
+   "date": "2025-05-26",
+   "shift": 2,
+   "solutions": true,
+   "questions": 12,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-26th-may-shift-2-download-solutions-with-answer-key",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2025_26_may_shift_2_question_paper_1__49c592234c2b7ffbe70e05dd1b56e87c.pdf",
+   "original": "BITSAT_2025_26_may_shift_2_question_paper_1__49c592234c2b7ffbe70e05dd1b56e87c.pdf",
+   "subjects": {
+    "Chemistry": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "Mathematics": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "Physics": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-May-27-Shift-2-Questions",
+   "pages": 5,
+   "date": "2025-05-27",
+   "shift": 2,
+   "solutions": false,
+   "questions": 15,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-27th-may-shift-2",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_MAY_27_Shift_2_Question_Paper_48da2394036e996fab833423ad1ba380.pdf",
+   "original": "BITSAT_2025_MAY_27_Shift_2_Question_Paper_48da2394036e996fab833423ad1ba380.pdf",
+   "subjects": {
+    "Chemistry": [
+     4,
+     5
+    ],
+    "Mathematics": [
+     2,
+     3
+    ],
+    "Physics": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-May-27-Shift-2-Solutions",
+   "pages": 11,
+   "date": "2025-05-27",
+   "shift": 2,
+   "solutions": true,
+   "questions": 15,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-27th-may-shift-2",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_MAY_27_Shift_2_4a36ba3f44f8231b327c8cca5244fb0c.pdf",
+   "original": "BITSAT_2025_MAY_27_Shift_2_4a36ba3f44f8231b327c8cca5244fb0c.pdf",
+   "subjects": {
+    "Chemistry": [
+     8,
+     9,
+     10,
+     11
+    ],
+    "Mathematics": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "Physics": [
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-May-28-Shift-1-Questions",
+   "pages": 5,
+   "date": "2025-05-28",
+   "shift": 1,
+   "solutions": false,
+   "questions": 19,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-28th-may-shift-1",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_Questions_6c85b67a0d7d13eea7f422bbeeaec371.pdf",
+   "original": "BITSAT_Questions_6c85b67a0d7d13eea7f422bbeeaec371.pdf",
+   "subjects": {
+    "Chemistry": [
+     4,
+     5
+    ],
+    "English-Proficiency": [
+     5
+    ],
+    "Mathematics": [
+     2,
+     3
+    ],
+    "Physics": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-May-28-Shift-1-Solutions",
+   "pages": 14,
+   "date": "2025-05-28",
+   "shift": 1,
+   "solutions": true,
+   "questions": 19,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-28th-may-shift-1",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_Solutions_b4ab8c250faffc99424b7ef39544ee50.pdf",
+   "original": "BITSAT_Solutions_b4ab8c250faffc99424b7ef39544ee50.pdf",
+   "subjects": {
+    "Chemistry": [
+     9,
+     10,
+     11,
+     12
+    ],
+    "English-Proficiency": [
+     12,
+     13,
+     14
+    ],
+    "Mathematics": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "Physics": [
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-May-28-Shift-2-Questions",
+   "pages": 7,
+   "date": "2025-05-28",
+   "shift": 2,
+   "solutions": false,
+   "questions": 23,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-28th-may-shift-2",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_MAY_28_Shift_2_Question_Paper_ba77c808f1d5ec41f58afbd27c6fddda.pdf",
+   "original": "BITSAT_2025_MAY_28_Shift_2_Question_Paper_ba77c808f1d5ec41f58afbd27c6fddda.pdf",
+   "subjects": {
+    "Chemistry": [
+     5
+    ],
+    "English-Proficiency": [
+     5,
+     6,
+     7
+    ],
+    "Mathematics": [
+     2,
+     3,
+     4
+    ],
+    "Physics": [
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-May-28-Shift-2-Solutions",
+   "pages": 21,
+   "date": "2025-05-28",
+   "shift": 2,
+   "solutions": true,
+   "questions": 23,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-28th-may-shift-2",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_MAY_28_Shift_2_Question_Paper_with_Solution_3b58120781ce6c03bdd53a3c04ed59e6.pdf",
+   "original": "BITSAT_2025_MAY_28_Shift_2_Question_Paper_with_Solution_3b58120781ce6c03bdd53a3c04ed59e6.pdf",
+   "subjects": {
+    "Chemistry": [
+     14,
+     15,
+     16,
+     17
+    ],
+    "English-Proficiency": [
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "Mathematics": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "Physics": [
+     11,
+     12,
+     13,
+     14
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-May-29-Shift-1-Questions",
+   "pages": 7,
+   "date": "2025-05-29",
+   "shift": 1,
+   "solutions": false,
+   "questions": 22,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-29th-may-shift-1",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_MAY_29_Shift_1_Question_Paper_5907ad477f21cc937f98723e5099c705.pdf",
+   "original": "BITSAT_2025_MAY_29_Shift_1_Question_Paper_5907ad477f21cc937f98723e5099c705.pdf",
+   "subjects": {
+    "Chemistry": [
+     5,
+     6
+    ],
+    "English-Proficiency": [
+     6,
+     7
+    ],
+    "Mathematics": [
+     2,
+     3
+    ],
+    "Physics": [
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-May-29-Shift-1-Solutions",
+   "pages": 18,
+   "date": "2025-05-29",
+   "shift": 1,
+   "solutions": true,
+   "questions": 22,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-29th-may-shift-1",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_MAY_29_Shift_1_979be87ae4f1e260536022fcf698189d.pdf",
+   "original": "BITSAT_2025_MAY_29_Shift_1_979be87ae4f1e260536022fcf698189d.pdf",
+   "subjects": {
+    "Chemistry": [
+     13,
+     14,
+     15
+    ],
+    "English-Proficiency": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "Mathematics": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "Physics": [
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-May-29-Shift-2-Questions",
+   "pages": 6,
+   "date": "2025-05-29",
+   "shift": 2,
+   "solutions": false,
+   "questions": 18,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-29th-may-shift-2",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_MAY_29_Shift_2_6bcad7ccc22cfbb4be0f91da8dcfa819.pdf",
+   "original": "BITSAT_2025_MAY_29_Shift_2_6bcad7ccc22cfbb4be0f91da8dcfa819.pdf",
+   "subjects": {
+    "Chemistry": [
+     5,
+     6
+    ],
+    "Mathematics": [
+     2,
+     3
+    ],
+    "Physics": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-May-29-Shift-2-Solutions",
+   "pages": 19,
+   "date": "2025-05-29",
+   "shift": 2,
+   "solutions": true,
+   "questions": 18,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-29th-may-shift-2",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_MAY_29_Shift_2_solutions_802cfa6112a0f31b93adea0cb853afda.pdf",
+   "original": "BITSAT_2025_MAY_29_Shift_2_solutions_802cfa6112a0f31b93adea0cb853afda.pdf",
+   "subjects": {
+    "Chemistry": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "Mathematics": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "Physics": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-May-30-Shift-1-Questions",
+   "pages": 5,
+   "date": "2025-05-30",
+   "shift": 1,
+   "solutions": false,
+   "questions": 14,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-30th-may-shift-1",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_MAY_30_QP__e21e02571beec5fb32feb28d74d69912.pdf",
+   "original": "BITSAT_2025_MAY_30_QP__e21e02571beec5fb32feb28d74d69912.pdf",
+   "subjects": {
+    "Chemistry": [
+     4,
+     5
+    ],
+    "Mathematics": [
+     2,
+     3
+    ],
+    "Physics": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-May-30-Shift-1-Solutions",
+   "pages": 16,
+   "date": "2025-05-30",
+   "shift": 1,
+   "solutions": true,
+   "questions": 14,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-30th-may-shift-1",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_MAY_30_06d4ec7d6cea6db1b0c7b9225a646ad0.pdf",
+   "original": "BITSAT_2025_MAY_30_06d4ec7d6cea6db1b0c7b9225a646ad0.pdf",
+   "subjects": {
+    "Chemistry": [
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "Mathematics": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "Physics": [
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-May-30-Shift-2-Questions",
+   "pages": 5,
+   "date": "2025-05-30",
+   "shift": 2,
+   "solutions": false,
+   "questions": 16,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-30th-may-shift-2",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_May_30_Shift_2_Question_Paper_a20d63a452f95689d0a9f84527926edc.pdf",
+   "original": "BITSAT_May_30_Shift_2_Question_Paper_a20d63a452f95689d0a9f84527926edc.pdf",
+   "subjects": {
+    "Chemistry": [
+     4,
+     5
+    ],
+    "Mathematics": [
+     2,
+     3
+    ],
+    "Physics": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-May-30-Shift-2-Solutions",
+   "pages": 18,
+   "date": "2025-05-30",
+   "shift": 2,
+   "solutions": true,
+   "questions": 16,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-30th-may-shift-2",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_May_30_Shift_2_Solutions_245eb12f4e08a7050e056494ed2965d2.pdf",
+   "original": "BITSAT_May_30_Shift_2_Solutions_245eb12f4e08a7050e056494ed2965d2.pdf",
+   "subjects": {
+    "Chemistry": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ],
+    "Mathematics": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "Physics": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-Jun-22-Shift-1-Solutions",
+   "pages": 9,
+   "date": "2025-06-22",
+   "shift": 1,
+   "solutions": true,
+   "questions": 8,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-june-22-shift-1",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_JUNE_22_SHIFT_1_983930ab59ad7ceea671bdb56c32b2a9.pdf",
+   "original": "BITSAT_2025_JUNE_22_SHIFT_1_983930ab59ad7ceea671bdb56c32b2a9.pdf",
+   "subjects": {
+    "Mathematics": [
+     7,
+     8,
+     9
+    ],
+    "Physics": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-Jun-22-Shift-2-Questions",
+   "pages": 4,
+   "date": "2025-06-22",
+   "shift": 2,
+   "solutions": false,
+   "questions": 10,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-june-22-shift-2",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_June_22_Shift_2_Question_Paper_d68de148586d9b321fc523176832fa5d.pdf",
+   "original": "BITSAT_2025_June_22_Shift_2_Question_Paper_d68de148586d9b321fc523176832fa5d.pdf",
+   "subjects": {
+    "Chemistry": [
+     2
+    ],
+    "Mathematics": [
+     2,
+     3,
+     4
+    ],
+    "Physics": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-Jun-22-Shift-2-Solutions",
+   "pages": 10,
+   "date": "2025-06-22",
+   "shift": 2,
+   "solutions": true,
+   "questions": 10,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-june-22-shift-2",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_22_JUNE_SHIFT_2_ca3f72e0ad6086e0669e9bff10a2b2d6.pdf",
+   "original": "BITSAT_2025_22_JUNE_SHIFT_2_ca3f72e0ad6086e0669e9bff10a2b2d6.pdf",
+   "subjects": {
+    "Chemistry": [
+     4,
+     5
+    ],
+    "Mathematics": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "Physics": [
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-Jun-23-Shift-1-Questions",
+   "pages": 3,
+   "date": "2025-06-23",
+   "shift": 1,
+   "solutions": false,
+   "questions": 10,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-june-23-shift-1",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_JUNE_23_SHIFT_1_1__acc0e63e6bf94cff351b4f5ac422edbc.pdf",
+   "original": "BITSAT_2025_JUNE_23_SHIFT_1_1__acc0e63e6bf94cff351b4f5ac422edbc.pdf",
+   "subjects": {
+    "Chemistry": [
+     2,
+     3
+    ],
+    "Physics": [
+     2
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-Jun-23-Shift-1-Solutions",
+   "pages": 11,
+   "date": "2025-06-23",
+   "shift": 1,
+   "solutions": true,
+   "questions": 10,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-june-23-shift-1",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_JUNE_23_SHIFT_1_31fc39e07889dc4f1b9d64b35308c594.pdf",
+   "original": "BITSAT_2025_JUNE_23_SHIFT_1_31fc39e07889dc4f1b9d64b35308c594.pdf",
+   "subjects": {
+    "Chemistry": [
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "Physics": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-Jun-23-Shift-2-Questions",
+   "pages": 4,
+   "date": "2025-06-23",
+   "shift": 2,
+   "solutions": false,
+   "questions": 11,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-june-23-shift-2",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_June_23_Shift_2_1__5e38081bfb7c8fa93a287c1dfe234a52.pdf",
+   "original": "BITSAT_2025_June_23_Shift_2_1__5e38081bfb7c8fa93a287c1dfe234a52.pdf",
+   "subjects": {
+    "Chemistry": [
+     3
+    ],
+    "English-Proficiency": [
+     3
+    ],
+    "Logical-Reasoning": [
+     4
+    ],
+    "Mathematics": [
+     2
+    ],
+    "Physics": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-Jun-23-Shift-2-Solutions",
+   "pages": 8,
+   "date": "2025-06-23",
+   "shift": 2,
+   "solutions": true,
+   "questions": 11,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-june-23-shift-2",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_June_23_Shift_2_039106e7f56500a6c8dc376e0997feca.pdf",
+   "original": "BITSAT_2025_June_23_Shift_2_039106e7f56500a6c8dc376e0997feca.pdf",
+   "subjects": {
+    "Chemistry": [
+     6,
+     7
+    ],
+    "English-Proficiency": [
+     7
+    ],
+    "Logical-Reasoning": [
+     7,
+     8
+    ],
+    "Mathematics": [
+     2,
+     3,
+     4
+    ],
+    "Physics": [
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-Jun-24-Shift-1-Questions",
+   "pages": 3,
+   "date": "2025-06-24",
+   "shift": 1,
+   "solutions": false,
+   "questions": 9,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-june-24-shift-1",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_June_24_shift_1_a9cdeb54e4987c55b7d5d8187d63607e.pdf",
+   "original": "BITSAT_June_24_shift_1_a9cdeb54e4987c55b7d5d8187d63607e.pdf",
+   "subjects": {
+    "Logical-Reasoning": [
+     3
+    ],
+    "Mathematics": [
+     2,
+     3
+    ],
+    "Physics": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-Jun-24-Shift-1-Solutions",
+   "pages": 8,
+   "date": "2025-06-24",
+   "shift": 1,
+   "solutions": true,
+   "questions": 9,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-june-24-shift-1",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_June_24_shift_1_1__ef27bbad9380ed36e2bc39fbbfd2d014.pdf",
+   "original": "BITSAT_June_24_shift_1_1__ef27bbad9380ed36e2bc39fbbfd2d014.pdf",
+   "subjects": {
+    "Logical-Reasoning": [
+     6,
+     7,
+     8
+    ],
+    "Mathematics": [
+     4,
+     5,
+     6
+    ],
+    "Physics": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-Jun-24-Shift-2-Questions",
+   "pages": 4,
+   "date": "2025-06-24",
+   "shift": 2,
+   "solutions": false,
+   "questions": 10,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-june-24-shift-2",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_JUNE_24_SHIFT_2_1__f3ba49272d3645ada213181a5194ab7e.pdf",
+   "original": "BITSAT_JUNE_24_SHIFT_2_1__f3ba49272d3645ada213181a5194ab7e.pdf",
+   "subjects": {
+    "Chemistry": [
+     2
+    ],
+    "English-Proficiency": [
+     3
+    ],
+    "Logical-Reasoning": [
+     3
+    ],
+    "Mathematics": [
+     2,
+     3
+    ],
+    "Physics": [
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-Jun-24-Shift-2-Solutions",
+   "pages": 9,
+   "date": "2025-06-24",
+   "shift": 2,
+   "solutions": true,
+   "questions": 10,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-june-24-shift-2",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_JUNE_24_SHIFT_2_cea1dffea38202653c7ad8ac2fe4237f.pdf",
+   "original": "BITSAT_JUNE_24_SHIFT_2_cea1dffea38202653c7ad8ac2fe4237f.pdf",
+   "subjects": {
+    "Chemistry": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "English-Proficiency": [
+     7
+    ],
+    "Logical-Reasoning": [
+     7,
+     8
+    ],
+    "Mathematics": [
+     3,
+     6,
+     7
+    ],
+    "Physics": [
+     2,
+     4,
+     5,
+     6,
+     8,
+     9
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-Jun-25-Shift-1-Questions",
+   "pages": 3,
+   "date": "2025-06-25",
+   "shift": 1,
+   "solutions": false,
+   "questions": 9,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-june-25-shift-1",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_JUNE_25_SHIFT_1_607050cbdf795d90feab09bc0415b939.pdf",
+   "original": "BITSAT_2025_JUNE_25_SHIFT_1_607050cbdf795d90feab09bc0415b939.pdf",
+   "subjects": {
+    "Chemistry": [
+     2
+    ],
+    "English-Proficiency": [
+     3
+    ],
+    "Logical-Reasoning": [
+     3
+    ],
+    "Mathematics": [
+     2,
+     3
+    ],
+    "Physics": [
+     2
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-Jun-25-Shift-1-Solutions",
+   "pages": 12,
+   "date": "2025-06-25",
+   "shift": 1,
+   "solutions": true,
+   "questions": 9,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-june-25-shift-1",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_JUNE_25_SHIFT_1_1__3f39bb4eb8d75105e4922db09043fd8f.pdf",
+   "original": "BITSAT_2025_JUNE_25_SHIFT_1_1__3f39bb4eb8d75105e4922db09043fd8f.pdf",
+   "subjects": {
+    "Chemistry": [
+     4,
+     5,
+     6
+    ],
+    "English-Proficiency": [
+     9,
+     10
+    ],
+    "Logical-Reasoning": [
+     10,
+     11,
+     12
+    ],
+    "Mathematics": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "Physics": [
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-Jun-25-Shift-2-Questions",
+   "pages": 3,
+   "date": "2025-06-25",
+   "shift": 2,
+   "solutions": false,
+   "questions": 10,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-june-25-shift-2",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_JUNE_25_SHIFT_2_3fe127ebd2f597f06a4a1b61b734f56e.pdf",
+   "original": "BITSAT_2025_JUNE_25_SHIFT_2_3fe127ebd2f597f06a4a1b61b734f56e.pdf",
+   "subjects": {
+    "Chemistry": [
+     2,
+     3
+    ],
+    "Mathematics": [
+     2,
+     3
+    ],
+    "Physics": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-Jun-25-Shift-2-Solutions",
+   "pages": 11,
+   "date": "2025-06-25",
+   "shift": 2,
+   "solutions": true,
+   "questions": 10,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-june-25-shift-2",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_2025_JUNE_25_SHIFT_2_1__0c69488eedfc3e963666000f2716e4d9.pdf",
+   "original": "BITSAT_2025_JUNE_25_SHIFT_2_1__0c69488eedfc3e963666000f2716e4d9.pdf",
+   "subjects": {
+    "Chemistry": [
+     4,
+     5,
+     6,
+     7,
+     9,
+     10
+    ],
+    "Mathematics": [
+     5,
+     8,
+     9,
+     10,
+     11
+    ],
+    "Physics": [
+     2,
+     3,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-Jun-26-Shift-1-Solutions",
+   "pages": 15,
+   "date": "2025-06-26",
+   "shift": 1,
+   "solutions": true,
+   "questions": 12,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-june-26-shift-1",
+   "url": "https://assets.collegedunia.com/public/image/Solutions_BITSAT_f6c983e1d0f5737489643009de056c19.pdf",
+   "original": "Solutions_BITSAT_f6c983e1d0f5737489643009de056c19.pdf",
+   "subjects": {
+    "Chemistry": [
+     5,
+     6,
+     7,
+     8,
+     12,
+     13
+    ],
+    "Mathematics": [
+     8,
+     9,
+     10,
+     14,
+     15
+    ],
+    "Physics": [
+     2,
+     3,
+     4,
+     5,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-Jun-26-Shift-2-Questions",
+   "pages": 3,
+   "date": "2025-06-26",
+   "shift": 2,
+   "solutions": false,
+   "questions": 14,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-june-26-shift-2",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_June_26_Shift_2_Question_Paper_af2d669d3ca9eecde98cee371f366e64.pdf",
+   "original": "BITSAT_June_26_Shift_2_Question_Paper_af2d669d3ca9eecde98cee371f366e64.pdf",
+   "subjects": {
+    "Chemistry": [
+     1,
+     2,
+     3
+    ],
+    "English-Proficiency": [
+     3
+    ],
+    "Mathematics": [
+     2,
+     3
+    ],
+    "Physics": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "year": 2025,
+   "name": "BITSAT-2025-Jun-26-Shift-2-Solutions",
+   "pages": 11,
+   "date": "2025-06-26",
+   "shift": 2,
+   "solutions": true,
+   "questions": 14,
+   "method": "hand-2025",
+   "article": "https://collegedunia.com/news/e-264-bitsat-2025-question-paper-june-26-shift-2",
+   "url": "https://assets.collegedunia.com/public/image/BITSAT_June_26_SHift_2_Solutions_0c18f76b6d27ce93f39b024fa0e7086e.pdf",
+   "original": "BITSAT_June_26_SHift_2_Solutions_0c18f76b6d27ce93f39b024fa0e7086e.pdf",
+   "subjects": {
+    "Chemistry": [
+     3,
+     4,
+     6,
+     7,
+     9
+    ],
+    "English-Proficiency": [
+     10,
+     11
+    ],
+    "Mathematics": [
+     4,
+     5,
+     7,
+     9,
+     10,
+     11
+    ],
+    "Physics": [
+     1,
+     2,
+     3,
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-Apr-15-Shift-1-Questions",
+   "pages": 7,
+   "date": "2026-04-15",
+   "shift": 1,
+   "solutions": false,
+   "questions": 22,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-april-15-shift-1-question-paper-with-solutions-pdf",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_April_15_Shift_1_Question_Paper_With_Solutions_PDF_1__e357b3904a3dd5ec47fd7f59aea0646c.pdf",
+   "original": "BITSAT_2026_April_15_Shift_1_Question_Paper_With_Solutions_PDF_1__e357b3904a3dd5ec47fd7f59aea0646c.pdf",
+   "subjects": {
+    "Chemistry": [
+     3,
+     4,
+     5
+    ],
+    "Mathematics": [
+     5,
+     6,
+     7
+    ],
+    "Physics": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-Apr-15-Shift-1-Solutions",
+   "pages": 25,
+   "date": "2026-04-15",
+   "shift": 1,
+   "solutions": true,
+   "questions": 22,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-april-15-shift-1-question-paper-with-solutions-pdf",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_April_15_Shift_1_Question_Paper_With_Solutions_PDF_2__56dd9c34fae477f106dcb757d09d02bb.pdf",
+   "original": "BITSAT_2026_April_15_Shift_1_Question_Paper_With_Solutions_PDF_2__56dd9c34fae477f106dcb757d09d02bb.pdf",
+   "subjects": {
+    "Chemistry": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "Mathematics": [
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25
+    ],
+    "Physics": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-Apr-15-Shift-2-Questions",
+   "pages": 6,
+   "date": "2026-04-15",
+   "shift": 2,
+   "solutions": false,
+   "questions": 15,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-april-15-shift-2-question-paper-with-solutions-pdf",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_April_15_Shift_2_Question_Paper_With_Solutions_PDF_fd40ce2d68aec238a31264549d3ea778.pdf",
+   "original": "BITSAT_2026_April_15_Shift_2_Question_Paper_With_Solutions_PDF_fd40ce2d68aec238a31264549d3ea778.pdf",
+   "subjects": {
+    "Chemistry": [
+     3,
+     4,
+     5
+    ],
+    "Mathematics": [
+     5,
+     6
+    ],
+    "Physics": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-Apr-15-Shift-2-Solutions",
+   "pages": 19,
+   "date": "2026-04-15",
+   "shift": 2,
+   "solutions": true,
+   "questions": 15,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-april-15-shift-2-question-paper-with-solutions-pdf",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_April_15_Shift_2_Question_Paper_With_Solutions_PDF_1__eaa235702c3984320f724dd8771acba4.pdf",
+   "original": "BITSAT_2026_April_15_Shift_2_Question_Paper_With_Solutions_PDF_1__eaa235702c3984320f724dd8771acba4.pdf",
+   "subjects": {
+    "Chemistry": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "Mathematics": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "Physics": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-Apr-16-Shift-1-Questions",
+   "pages": 7,
+   "date": "2026-04-16",
+   "shift": 1,
+   "solutions": false,
+   "questions": 22,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-april-16-shift-1-question-paper-with-solutions-pdf",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_April_16_Shift_1_Question_Paper_With_Solutions_PDF_4df0105a69b0d11cf6a8b7da4a7b104e.pdf",
+   "original": "BITSAT_2026_April_16_Shift_1_Question_Paper_With_Solutions_PDF_4df0105a69b0d11cf6a8b7da4a7b104e.pdf",
+   "subjects": {
+    "Chemistry": [
+     3,
+     4
+    ],
+    "Logical-Reasoning": [
+     7
+    ],
+    "Mathematics": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "Physics": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-Apr-16-Shift-1-Solutions",
+   "pages": 27,
+   "date": "2026-04-16",
+   "shift": 1,
+   "solutions": true,
+   "questions": 22,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-april-16-shift-1-question-paper-with-solutions-pdf",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_April_16_Shift_1_Question_Paper_With_Solutions_PDF_1__7144394107fb1f1e358ab580e138469f.pdf",
+   "original": "BITSAT_2026_April_16_Shift_1_Question_Paper_With_Solutions_PDF_1__7144394107fb1f1e358ab580e138469f.pdf",
+   "subjects": {
+    "Chemistry": [
+     8,
+     9,
+     10,
+     11
+    ],
+    "Logical-Reasoning": [
+     25,
+     26,
+     27
+    ],
+    "Mathematics": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25
+    ],
+    "Physics": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-Apr-16-Shift-2-Questions",
+   "pages": 6,
+   "date": "2026-04-16",
+   "shift": 2,
+   "solutions": false,
+   "questions": 15,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-april-16-shift-2-question-paper-with-solutions-pdf",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_April_16_Shift_2_Question_Paper_With_Solutions_PDF_ed79eb7783de9748285aa1115d21e5fd.pdf",
+   "original": "BITSAT_2026_April_16_Shift_2_Question_Paper_With_Solutions_PDF_ed79eb7783de9748285aa1115d21e5fd.pdf",
+   "subjects": {
+    "Chemistry": [
+     3,
+     4,
+     5
+    ],
+    "Mathematics": [
+     5,
+     6
+    ],
+    "Physics": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-Apr-16-Shift-2-Solutions",
+   "pages": 18,
+   "date": "2026-04-16",
+   "shift": 2,
+   "solutions": true,
+   "questions": 14,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-april-16-shift-2-question-paper-with-solutions-pdf",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_April_16_Shift_2_Question_Paper_With_Solutions_PDF_1__41d3f5d347c667108fe95a80b61c1756.pdf",
+   "original": "BITSAT_2026_April_16_Shift_2_Question_Paper_With_Solutions_PDF_1__41d3f5d347c667108fe95a80b61c1756.pdf",
+   "subjects": {
+    "Chemistry": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "Mathematics": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ],
+    "Physics": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-Apr-19-Shift-1-Questions",
+   "pages": 4,
+   "date": "2026-04-19",
+   "shift": 1,
+   "solutions": false,
+   "questions": 10,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-april-19-shift-1-question-paper-with-solutions",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_April_19_Shift_1_Question_Paper_7ba713aa395a19ce68d425b3e587cd63.pdf",
+   "original": "BITSAT_2026_April_19_Shift_1_Question_Paper_7ba713aa395a19ce68d425b3e587cd63.pdf",
+   "subjects": {
+    "Chemistry": [
+     3
+    ],
+    "Mathematics": [
+     3,
+     4
+    ],
+    "Physics": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-Apr-19-Shift-1-Solutions",
+   "pages": 14,
+   "date": "2026-04-19",
+   "shift": 1,
+   "solutions": true,
+   "questions": 10,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-april-19-shift-1-question-paper-with-solutions",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_April_19_Shift_1_Question_Paper_With_Solutions_7550b67a64da8c3d68fc0235fd53ab57.pdf",
+   "original": "BITSAT_2026_April_19_Shift_1_Question_Paper_With_Solutions_7550b67a64da8c3d68fc0235fd53ab57.pdf",
+   "subjects": {
+    "Chemistry": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "Mathematics": [
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "Physics": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-Apr-19-Shift-2-Questions",
+   "pages": 4,
+   "date": "2026-04-19",
+   "shift": 2,
+   "solutions": false,
+   "questions": 10,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-april-19-shift-2-question-paper-with-solutions",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_April_19_Shift_2_Question_Paper_74a947502875b2d7c66800da947c84a2.pdf",
+   "original": "BITSAT_2026_April_19_Shift_2_Question_Paper_74a947502875b2d7c66800da947c84a2.pdf",
+   "subjects": {
+    "Chemistry": [
+     3
+    ],
+    "Mathematics": [
+     3,
+     4
+    ],
+    "Physics": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-Apr-19-Shift-2-Solutions",
+   "pages": 13,
+   "date": "2026-04-19",
+   "shift": 2,
+   "solutions": true,
+   "questions": 10,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-april-19-shift-2-question-paper-with-solutions",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_April_19_Shift_2_Question_Paper_With_Solutions_fd79db6071d8ec2542e27dac998955d8.pdf",
+   "original": "BITSAT_2026_April_19_Shift_2_Question_Paper_With_Solutions_fd79db6071d8ec2542e27dac998955d8.pdf",
+   "subjects": {
+    "Chemistry": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "Mathematics": [
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "Physics": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-May-25-Shift-1-Questions",
+   "pages": 4,
+   "date": "2026-05-25",
+   "shift": 1,
+   "solutions": false,
+   "questions": 6,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-may-25-shift-1-question-paper-with-solutions",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_May_25_Shift_2_Question_Paper_89df22b1125f0aace63d9fa6f8216f2e.pdf",
+   "original": "BITSAT_2026_May_25_Shift_2_Question_Paper_89df22b1125f0aace63d9fa6f8216f2e.pdf",
+   "subjects": {
+    "Chemistry": [
+     2,
+     3
+    ],
+    "English-Proficiency": [
+     1,
+     2
+    ],
+    "Mathematics": [
+     3,
+     4
+    ],
+    "Physics": [
+     2
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-May-25-Shift-1-Solutions",
+   "pages": 16,
+   "date": "2026-05-25",
+   "shift": 1,
+   "solutions": true,
+   "questions": 6,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-may-25-shift-1-question-paper-with-solutions",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_May_25_Shift_2_Question_Paper_With_Solution_e63bd0c35903e0adaa907919e5faddce.pdf",
+   "original": "BITSAT_2026_May_25_Shift_2_Question_Paper_With_Solution_e63bd0c35903e0adaa907919e5faddce.pdf",
+   "subjects": {
+    "Chemistry": [
+     6,
+     7,
+     8
+    ],
+    "English-Proficiency": [
+     1,
+     2
+    ],
+    "Mathematics": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "Physics": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-May-25-Shift-2-Questions",
+   "pages": 4,
+   "date": "2026-05-25",
+   "shift": 2,
+   "solutions": false,
+   "questions": 12,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-may-25-shift-2-question-paper-with-solutions",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_May_25_Shift_2_Question_Paper_0e171bd87a885413ec91df2559dc2b7d.pdf",
+   "original": "BITSAT_2026_May_25_Shift_2_Question_Paper_0e171bd87a885413ec91df2559dc2b7d.pdf",
+   "subjects": {
+    "Chemistry": [
+     2,
+     3
+    ],
+    "Mathematics": [
+     3,
+     4
+    ],
+    "Physics": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-May-25-Shift-2-Solutions",
+   "pages": 22,
+   "date": "2026-05-25",
+   "shift": 2,
+   "solutions": true,
+   "questions": 12,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-may-25-shift-2-question-paper-with-solutions",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_May_25_Shift_2_Question_Paper_With_Solutions_04cca439d29484251102d1f332b528c9.pdf",
+   "original": "BITSAT_2026_May_25_Shift_2_Question_Paper_With_Solutions_04cca439d29484251102d1f332b528c9.pdf",
+   "subjects": {
+    "Chemistry": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "Mathematics": [
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22
+    ],
+    "Physics": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-May-26-Shift-1-Questions",
+   "pages": 4,
+   "date": "2026-05-26",
+   "shift": 1,
+   "solutions": false,
+   "questions": 12,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-may-26-shift-1-question-paper-with-solutions",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_May_26_Shift_1_Question_Paper_ac193add0e350d3c7ac61253bd61bf19.pdf",
+   "original": "BITSAT_2026_May_26_Shift_1_Question_Paper_ac193add0e350d3c7ac61253bd61bf19.pdf",
+   "subjects": {
+    "Chemistry": [
+     2,
+     3,
+     4
+    ],
+    "Mathematics": [
+     4
+    ],
+    "Physics": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-May-26-Shift-1-Solutions",
+   "pages": 24,
+   "date": "2026-05-26",
+   "shift": 1,
+   "solutions": true,
+   "questions": 12,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-may-26-shift-1-question-paper-with-solutions",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_May_26_Shift_1_Question_Paper_With_Soolution_d3eba24ab406d3cc4df7c2ae4caea401.pdf",
+   "original": "BITSAT_2026_May_26_Shift_1_Question_Paper_With_Soolution_d3eba24ab406d3cc4df7c2ae4caea401.pdf",
+   "subjects": {
+    "Chemistry": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "Mathematics": [
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "Physics": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-May-26-Shift-2-Questions",
+   "pages": 4,
+   "date": "2026-05-26",
+   "shift": 2,
+   "solutions": false,
+   "questions": 12,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-may-26-shift-2-question-paper-with-solutions",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_May_26_Shift_2_Question_Paper_47c615fca1e50d1fb4eee3abb51e975d.pdf",
+   "original": "BITSAT_2026_May_26_Shift_2_Question_Paper_47c615fca1e50d1fb4eee3abb51e975d.pdf",
+   "subjects": {
+    "Chemistry": [
+     2,
+     3,
+     4
+    ],
+    "Mathematics": [
+     4
+    ],
+    "Physics": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-May-26-Shift-2-Solutions",
+   "pages": 19,
+   "date": "2026-05-26",
+   "shift": 2,
+   "solutions": true,
+   "questions": 12,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-may-26-shift-2-question-paper-with-solutions",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_May_26_Shift_2_Question_Paper_With_Solution_09ad7359e4dc8743b997e50cbcdfa9e3.pdf",
+   "original": "BITSAT_2026_May_26_Shift_2_Question_Paper_With_Solution_09ad7359e4dc8743b997e50cbcdfa9e3.pdf",
+   "subjects": {
+    "Chemistry": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ],
+    "Mathematics": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "Physics": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-May-27-Shift-1-Questions",
+   "pages": 4,
+   "date": "2026-05-27",
+   "shift": 1,
+   "solutions": false,
+   "questions": 12,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-may-27-shift-1-question-paper-with-solutions",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_May_27_Shift_1_Question_Paper_d5b11ca94a61ccfe5cbc4084c2355689.pdf",
+   "original": "BITSAT_2026_May_27_Shift_1_Question_Paper_d5b11ca94a61ccfe5cbc4084c2355689.pdf",
+   "subjects": {
+    "Chemistry": [
+     2,
+     3
+    ],
+    "Mathematics": [
+     3,
+     4
+    ],
+    "Physics": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-May-27-Shift-1-Solutions",
+   "pages": 15,
+   "date": "2026-05-27",
+   "shift": 1,
+   "solutions": true,
+   "questions": 12,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-may-27-shift-1-question-paper-with-solutions",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_May_27_Shift_1_Question_Paper_With_Solution_772b5170518fc8bdcee6354517a78428.pdf",
+   "original": "BITSAT_2026_May_27_Shift_1_Question_Paper_With_Solution_772b5170518fc8bdcee6354517a78428.pdf",
+   "subjects": {
+    "Chemistry": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "Mathematics": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "Physics": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-May-27-Shift-2-Questions",
+   "pages": 4,
+   "date": "2026-05-27",
+   "shift": 2,
+   "solutions": false,
+   "questions": 12,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-may-27-shift-2-question-paper-with-solutions",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_May_27_Shift_2_Question_Paper_125abb0a384de63086caded11051422d.pdf",
+   "original": "BITSAT_2026_May_27_Shift_2_Question_Paper_125abb0a384de63086caded11051422d.pdf",
+   "subjects": {
+    "Chemistry": [
+     2,
+     3
+    ],
+    "Mathematics": [
+     3,
+     4
+    ],
+    "Physics": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "year": 2026,
+   "name": "BITSAT-2026-May-27-Shift-2-Solutions",
+   "pages": 19,
+   "date": "2026-05-27",
+   "shift": 2,
+   "solutions": true,
+   "questions": 12,
+   "method": "section-headers",
+   "article": "https://collegedunia.com/articles/e-264-bitsat-2026-may-27-shift-2-question-paper-with-solutions",
+   "url": "https://image-static.collegedunia.com/public/image/BITSAT_2026_May_27_Shift_2_Question_Paper_With_Solution_064828d46fa26ec9c642cb9e3519932b.pdf",
+   "original": "BITSAT_2026_May_27_Shift_2_Question_Paper_With_Solution_064828d46fa26ec9c642cb9e3519932b.pdf",
+   "subjects": {
+    "Chemistry": [
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "Mathematics": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "Physics": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  }
+ ],
+ "duplicates": [
+  [
+   "BITSAT_2026_May_26_Shift_2_Question_Paper_df9edaeddbe5ec0d7087aac385891b41.pdf",
+   "BITSAT_2026_May_26_Shift_2_Question_Paper_47c615fca1e50d1fb4eee3abb51e975d.pdf"
+  ]
+ ]
+}
